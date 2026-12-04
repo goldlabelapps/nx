@@ -1,0 +1,36 @@
+# Credentials & secrets (GS-AI-DATA-02)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*credentials*.json
+*service-account*.json
+*.sqlite
+*.db
+*.dump
+*.sql
+
+# Agent scratchpads
+.agents/scratch/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Build, dependency & cache artifacts
+node_modules/
+.next/
+.turbo/
+dist/
+build/
+out/
+coverage/
+.pytest_cache/
+__pycache__/
+*.pyc
