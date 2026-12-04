@@ -18,34 +18,16 @@ export interface LiveApp {
 
 export const DEFAULT_LIVE_APPS: LiveApp[] = [
   {
-    label: "NX°",
-    dev: { url: "http://localhost:4525" },
-    prod: { url: "https://nx.goldlabel.pro" },
+    label: "Modern WordPress",
+    prod: { url: "https://modern-wordpress.pro/" },
   },
   {
-    label: "Goldlabel",
-    dev: { url: "http://localhost:4505" },
-    prod: { url: "https://goldlabel.pro" },
+    label: "Modern Publishing",
+    prod: { url: "https://modern-publishing.pro/" },
   },
   {
-    label: "Wei Zang",
-    dev: { url: "http://localhost:4510" },
-    prod: { url: "https://notheretofuckspiders.art" },
-  },
-  {
-    label: "GPXRoute",
-    dev: { url: "http://localhost:4520" },
-    prod: { url: "https://gpxroute.pro" },
-  },
-  {
-    label: "Listingslab",
-    dev: { url: "http://localhost:4530" },
-    prod: { url: "https://listingslab.com" },
-  },
-  {
-    label: "Dementia",
-    dev: { url: "http://localhost:3008" },
-    prod: { url: "https://dementia.goldlabel.pro" },
+    label: "Modern Flash",
+    prod: { url: "https://modern-flash.pro/" },
   },
 ];
 

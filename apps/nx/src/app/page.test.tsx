@@ -37,11 +37,6 @@ vi.mock("@goldlabelapps/flash", () => ({
 describe("HomePage assembly", () => {
   it("renders framework landing page with headline, tech tags, and CleverText", () => {
     render(<HomePage />);
-    const pillLink = screen.getByRole("link", { name: /by Goldlabel°/i });
-    expect(pillLink).toBeInTheDocument();
-    expect(pillLink).toHaveAttribute("href", "https://goldlabel.pro");
-    expect(pillLink).toHaveAttribute("target", "_blank");
-
     const openSourceLink = screen.getByRole("link", { name: /Open Source/i });
     expect(openSourceLink).toBeInTheDocument();
     expect(openSourceLink).toHaveAttribute("href", "https://github.com/goldlabelapps/nx");

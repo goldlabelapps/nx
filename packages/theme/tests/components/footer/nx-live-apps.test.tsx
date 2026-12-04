@@ -66,11 +66,8 @@ describe('NXLiveApps component', () => {
     window.removeEventListener('click', preventNavigation);
   });
 
-  it('includes Dementia in DEFAULT_LIVE_APPS with correct production and dev URLs', () => {
-    const dementiaApp = DEFAULT_LIVE_APPS.find((app) => app.label === 'Dementia');
-    expect(dementiaApp).toBeDefined();
-    expect(dementiaApp?.prod?.url).toBe('https://dementia.goldlabel.pro');
-    expect(dementiaApp?.dev?.url).toBe('http://localhost:3008');
+  it('includes Modern WordPress, Modern Publishing, and Modern Flash in DEFAULT_LIVE_APPS', () => {
+    expect(DEFAULT_LIVE_APPS).toHaveLength(3);
 
     render(
       <UbereduxProvider>
@@ -78,9 +75,14 @@ describe('NXLiveApps component', () => {
       </UbereduxProvider>
     );
 
-    const dementiaLink = screen.getByRole('link', { name: 'Dementia' });
-    expect(dementiaLink).toBeDefined();
-    expect(dementiaLink.getAttribute('href')).toBe('http://localhost:3008');
+    const wpLink = screen.getByRole('link', { name: 'Modern WordPress' });
+    expect(wpLink.getAttribute('href')).toBe('https://modern-wordpress.pro/');
+
+    const publishingLink = screen.getByRole('link', { name: 'Modern Publishing' });
+    expect(publishingLink.getAttribute('href')).toBe('https://modern-publishing.pro/');
+
+    const flashLink = screen.getByRole('link', { name: 'Modern Flash' });
+    expect(flashLink.getAttribute('href')).toBe('https://modern-flash.pro/');
   });
 });
 

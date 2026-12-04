@@ -3,7 +3,7 @@ import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
 import { siteConfig } from "@/lib/nxConfig";
 import { ParticleCanvas } from "@/components/hero/ParticleCanvas";
 import {
-  Rocket,
+  ArrowDown,
   ArrowRight,
   BookOpen,
   Code2,
@@ -87,13 +87,15 @@ export default function HomePage() {
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           {/* Top Version & Framework Badge */}
           <a
-            href="https://goldlabel.pro"
+            href="https://github.com/goldlabelapps/nx"
             target="_blank"
-            rel="noreferrer noopener"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-xs font-semibold text-cyan-400 backdrop-blur-md mb-8 hover:border-cyan-500/50 transition-all shadow-lg shadow-cyan-500/5"
           >
-            <Rocket className="h-3.5 w-3.5 text-cyan-400 animate-pulse" />
-            <span>by Goldlabel°</span>
+            <svg className="h-3.5 w-3.5 fill-current text-cyan-400" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 1.5A10.5 10.5 0 0 0 8.68 22c.53.1.72-.23.72-.52v-1.8c-2.94.64-3.56-1.25-3.56-1.25-.48-1.2-1.17-1.52-1.17-1.52-.96-.65.07-.64.07-.64 1.06.08 1.62 1.08 1.62 1.08.94 1.6 2.47 1.14 3.07.87.1-.68.37-1.14.67-1.4-2.35-.27-4.82-1.17-4.82-5.22 0-1.15.42-2.08 1.08-2.82-.1-.27-.47-1.37.1-2.85 0 0 .9-.29 2.96 1.08a10.4 10.4 0 0 1 5.39 0c2.06-1.37 2.95-1.08 2.95-1.08.58 1.48.22 2.58.11 2.85.67.74 1.08 1.67 1.08 2.82 0 4.06-2.48 4.95-4.83 5.21.38.33.72.98.72 1.98v2.93c0 .29.19.63.73.52A10.5 10.5 0 0 0 12 1.5Z" />
+            </svg>
+            <span>Open Source</span>
           </a>
 
           {/* Hero Main Headline */}
@@ -111,30 +113,18 @@ export default function HomePage() {
           {/* CTA Buttons */}
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
-              href="https://github.com/goldlabelapps/nx"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold text-sm border border-slate-700 hover:border-slate-600 transition-all hover:-translate-y-0.5"
-            >
-              <svg className="h-4 w-4 fill-current text-cyan-400" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 1.5A10.5 10.5 0 0 0 8.68 22c.53.1.72-.23.72-.52v-1.8c-2.94.64-3.56-1.25-3.56-1.25-.48-1.2-1.17-1.52-1.17-1.52-.96-.65.07-.64.07-.64 1.06.08 1.62 1.08 1.62 1.08.94 1.6 2.47 1.14 3.07.87.1-.68.37-1.14.67-1.4-2.35-.27-4.82-1.17-4.82-5.22 0-1.15.42-2.08 1.08-2.82-.1-.27-.47-1.37.1-2.85 0 0 .9-.29 2.96 1.08a10.4 10.4 0 0 1 5.39 0c2.06-1.37 2.95-1.08 2.95-1.08.58 1.48.22 2.58.11 2.85.67.74 1.08 1.67 1.08 2.82 0 4.06-2.48 4.95-4.83 5.21.38.33.72.98.72 1.98v2.93c0 .29.19.63.73.52A10.5 10.5 0 0 0 12 1.5Z" />
-              </svg>
-              <span>Open Source</span>
-            </a>
-
-            <Link
-              href="/developer"
+              href="#explore"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 hover:-translate-y-0.5"
             >
-              <span>Get Started</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+              <span>More</span>
+              <ArrowDown className="h-4 w-4" />
+            </a>
           </div>
         </div>
       </section>
 
       {/* DOCUMENTATION LAUNCHER GRID */}
-      <section className="py-20 border-t border-slate-800/80 bg-slate-950">
+      <section id="explore" className="py-20 border-t border-slate-800/80 bg-slate-950">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
