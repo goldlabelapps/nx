@@ -2,7 +2,7 @@
 
 > 100% Free & Open Source. Built agentic engineering
 
-An agent-native Next.js monorepo starter. Designed for use with coding assistants such as Google Antigravity, GitHub Copilot, and Cursor.
+An agent-native Next.js monorepo starter. Designed for use with coding assistants such as Google Antigravity, GitHub Copilot, and Cursor. Conforms to [Government Standards](https://github.com/goldlabelapps/government-standard).
 
 ## Foundational governance, security, and hygiene baseline.
 
