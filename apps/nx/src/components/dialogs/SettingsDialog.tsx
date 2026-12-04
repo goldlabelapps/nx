@@ -16,8 +16,6 @@ import {
 } from "@mui/material";
 import { useTheme } from "@/context/ThemeContext";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { useIsGod } from "@/hooks/useIsGod";
-import { useRouter } from "next/navigation";
 import { useSiteManifest } from "@goldlabelapps/uberedux";
 
 const emptySubscribe = () => () => {};
@@ -31,11 +29,9 @@ export interface SettingsDialogProps {
 }
 
 export function SettingsDialog({ open, onClose, isAuthenticated = false }: SettingsDialogProps) {
-  const router = useRouter();
   const [confirmForgetOpen, setConfirmForgetOpen] = useState(false);
   const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
   const { theme } = useTheme();
-  const { isGod } = useIsGod();
   const { data: manifestData, isLoading: manifestLoading, isLoaded: manifestLoaded, error: manifestError } = useSiteManifest();
 
 
@@ -186,28 +182,6 @@ export function SettingsDialog({ open, onClose, isAuthenticated = false }: Setti
                 </AccordionDetails>
               </Accordion>
             </div>
-
-            {/* God Mode Section */}
-            {isGod && (
-              <div className="md:col-span-2 mt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    router.push("/godmode");
-                  }}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/60 hover:bg-purple-100 dark:hover:bg-purple-900/50 transition-colors cursor-pointer"
-                >
-                  <Sparkles className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-                  <span>God Mode</span>
-                </button>
-              </div>
-            )}
-
-            {/* Public Prospect Section */}
-            {/* <div className="md:col-span-2">
-              <Prospects showDevOutput={false} />
-            </div> */}
           </div>
         </DialogContent>
 

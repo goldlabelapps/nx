@@ -29,10 +29,6 @@ export function Header({ iconOnly = false }: HeaderProps = {}) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  if (pathname?.startsWith("/godmode")) {
-    return null;
-  }
-
   return (
     <header
       className={cn(

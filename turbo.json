@@ -3,9 +3,6 @@
   "ui": "stream",
   "globalDependencies": ["**/.env", "**/.env.local"],
   "globalEnv": [
-    "FIREBASE_PROJECT_ID",
-    "FIREBASE_SERVICE_ACCOUNT_KEY",
-    "FIREBASE_CLIENT_EMAIL",
     "RESEND_API_KEY"
   ],
   "tasks": {

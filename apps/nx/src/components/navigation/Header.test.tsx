@@ -9,18 +9,6 @@ import { siteConfig } from "@/lib/nxConfig";
 const pushMock = vi.fn();
 const refreshMock = vi.fn();
 
-vi.mock("@/lib/firebase/client", () => ({
-  getFirebaseClientAuth: () => ({}),
-}));
-
-vi.mock("firebase/auth", () => ({
-  onAuthStateChanged: (_auth: unknown, callback: (user: unknown) => void) => {
-    callback(null);
-    return () => {};
-  },
-  signOut: vi.fn(),
-}));
-
 vi.mock("next/navigation", async () => {
   const actual = await vi.importActual<typeof import("next/navigation")>("next/navigation");
   return {

@@ -44,6 +44,9 @@ describe("HomePage assembly", () => {
 
     expect(screen.getAllByText(/NX°/i)[0]).toBeInTheDocument();
     expect(screen.getByText(/rapidly bootstrapping modern apps/i)).toBeInTheDocument();
+    expect(screen.getByText("Government Standard")).toBeInTheDocument();
+    expect(screen.getByText("Foundational governance, security, and hygiene baseline.")).toBeInTheDocument();
+    expect(screen.getByText("AGENTS.md")).toBeInTheDocument();
     expect(screen.getByText("Developer Overview")).toBeInTheDocument();
     expect(screen.getByText("Developer Guide")).toBeInTheDocument();
     expect(screen.getByText("Installation & Setup")).toBeInTheDocument();

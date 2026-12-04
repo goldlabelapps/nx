@@ -4,7 +4,6 @@ import { siteConfig, nxConfig } from "@/lib/nxConfig";
 import { Header } from "@/components/navigation/Header";
 import { Footer } from "@/components/footer/Footer";
 import { AppProviders } from "@/components/providers/AppProviders";
-import { Ping } from "@goldlabelapps/notify";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -83,15 +82,6 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-white dark:bg-black text-slate-900 dark:text-slate-100 antialiased selection:bg-[#0f172a] dark:selection:bg-slate-700 selection:text-white font-sans transition-colors duration-200">
         <AppProviders>
-          <Ping
-            apiKey="pk_live_nx"
-            endpoint="https://private.goldlabel.pro/api/notify/ping"
-            intervalMs={5000}
-            metadata={{
-              app: "nx",
-              appVersion: "3.9.5",
-            }}
-          />
           <Suspense fallback={null}>
             <Header iconOnly />
           </Suspense>

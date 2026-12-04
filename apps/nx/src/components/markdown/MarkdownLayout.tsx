@@ -23,7 +23,6 @@ import {
 import { Dialog, IconButton } from "@mui/material";
 import { MarkdownMeta } from "@/lib/markdown";
 import { cn } from "@/lib/utils";
-import { GodModeBar } from "@/components/auth/GodModeBar";
 import { NestedFolderMenu } from "@/components/navigation/NestedFolderMenu";
 import { getBreadcrumbItems } from "@/lib/nestedMenu";
 
@@ -364,7 +363,6 @@ export function MarkdownLayout({
                   <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
                     {currentGuide.title}
                   </h1>
-                  <GodModeBar filePath={currentGuide.filePath} className="mt-3.5 mb-2" />
                   {currentGuide.description && (
                     <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
                       {currentGuide.description}

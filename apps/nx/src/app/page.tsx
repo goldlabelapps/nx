@@ -11,6 +11,7 @@ import {
   Cpu,
   Sparkles,
   Key,
+  ShieldCheck,
 } from "lucide-react";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -75,6 +76,41 @@ const docQuickLinks = [
   },
 ];
 
+const governmentStandardItems = [
+  {
+    title: "AGENTS.md",
+    href: "https://github.com/goldlabelapps/government-standard/blob/main/AGENTS.md",
+    description:
+      "Operational directives, UK Government AI Standards (CDDO, GDS, NCSC), defensive security boundaries, and monorepo invariants.",
+  },
+  {
+    title: ".agents/rules/government-standards.md",
+    href: "https://github.com/goldlabelapps/government-standard/blob/main/.agents/rules/government-standards.md",
+    description:
+      "Normative control matrix (GS-AI-DATA-02, GS-AI-CODE-02, GS-AI-CODE-03, GS-AI-LOG-01, NCSC-AI-01, NCSC-SC-01, GDS-A11Y-01).",
+  },
+  {
+    title: ".github/copilot-instructions.md",
+    href: "https://github.com/goldlabelapps/government-standard/blob/main/.github/copilot-instructions.md",
+    description: "Pair-programmer instructions for AI assistants.",
+  },
+  {
+    title: ".github/workflows/security-gate.yml",
+    href: "https://github.com/goldlabelapps/government-standard/blob/main/.github/workflows/security-gate.yml",
+    description: "GitHub Actions workflow template for the hygiene gate (currently commented out).",
+  },
+  {
+    title: "scripts/verify-hygiene.py",
+    href: "https://github.com/goldlabelapps/government-standard/blob/main/scripts/verify-hygiene.py",
+    description: "Python 3 runner that scans for hardcoded secrets and verifies internal Markdown links.",
+  },
+  {
+    title: "scripts/setup-hooks.sh",
+    href: "https://github.com/goldlabelapps/government-standard/blob/main/scripts/setup-hooks.sh",
+    description: "Installs a local .git/hooks/pre-commit hook to run the hygiene check on staged files.",
+  },
+];
+
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-cyan-500 selection:text-black">
@@ -119,6 +155,55 @@ export default function HomePage() {
               <span>More</span>
               <ArrowDown className="h-4 w-4" />
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* GOVERNMENT STANDARD SECTION */}
+      <section id="government-standard" className="py-20 border-t border-slate-800/80 bg-slate-950">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <h2 className="text-xs font-mono font-extrabold uppercase tracking-widest text-cyan-400 mb-2">
+                Government Standard
+              </h2>
+              <p className="text-2xl sm:text-3xl font-extrabold text-white">
+                Foundational governance, security, and hygiene baseline.
+              </p>
+            </div>
+            <a
+              href="https://github.com/goldlabelapps/government-standard"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+            >
+              <span>Government Standards</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {governmentStandardItems.map((item) => (
+              <a
+                key={item.title}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-cyan-500/40 hover:bg-slate-900 transition-all group flex items-start gap-4"
+              >
+                <div className="p-3 rounded-xl bg-slate-800 text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-colors shrink-0">
+                  <ShieldCheck className="h-6 w-6" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-mono font-bold text-white group-hover:text-cyan-400 transition-colors break-all">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-400 mt-1.5">
+                    {item.description}
+                  </p>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </section>
