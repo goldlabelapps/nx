@@ -34,3 +34,10 @@ coverage/
 .pytest_cache/
 __pycache__/
 *.pyc
+*.tsbuildinfo
+.vercel/
+**/public/sw.js
+**/public/sw.js.map
+**/public/workbox-*.js
+**/public/workbox-*.js.map
+**/public/site-manifest.json

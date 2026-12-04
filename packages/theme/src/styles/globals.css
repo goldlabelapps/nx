@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --background-secondary: #f0fdfa;
+    --paper: #ffffff;
+    --primary: #126A71;
+    --primary-hover: #0e545a;
+    --secondary: #24C3B2;
+    --foreground: #0d3236;
+    --foreground-muted: #3d6a6f;
+    --card-bg: #ffffff;
+    --card-border: rgba(18, 106, 113, 0.1);
+    --surface-input: #ffffff;
+    --surface-input-border: #bcebe5;
+  }
+
+  :where(.dark, .dark *),
+  .dark,
+  [data-theme="dark"] {
+    --background: #041416;
+    --background-secondary: #081d20;
+    --paper: #0b2529;
+    --primary: #0CF3DA;
+    --primary-hover: #24C3B2;
+    --secondary: #24C3B2;
+    --foreground: #f0fdfc;
+    --foreground-muted: #7fc3be;
+    --card-bg: #0b2529;
+    --card-border: rgba(12, 243, 218, 0.12);
+    --surface-input: #0b2529;
+    --surface-input-border: rgba(12, 243, 218, 0.22);
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="number"],
+  input[type="date"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="time"],
+  input[type="week"],
+  textarea,
+  select {
+    background-color: var(--surface-input, #ffffff);
+    color: var(--foreground);
+  }
+
+  :where(.dark, .dark *) input[type="text"],
+  :where(.dark, .dark *) input[type="email"],
+  :where(.dark, .dark *) input[type="password"],
+  :where(.dark, .dark *) input[type="search"],
+  :where(.dark, .dark *) input[type="tel"],
+  :where(.dark, .dark *) input[type="url"],
+  :where(.dark, .dark *) input[type="number"],
+  :where(.dark, .dark *) input[type="date"],
+  :where(.dark, .dark *) input[type="datetime-local"],
+  :where(.dark, .dark *) input[type="month"],
+  :where(.dark, .dark *) input[type="time"],
+  :where(.dark, .dark *) input[type="week"],
+  :where(.dark, .dark *) textarea,
+  :where(.dark, .dark *) select,
+  .dark input[type="text"],
+  .dark input[type="email"],
+  .dark input[type="password"],
+  .dark input[type="search"],
+  .dark input[type="tel"],
+  .dark input[type="url"],
+  .dark input[type="number"],
+  .dark input[type="date"],
+  .dark input[type="datetime-local"],
+  .dark input[type="month"],
+  .dark input[type="time"],
+  .dark input[type="week"],
+  .dark textarea,
+  .dark select {
+    background-color: var(--surface-input, #1e293b);
+    color: var(--foreground);
+  }
+
+  h1, h2, h3, h4, h5, h6,
+  :where(.dark, .dark *) h1,
+  :where(.dark, .dark *) h2,
+  :where(.dark, .dark *) h3,
+  :where(.dark, .dark *) h4,
+  :where(.dark, .dark *) h5,
+  :where(.dark, .dark *) h6 {
+    font-weight: 400 !important;
+  }
+
+
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Inter", "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Inter", "Segoe UI", Roboto, sans-serif;
+  }
+
+  code, pre, kbd, samp {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  code {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    padding: 0.15em 0.35em;
+    border-radius: 0.375rem;
+    font-size: 0.875em;
+  }
+
+  pre {
+    background-color: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    overflow-x: auto;
+  }
+
+  pre code {
+    background-color: transparent;
+    color: inherit;
+    padding: 0;
+    border: none;
+    font-size: inherit;
+  }
+
+  :where(.dark, .dark *) code,
+  .dark code {
+    background-color: #1e293b;
+    color: #f1f5f9;
+  }
+
+  :where(.dark, .dark *) pre,
+  .dark pre {
+    background-color: #0f172a;
+    color: #f8fafc;
+    border-color: #334155;
+  }
+
+  :where(.dark, .dark *) pre code,
+  .dark pre code {
+    background-color: transparent;
+    color: inherit;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) code {
+      background-color: #1e293b;
+      color: #f1f5f9;
+    }
+
+    :root:not(.light) pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+
+    :root:not(.light) pre code {
+      background-color: transparent;
+      color: inherit;
+    }
+  }
+
+  ::selection {
+    background-color: #126A71;
+    color: #ffffff;
+  }
+}
+
+

@@ -1,8 +1,8 @@
 # Modern NX
 
-> 100% Free & Open Source. Built agentic engineering
+> Open Source NextJS starter for agentic engineers
 
-An agent-native Next.js monorepo starter. Designed for use with coding assistants such as Google Antigravity, GitHub Copilot, and Cursor. Conforms to [Government Standards](https://github.com/goldlabelapps/government-standard).
+An agent-native Next.js monorepo. Designed for use with coding assistants such as Google Antigravity, GitHub Copilot, and Cursor. Conforms to [Government Standards](https://github.com/goldlabelapps/government-standard).
 
 ## Foundational governance, security, and hygiene baseline.
 
@@ -12,3 +12,4 @@ An agent-native Next.js monorepo starter. Designed for use with coding assistant
 - [.github/workflows/security-gate.yml](.github/workflows/security-gate.yml): GitHub Actions workflow template for the hygiene gate (currently commented out).
 - [scripts/verify-hygiene.py](scripts/verify-hygiene.py): Python 3 runner that scans for hardcoded secrets and verifies internal Markdown links.
 - [scripts/setup-hooks.sh](scripts/setup-hooks.sh): Installs a local `.git/hooks/pre-commit` hook to run the hygiene check on staged files.
+

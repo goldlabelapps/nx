@@ -1,0 +1,187 @@
+import type { Metadata } from "next";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
+import { siteConfig } from "@/lib/nxConfig";
+import { ParticleCanvas } from "@/components/hero/ParticleCanvas";
+import {
+  Rocket,
+  ArrowRight,
+  BookOpen,
+  Code2,
+  Terminal,
+  Cpu,
+  Sparkles,
+  Key,
+} from "lucide-react";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const title = `${siteConfig.brand.name} — Modern App Framework`;
+  const description = siteConfig.metadata.tagline;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      siteName: siteConfig.brand.name,
+      url: siteConfig.metadata.siteUrl,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
+}
+
+
+const docQuickLinks = [
+  {
+    title: "Developer Overview",
+    href: "/developer",
+    description: "Repository architecture, package layout, and monorepo structure.",
+    icon: Code2,
+  },
+  {
+    title: "Developer Guide",
+    href: "/developer/developer-guide",
+    description: "Engineering conventions, coding standards, and workflow practices.",
+    icon: BookOpen,
+  },
+  {
+    title: "Installation & Setup",
+    href: "/developer/installation",
+    description: "Step-by-step local setup, environment variables, and CLI tooling.",
+    icon: Terminal,
+  },
+  {
+    title: "Agentic AI Workflows",
+    href: "/developer/agentic-ai-workflows",
+    description: "Building Next.js apps with AI agentic workflows and Google Antigravity.",
+    icon: Sparkles,
+  },
+  {
+    title: "Environment Variables",
+    href: "/developer/environment-variables",
+    description: "Comprehensive reference of client-side and server-side environment variables.",
+    icon: Key,
+  },
+  {
+    title: "Testing & Verification",
+    href: "/developer/testing",
+    description: "Unit testing, integration suites, and quality assurance strategies.",
+    icon: Cpu,
+  },
+];
+
+export default function HomePage() {
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-cyan-500 selection:text-black">
+      {/* HERO SECTION */}
+      <section className="relative min-h-screen flex flex-col items-center justify-center pt-14 sm:pt-18 pb-10 overflow-hidden border-b border-slate-800/80">
+        {/* Background Canvas & Ambient Glow */}
+        <ParticleCanvas />
+        <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] sm:w-[1000px] h-[450px] bg-gradient-to-tr from-cyan-500/10 via-blue-600/10 to-purple-600/5 rounded-full blur-3xl opacity-80" />
+
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          {/* Top Version & Framework Badge */}
+          <a
+            href="https://goldlabel.pro"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/30 text-xs font-semibold text-cyan-400 backdrop-blur-md mb-8 hover:border-cyan-500/50 transition-all shadow-lg shadow-cyan-500/5"
+          >
+            <Rocket className="h-3.5 w-3.5 text-cyan-400 animate-pulse" />
+            <span>by Goldlabel°</span>
+          </a>
+
+          {/* Hero Main Headline */}
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-5xl mx-auto leading-[1.1]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500">
+              NX°
+            </span>
+          </h1>
+
+          {/* Primary Lead Paragraph */}
+          <p className="mt-8 text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal">
+            A powerful framework for rapidly bootstrapping modern apps. Built on modular JavaScript and NextJS, it streamlines fullstack development for both server-side Node and client-side React—so you can launch new web apps fast, without starting from scratch.
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="https://github.com/goldlabelapps/nx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold text-sm border border-slate-700 hover:border-slate-600 transition-all hover:-translate-y-0.5"
+            >
+              <svg className="h-4 w-4 fill-current text-cyan-400" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 1.5A10.5 10.5 0 0 0 8.68 22c.53.1.72-.23.72-.52v-1.8c-2.94.64-3.56-1.25-3.56-1.25-.48-1.2-1.17-1.52-1.17-1.52-.96-.65.07-.64.07-.64 1.06.08 1.62 1.08 1.62 1.08.94 1.6 2.47 1.14 3.07.87.1-.68.37-1.14.67-1.4-2.35-.27-4.82-1.17-4.82-5.22 0-1.15.42-2.08 1.08-2.82-.1-.27-.47-1.37.1-2.85 0 0 .9-.29 2.96 1.08a10.4 10.4 0 0 1 5.39 0c2.06-1.37 2.95-1.08 2.95-1.08.58 1.48.22 2.58.11 2.85.67.74 1.08 1.67 1.08 2.82 0 4.06-2.48 4.95-4.83 5.21.38.33.72.98.72 1.98v2.93c0 .29.19.63.73.52A10.5 10.5 0 0 0 12 1.5Z" />
+              </svg>
+              <span>Open Source</span>
+            </a>
+
+            <Link
+              href="/developer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 hover:-translate-y-0.5"
+            >
+              <span>Get Started</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* DOCUMENTATION LAUNCHER GRID */}
+      <section className="py-20 border-t border-slate-800/80 bg-slate-950">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <h2 className="text-xs font-mono font-extrabold uppercase tracking-widest text-cyan-400 mb-2">
+                Explore
+              </h2>
+              <p className="text-2xl sm:text-3xl font-extrabold text-white">
+                Everything you need to build with NX°
+              </p>
+            </div>
+            <Link
+              href="/developer"
+              className="inline-flex items-center gap-2 text-sm font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+            >
+              <span>more</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {docQuickLinks.map((link, idx) => {
+              const Icon = link.icon;
+              return (
+                <Link
+                  key={idx}
+                  href={link.href}
+                  className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-cyan-500/40 hover:bg-slate-900 transition-all group flex items-start gap-4"
+                >
+                  <div className="p-3 rounded-xl bg-slate-800 text-cyan-400 group-hover:bg-cyan-500 group-hover:text-slate-950 transition-colors shrink-0">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-white group-hover:text-cyan-400 transition-colors flex items-center gap-2">
+                      <span>{link.title}</span>
+                      <ArrowRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                      {link.description}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+

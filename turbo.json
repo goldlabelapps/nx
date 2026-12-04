@@ -1,0 +1,33 @@
+{
+  "$schema": "https://turbo.build/json-schema.json",
+  "ui": "stream",
+  "globalDependencies": ["**/.env", "**/.env.local"],
+  "globalEnv": [
+    "FIREBASE_PROJECT_ID",
+    "FIREBASE_SERVICE_ACCOUNT_KEY",
+    "FIREBASE_CLIENT_EMAIL",
+    "RESEND_API_KEY"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".next/**", "build/**"],
+      "outputLogs": "full"
+    },
+    "lint": {
+      "outputs": []
+    },
+    "type-check": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

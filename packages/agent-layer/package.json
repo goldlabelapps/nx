@@ -1,0 +1,56 @@
+{
+  "name": "@goldlabelapps/agent-layer",
+  "version": "4.0.6",
+  "description": "An agentic web layer for making web content, knowledge, and capabilities discoverable, queryable, and actionable by AI agents.",
+  "keywords": [
+    "agentic-web",
+    "agentic-ai",
+    "ai-agents",
+    "ai-search",
+    "ai-seo",
+    "agent-readable-web",
+    "machine-actionable-content",
+    "structured-content",
+    "knowledge-graph",
+    "llm-tools",
+    "agentic",
+    "antigravity",
+    "claude-code",
+    "cursor",
+    "skills"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./SKILL.md": "./SKILL.md"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "SKILL.md",
+    "docs",
+    ".agents",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5"
+  }
+}
