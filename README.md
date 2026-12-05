@@ -1,3 +1,5 @@
+<a href="https://nx.goldlabel.pro/"><img src="apps/nx/public/svg/favicon.svg" alt="Modern NX" width="64" height="64" /></a>
+
 # Modern NX
 
 > Open Source NextJS starter for agentic engineers
