@@ -9,4 +9,5 @@ export * from './executor';
 export * from './adapter';
 export * from './http';
 export * from './llms';
+export * from './capabilities/amazon';
 

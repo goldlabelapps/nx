@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { siteConfig } from "@/config";
+import { statementConfig } from "@/lib/nxConfig";
 
 export function StatementSection() {
   return (
@@ -11,7 +11,7 @@ export function StatementSection() {
 
       {/* Floating Animated Badges / Glyphs */}
       <div className="pointer-events-none absolute inset-0 max-w-7xl mx-auto overflow-hidden">
-        {siteConfig.statement.floatingIcons.map((icon, idx) => (
+        {statementConfig.floatingIcons.map((icon, idx) => (
           <div
             key={idx}
             style={{
@@ -32,19 +32,19 @@ export function StatementSection() {
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {siteConfig.statement.badge && (
+        {statementConfig.badge && (
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0f172a]/[0.06] border border-[#0f172a]/15 text-xs font-bold text-[#0f172a] mb-6 uppercase tracking-wider">
-            <span>{siteConfig.statement.badge}</span>
+            <span>{statementConfig.badge}</span>
           </div>
         )}
 
         <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-snug sm:leading-tight">
-          {siteConfig.statement.headline}
+          {statementConfig.headline}
         </h2>
 
-        {siteConfig.statement.subtext && (
+        {statementConfig.subtext && (
           <p className="mt-6 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal">
-            {siteConfig.statement.subtext}
+            {statementConfig.subtext}
           </p>
         )}
       </div>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <title>Goldlabel - Apple Touch Icon (Light)</title>
+  <rect width="512" height="512" fill="#FFFFFF" />
+  <g id="goldlabel-precision-core">
+    <path fill="#0F172A" d="M256 72 C 154 72 72 154 72 256 C 72 358 154 440 256 440 C 348 440 425 379 440 297 L 358 297 C 343 343 307 368 256 368 C 194 368 144 318 144 256 C 144 194 194 144 256 144 C 307 144 343 169 358 215 L 440 215 C 425 133 348 72 256 72 Z" />
+    <polygon fill="#15868F" points="215,164 400,256 215,348 256,256" />
+  </g>
+</svg>

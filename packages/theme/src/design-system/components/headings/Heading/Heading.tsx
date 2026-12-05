@@ -53,6 +53,7 @@ function Heading({ children, tone, as = 'span', variant, style, sx, ...rest }: H
   const { fontWeight: _fontWeight, ...safeStyle } = style ?? {};
   const inferredVariant = as === 'h1' || as === 'h2' || as === 'h3' || as === 'h4' || as === 'h5' || as === 'h6' ? as : 'label';
   const resolvedVariant = variant ?? inferredVariant;
+  const variantKey = (resolvedVariant && resolvedVariant in headingVariantStyles ? resolvedVariant : 'label') as keyof typeof headingVariantStyles;
 
   return (
     <Typography
@@ -63,7 +64,7 @@ function Heading({ children, tone, as = 'span', variant, style, sx, ...rest }: H
           alignItems: 'center',
           gap: 1,
           fontFamily: 'var(--font-title)',
-          ...headingVariantStyles[resolvedVariant],
+          ...headingVariantStyles[variantKey],
           color: resolvedTone === 'primary' ? 'primary.main' : 'secondary.main',
           fontWeight: 400
         },

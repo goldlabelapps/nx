@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getVideoBySlug, getAllVideos, getVideoStaticSlugs } from "@/lib/videos";
 import { VideoLayout } from "@/components/video/VideoLayout";
-import { siteConfig } from "@/config";
+import { siteConfig } from "@/lib/nxConfig";
 import { getFeaturedImageUrl } from "@/lib/images";
 
 interface PageProps {

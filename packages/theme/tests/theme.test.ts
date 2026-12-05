@@ -39,7 +39,7 @@ describe("@goldlabelapps/theme package exports", () => {
     expect(themeExports.UseCaseSlider).toBeDefined();
     expect(themeExports.BlogSection).toBeDefined();
     expect(themeExports.DownloadBanner).toBeDefined();
-    expect(themeExports.GuideLayout).toBeDefined();
+    expect(themeExports.Standard).toBeDefined();
     expect(themeExports.MarkdownContent).toBeDefined();
     expect(themeExports.VideoLayout).toBeDefined();
     expect(themeExports.ConfigProvider).toBeDefined();
@@ -54,9 +54,9 @@ describe("@goldlabelapps/theme package exports", () => {
 
     expect(lightTheme.palette.error.main).toBe("#DC2626");
     expect(darkTheme.palette.error.main).toBe("#F87171");
-    expect(darkTheme.palette.error.contrastText).toBe("#0F172A");
+    expect(darkTheme.palette.error.contrastText).toBe("#041416");
     expect(darkTheme.palette.warning.main).toBe("#FBBF24");
     expect(darkTheme.palette.success.main).toBe("#4ADE80");
-    expect(darkTheme.palette.info.main).toBe("#38BDF8");
+    expect(darkTheme.palette.info.main).toBe("#0CF3DA");
   });
 });

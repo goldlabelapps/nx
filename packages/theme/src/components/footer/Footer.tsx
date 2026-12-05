@@ -1,13 +1,18 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
 import { useSiteConfig } from "../../context/ConfigContext";
 import { BrandLogo } from "../navigation/LogoContextMenu";
-import { ExternalLink } from "lucide-react";
+import { NXLiveApps } from "./NXLiveApps";
+import { NXTagsColumn } from "./NXTagsColumn";
+import { DocsCol } from "./DocsCol";
+import { NXContactColumn } from "./NXContactColumn";
+
 
 export function Footer() {
   const siteConfig = useSiteConfig();
+
   return (
     <footer className="bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs sm:text-sm transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
@@ -23,41 +28,10 @@ export function Footer() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-12">
-          {siteConfig.footer.columns.map((col, idx) => (
-            <div key={idx} className="space-y-4">
-              <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wider">
-                {col.title}
-              </h4>
-              <ul className="space-y-2.5">
-                {col.links.map((link, lIdx) => (
-                  <li key={lIdx}>
-                    {!link.href || link.href === "#" ? (
-                      <span className="text-slate-600 dark:text-slate-300">
-                        {link.label}
-                      </span>
-                    ) : link.external ? (
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-300 hover:text-[#012867] dark:hover:text-white transition-colors"
-                      >
-                        <span>{link.label}</span>
-                        <ExternalLink className="h-3 w-3 text-slate-400 dark:text-slate-500" />
-                      </a>
-                    ) : (
-                      <Link
-                        href={link.href}
-                        className="text-slate-600 dark:text-slate-300 hover:text-[#012867] dark:hover:text-white transition-colors"
-                      >
-                        {link.label}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <NXLiveApps />
+          <NXTagsColumn />
+          <DocsCol />
+          <NXContactColumn />
         </div>
 
         <div className="pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">

@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Open Graph Images Manifest",
-  "updatedAt": "2026-09-08T14:05:22.394Z",
-  "totalCount": 12,
+  "updatedAt": "2026-09-12T19:06:51.929Z",
+  "totalCount": 22,
   "items": [
     {
       "id": "ai",
@@ -23,12 +23,19 @@
             "bytes": 89226,
             "formatted": "87.1 KB"
           },
-          "updatedAt": "2026-09-08T08:53:03.294Z"
-        },
-        "light": {
-          "filename": "ai-og-light.jpg",
-          "path": "/jpg/ai/ai-og-light.jpg",
-          "relativePath": "ai/ai-og-light.jpg",
+          "updatedAt": "2026-09-08T08:53:03.000Z"
+        }
+      }
+    },
+    {
+      "id": "biker",
+      "name": "Biker",
+      "category": "biker",
+      "versions": {
+        "dark": {
+          "filename": "biker-og-dark.jpg",
+          "path": "/jpg/biker/biker-og-dark.jpg",
+          "relativePath": "biker/biker-og-dark.jpg",
           "mimeType": "image/jpeg",
           "dimensions": {
             "width": 1376,
@@ -36,10 +43,56 @@
             "aspectRatio": "16:9"
           },
           "fileSize": {
-            "bytes": 85096,
-            "formatted": "83.1 KB"
+            "bytes": 117428,
+            "formatted": "114.7 KB"
           },
-          "updatedAt": "2026-09-08T13:28:19.523Z"
+          "updatedAt": "2026-09-09T19:35:39.000Z"
+        }
+      }
+    },
+    {
+      "id": "chix",
+      "name": "Chix",
+      "category": "chix",
+      "versions": {
+        "dark": {
+          "filename": "chix-og-dark.jpg",
+          "path": "/jpg/chix/chix-og-dark.jpg",
+          "relativePath": "chix/chix-og-dark.jpg",
+          "mimeType": "image/jpeg",
+          "dimensions": {
+            "width": 1376,
+            "height": 768,
+            "aspectRatio": "16:9"
+          },
+          "fileSize": {
+            "bytes": 116033,
+            "formatted": "113.3 KB"
+          },
+          "updatedAt": "2026-09-09T19:35:39.000Z"
+        }
+      }
+    },
+    {
+      "id": "dapper",
+      "name": "Dapper",
+      "category": "dapper",
+      "versions": {
+        "dark": {
+          "filename": "dapper-og-dark.jpg",
+          "path": "/jpg/dapper/dapper-og-dark.jpg",
+          "relativePath": "dapper/dapper-og-dark.jpg",
+          "mimeType": "image/jpeg",
+          "dimensions": {
+            "width": 1376,
+            "height": 768,
+            "aspectRatio": "16:9"
+          },
+          "fileSize": {
+            "bytes": 117356,
+            "formatted": "114.6 KB"
+          },
+          "updatedAt": "2026-09-09T19:35:39.000Z"
         }
       }
     },
@@ -62,23 +115,7 @@
             "bytes": 360694,
             "formatted": "352.2 KB"
           },
-          "updatedAt": "2026-09-08T08:41:34.284Z"
-        },
-        "light": {
-          "filename": "developer-og-light.jpg",
-          "path": "/jpg/developer/developer-og-light.jpg",
-          "relativePath": "developer/developer-og-light.jpg",
-          "mimeType": "image/jpeg",
-          "dimensions": {
-            "width": 1376,
-            "height": 768,
-            "aspectRatio": "16:9"
-          },
-          "fileSize": {
-            "bytes": 265168,
-            "formatted": "259.0 KB"
-          },
-          "updatedAt": "2026-09-08T13:28:19.525Z"
+          "updatedAt": "2026-09-08T08:41:34.000Z"
         }
       }
     },
@@ -101,7 +138,7 @@
             "bytes": 361347,
             "formatted": "352.9 KB"
           },
-          "updatedAt": "2026-09-07T12:41:20.648Z"
+          "updatedAt": "2026-09-07T12:41:20.000Z"
         },
         "light": {
           "filename": "flash-og-light.jpg",
@@ -117,7 +154,30 @@
             "bytes": 397044,
             "formatted": "387.7 KB"
           },
-          "updatedAt": "2026-09-08T13:28:19.526Z"
+          "updatedAt": "2026-09-07T12:41:20.000Z"
+        }
+      }
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "git",
+      "versions": {
+        "dark": {
+          "filename": "git-og-dark.jpg",
+          "path": "/jpg/git/git-og-dark.jpg",
+          "relativePath": "git/git-og-dark.jpg",
+          "mimeType": "image/jpeg",
+          "dimensions": {
+            "width": 1376,
+            "height": 768,
+            "aspectRatio": "16:9"
+          },
+          "fileSize": {
+            "bytes": 328179,
+            "formatted": "320.5 KB"
+          },
+          "updatedAt": "2026-09-12T19:01:59.208Z"
         }
       }
     },
@@ -140,12 +200,19 @@
             "bytes": 108694,
             "formatted": "106.1 KB"
           },
-          "updatedAt": "2026-09-08T10:32:36.816Z"
-        },
-        "light": {
-          "filename": "goldlabel-og-light.jpg",
-          "path": "/jpg/goldlabel/goldlabel-og-light.jpg",
-          "relativePath": "goldlabel/goldlabel-og-light.jpg",
+          "updatedAt": "2026-09-08T10:32:36.000Z"
+        }
+      }
+    },
+    {
+      "id": "hippy",
+      "name": "Hippy",
+      "category": "hippy",
+      "versions": {
+        "dark": {
+          "filename": "hippy-og-dark.jpg",
+          "path": "/jpg/hippy/hippy-og-dark.jpg",
+          "relativePath": "hippy/hippy-og-dark.jpg",
           "mimeType": "image/jpeg",
           "dimensions": {
             "width": 1376,
@@ -153,10 +220,56 @@
             "aspectRatio": "16:9"
           },
           "fileSize": {
-            "bytes": 107237,
-            "formatted": "104.7 KB"
+            "bytes": 118167,
+            "formatted": "115.4 KB"
           },
-          "updatedAt": "2026-09-08T13:28:19.528Z"
+          "updatedAt": "2026-09-09T19:35:39.000Z"
+        }
+      }
+    },
+    {
+      "id": "hipster",
+      "name": "Hipster",
+      "category": "hipster",
+      "versions": {
+        "dark": {
+          "filename": "hipster-og-dark.jpg",
+          "path": "/jpg/hipster/hipster-og-dark.jpg",
+          "relativePath": "hipster/hipster-og-dark.jpg",
+          "mimeType": "image/jpeg",
+          "dimensions": {
+            "width": 1376,
+            "height": 768,
+            "aspectRatio": "16:9"
+          },
+          "fileSize": {
+            "bytes": 118302,
+            "formatted": "115.5 KB"
+          },
+          "updatedAt": "2026-09-09T19:35:40.000Z"
+        }
+      }
+    },
+    {
+      "id": "mumma",
+      "name": "Mumma",
+      "category": "mumma",
+      "versions": {
+        "dark": {
+          "filename": "mumma-og-dark.jpg",
+          "path": "/jpg/mumma/mumma-og-dark.jpg",
+          "relativePath": "mumma/mumma-og-dark.jpg",
+          "mimeType": "image/jpeg",
+          "dimensions": {
+            "width": 1376,
+            "height": 768,
+            "aspectRatio": "16:9"
+          },
+          "fileSize": {
+            "bytes": 114835,
+            "formatted": "112.1 KB"
+          },
+          "updatedAt": "2026-09-09T19:35:40.000Z"
         }
       }
     },
@@ -179,23 +292,7 @@
             "bytes": 437861,
             "formatted": "427.6 KB"
           },
-          "updatedAt": "2026-09-07T12:39:44.942Z"
-        },
-        "light": {
-          "filename": "nextjs-og-light.jpg",
-          "path": "/jpg/nextjs/nextjs-og-light.jpg",
-          "relativePath": "nextjs/nextjs-og-light.jpg",
-          "mimeType": "image/jpeg",
-          "dimensions": {
-            "width": 1376,
-            "height": 768,
-            "aspectRatio": "16:9"
-          },
-          "fileSize": {
-            "bytes": 338568,
-            "formatted": "330.6 KB"
-          },
-          "updatedAt": "2026-09-08T13:28:19.530Z"
+          "updatedAt": "2026-09-07T12:39:44.000Z"
         }
       }
     },
@@ -218,12 +315,19 @@
             "bytes": 310972,
             "formatted": "303.7 KB"
           },
-          "updatedAt": "2026-09-08T08:23:16.597Z"
-        },
-        "light": {
-          "filename": "nx-og-light.jpg",
-          "path": "/jpg/nx/nx-og-light.jpg",
-          "relativePath": "nx/nx-og-light.jpg",
+          "updatedAt": "2026-09-08T08:23:16.000Z"
+        }
+      }
+    },
+    {
+      "id": "punk",
+      "name": "Punk",
+      "category": "punk",
+      "versions": {
+        "dark": {
+          "filename": "punk-og-dark.jpg",
+          "path": "/jpg/punk/punk-og-dark.jpg",
+          "relativePath": "punk/punk-og-dark.jpg",
           "mimeType": "image/jpeg",
           "dimensions": {
             "width": 1376,
@@ -231,10 +335,10 @@
             "aspectRatio": "16:9"
           },
           "fileSize": {
-            "bytes": 305630,
-            "formatted": "298.5 KB"
+            "bytes": 116397,
+            "formatted": "113.7 KB"
           },
-          "updatedAt": "2026-09-08T13:28:19.532Z"
+          "updatedAt": "2026-09-09T19:35:40.000Z"
         }
       }
     },
@@ -257,12 +361,19 @@
             "bytes": 368770,
             "formatted": "360.1 KB"
           },
-          "updatedAt": "2026-09-06T07:15:15.674Z"
-        },
-        "light": {
-          "filename": "python-og-light.jpg",
-          "path": "/jpg/python/python-og-light.jpg",
-          "relativePath": "python/python-og-light.jpg",
+          "updatedAt": "2026-09-06T07:15:15.000Z"
+        }
+      }
+    },
+    {
+      "id": "rasta",
+      "name": "Rasta",
+      "category": "rasta",
+      "versions": {
+        "dark": {
+          "filename": "rasta-og-dark.jpg",
+          "path": "/jpg/rasta/rasta-og-dark.jpg",
+          "relativePath": "rasta/rasta-og-dark.jpg",
           "mimeType": "image/jpeg",
           "dimensions": {
             "width": 1376,
@@ -270,10 +381,10 @@
             "aspectRatio": "16:9"
           },
           "fileSize": {
-            "bytes": 281140,
-            "formatted": "274.6 KB"
+            "bytes": 119406,
+            "formatted": "116.6 KB"
           },
-          "updatedAt": "2026-09-08T13:28:19.534Z"
+          "updatedAt": "2026-09-09T19:35:40.000Z"
         }
       }
     },
@@ -296,12 +407,19 @@
             "bytes": 456879,
             "formatted": "446.2 KB"
           },
-          "updatedAt": "2026-09-06T07:02:33.640Z"
-        },
-        "light": {
-          "filename": "react-og-light.jpg",
-          "path": "/jpg/react/react-og-light.jpg",
-          "relativePath": "react/react-og-light.jpg",
+          "updatedAt": "2026-09-06T07:02:33.000Z"
+        }
+      }
+    },
+    {
+      "id": "rocker",
+      "name": "Rocker",
+      "category": "rocker",
+      "versions": {
+        "dark": {
+          "filename": "rocker-og-dark.jpg",
+          "path": "/jpg/rocker/rocker-og-dark.jpg",
+          "relativePath": "rocker/rocker-og-dark.jpg",
           "mimeType": "image/jpeg",
           "dimensions": {
             "width": 1376,
@@ -309,10 +427,10 @@
             "aspectRatio": "16:9"
           },
           "fileSize": {
-            "bytes": 441400,
-            "formatted": "431.1 KB"
+            "bytes": 120219,
+            "formatted": "117.4 KB"
           },
-          "updatedAt": "2026-09-08T13:28:19.537Z"
+          "updatedAt": "2026-09-09T19:35:40.000Z"
         }
       }
     },
@@ -335,23 +453,7 @@
             "bytes": 390939,
             "formatted": "381.8 KB"
           },
-          "updatedAt": "2026-09-07T12:34:33.046Z"
-        },
-        "light": {
-          "filename": "terminal-og-light.jpg",
-          "path": "/jpg/terminal/terminal-og-light.jpg",
-          "relativePath": "terminal/terminal-og-light.jpg",
-          "mimeType": "image/jpeg",
-          "dimensions": {
-            "width": 1376,
-            "height": 768,
-            "aspectRatio": "16:9"
-          },
-          "fileSize": {
-            "bytes": 414622,
-            "formatted": "404.9 KB"
-          },
-          "updatedAt": "2026-09-08T13:28:19.539Z"
+          "updatedAt": "2026-09-07T12:34:33.000Z"
         }
       }
     },
@@ -374,23 +476,7 @@
             "bytes": 369621,
             "formatted": "361.0 KB"
           },
-          "updatedAt": "2026-09-08T14:05:21.897Z"
-        },
-        "light": {
-          "filename": "theme-og-light.jpg",
-          "path": "/jpg/theme/theme-og-light.jpg",
-          "relativePath": "theme/theme-og-light.jpg",
-          "mimeType": "image/jpeg",
-          "dimensions": {
-            "width": 1376,
-            "height": 768,
-            "aspectRatio": "16:9"
-          },
-          "fileSize": {
-            "bytes": 319575,
-            "formatted": "312.1 KB"
-          },
-          "updatedAt": "2026-09-08T14:05:21.928Z"
+          "updatedAt": "2026-09-08T14:05:21.000Z"
         }
       }
     },
@@ -413,23 +499,7 @@
             "bytes": 434717,
             "formatted": "424.5 KB"
           },
-          "updatedAt": "2026-09-06T07:05:31.060Z"
-        },
-        "light": {
-          "filename": "ts-og-light.jpg",
-          "path": "/jpg/typescript/ts-og-light.jpg",
-          "relativePath": "typescript/ts-og-light.jpg",
-          "mimeType": "image/jpeg",
-          "dimensions": {
-            "width": 1376,
-            "height": 768,
-            "aspectRatio": "16:9"
-          },
-          "fileSize": {
-            "bytes": 410776,
-            "formatted": "401.1 KB"
-          },
-          "updatedAt": "2026-09-08T13:28:19.543Z"
+          "updatedAt": "2026-09-06T07:05:31.000Z"
         }
       }
     },
@@ -452,23 +522,7 @@
             "bytes": 94582,
             "formatted": "92.4 KB"
           },
-          "updatedAt": "2026-09-08T09:25:13.111Z"
-        },
-        "light": {
-          "filename": "uberedux-og-light.jpg",
-          "path": "/jpg/uberedux/uberedux-og-light.jpg",
-          "relativePath": "uberedux/uberedux-og-light.jpg",
-          "mimeType": "image/jpeg",
-          "dimensions": {
-            "width": 1376,
-            "height": 768,
-            "aspectRatio": "16:9"
-          },
-          "fileSize": {
-            "bytes": 91830,
-            "formatted": "89.7 KB"
-          },
-          "updatedAt": "2026-09-08T13:28:19.545Z"
+          "updatedAt": "2026-09-08T09:25:13.000Z"
         }
       }
     }

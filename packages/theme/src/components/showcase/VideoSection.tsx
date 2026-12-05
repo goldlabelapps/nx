@@ -45,7 +45,7 @@ export function VideoSection({
             <Video className="h-3.5 w-3.5" />
             <span>Walkthroughs & Demos</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-normal text-slate-900 tracking-tight">
             {title}
           </h2>
           {subtitle && (
@@ -99,7 +99,7 @@ export function VideoSection({
                 <span>{activeVideo.duration}</span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+              <h3 className="text-2xl sm:text-3xl font-normal text-slate-900 leading-tight">
                 {activeVideo.tagline || activeVideo.title}
               </h3>
 

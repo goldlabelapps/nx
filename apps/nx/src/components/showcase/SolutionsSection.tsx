@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { siteConfig } from "@/config";
+import { solutionsConfig } from "@/lib/nxConfig";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Check, ShieldCheck } from "lucide-react";
@@ -18,16 +18,16 @@ export function SolutionsSection() {
             <span>Pricing</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-            {siteConfig.solutions.title}
+            {solutionsConfig.title}
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600">
-            {siteConfig.solutions.subtitle}
+            {solutionsConfig.subtitle}
           </p>
         </div>
 
         {/* Tier Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {siteConfig.solutions.cards.map((card: SolutionCard) => {
+          {solutionsConfig.cards.map((card: SolutionCard) => {
             const isFeatured = card.highlighted;
 
             return (

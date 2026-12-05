@@ -1,18 +1,17 @@
 ---
-order: 9042
-title: VS Code Runtime Configuration
+order: 60
+title: VS Code Configuration
 description: Overview of permanent command line arguments and runtime configurations for VS Code.
+category: Developer Guide
 icon: Settings
-tags: vscode, configuration, dev-tools
+tags: ["vscode", "configuration", "dev-tools", "editor"]
 era: era-5
-category: Engineering & Stack
+image: developer
 ---
 
 # VS Code Runtime Configuration (`argv.json`)
 
 The `argv.json` file allows developers to pass permanent runtime command line arguments to VS Code to adjust rendering performance, crash reporting, and hardware acceleration options.
-
-
 
 ## Key Settings Overview
 

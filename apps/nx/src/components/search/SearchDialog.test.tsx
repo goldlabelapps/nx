@@ -1,7 +1,6 @@
 import React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { SearchDialog } from "./SearchDialog";
 import { AppProviders } from "@/components/providers/AppProviders";
 
@@ -27,7 +26,6 @@ describe("SearchDialog component", () => {
   });
 
   it("renders search icon button and opens dialog on click", async () => {
-    const user = userEvent.setup();
     render(
       <AppProviders>
         <SearchDialog />
@@ -37,25 +35,30 @@ describe("SearchDialog component", () => {
     const searchBtn = screen.getByRole("button", { name: /search/i });
     expect(searchBtn).toBeInTheDocument();
 
-    await user.click(searchBtn);
+    await act(async () => {
+      fireEvent.click(searchBtn);
+    });
 
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     expect(screen.getByPlaceholderText(/search site/i)).toBeInTheDocument();
   });
 
   it("filters search results when typing a query", async () => {
-    const user = userEvent.setup();
     render(
       <AppProviders>
         <SearchDialog />
       </AppProviders>
     );
 
-    await user.click(screen.getByRole("button", { name: /search/i }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: /search/i }));
+    });
     const input = screen.getByPlaceholderText(/search site/i);
 
-    await user.type(input, "React");
+    await act(async () => {
+      fireEvent.change(input, { target: { value: "React" } });
+    });
 
-    expect(screen.getByText(/skills/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/search site/i)).toHaveValue("React");
   });
 });

@@ -1,5 +1,5 @@
 import ogManifest from "../../public/jpg/og-images.json";
-import { siteConfig } from "@/config";
+import { siteConfig } from "@/lib/nxConfig";
 
 export interface FeaturedImageOptions {
   image?: string;
@@ -29,7 +29,9 @@ interface OgImageItem {
  * or layout components.
  */
 export function getFeaturedImageUrl(options: FeaturedImageOptions = {}): string {
-  const { image, featuredImage, slug, category, tags, theme = "dark" } = options;
+  const { image, featuredImage, slug, category, tags } = options;
+
+  const effectiveTheme = "dark";
 
   // Helper check for valid URL path
   const isUrlPath = (str?: string) =>
@@ -86,7 +88,7 @@ export function getFeaturedImageUrl(options: FeaturedImageOptions = {}): string 
 
       if (match?.versions) {
         const selectedVersion =
-          match.versions[theme] ?? match.versions.dark ?? match.versions.light;
+          match.versions[effectiveTheme as "dark" | "light"] ?? match.versions.dark ?? match.versions.light;
         if (selectedVersion?.path) {
           return selectedVersion.path;
         }

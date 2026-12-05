@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import Link from "next/link";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
 import Image from "next/image";
 import { Copy, Check, FileText } from "lucide-react";
 import { useSiteConfig } from "../../context/ConfigContext";

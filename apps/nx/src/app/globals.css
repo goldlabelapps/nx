@@ -18,15 +18,15 @@
 
   .dark {
     color-scheme: dark;
-    --background: #2B2B2B;
-    --background-secondary: #1E293B;
-    --paper: #1E293B;
+    --background: #000000;
+    --background-secondary: #000000;
+    --paper: #171717;
     --primary: #f8fafc;
     --primary-hover: #e2e8f0;
-    --secondary: #94A3B8;
+    --secondary: #a3a3a3;
     --foreground: #F8FAFC;
-    --foreground-muted: #94A3B8;
-    --card-bg: #1E293B;
+    --foreground-muted: #a3a3a3;
+    --card-bg: #171717;
     --card-border: rgba(255, 255, 255, 0.1);
   }
 
@@ -82,6 +82,10 @@
     background-color: #0f172a;
     color: #ffffff;
   }
+
+  a, a:link, a:visited {
+    color: inherit;
+  }
 }
 
 /*
@@ -91,25 +95,39 @@
  * utilities whenever the `.dark` class is active. Being unlayered, they take
  * precedence over Tailwind's utility layer regardless of specificity.
  */
-.dark [class*="bg-white"] {
-  background-color: #1e293b;
+.dark body {
+  background-color: #000000 !important;
+}
+
+.dark a:not([class*="bg-"]),
+.dark a:not([class*="bg-"]):link,
+.dark a:not([class*="bg-"]):visited {
+  color: #ffffff !important;
+}
+
+.dark a:not([class*="bg-"]):hover {
+  color: #22d3ee !important;
+}
+
+.dark *:not(body)[class*="bg-white"] {
+  background-color: #171717;
 }
 
 .dark [class*="bg-slate-50"] {
-  background-color: #111827;
+  background-color: #000000;
 }
 
 .dark [class*="bg-slate-100"] {
-  background-color: #1e293b;
+  background-color: #171717;
 }
 
 .dark [class*="bg-slate-200"] {
-  background-color: #334155;
+  background-color: #262626;
 }
 
 .dark [class*="bg-gradient-to-b"] {
   background-image: none;
-  background-color: #1e293b;
+  background-color: #171717;
 }
 
 .dark [class*="text-slate-900"] {
@@ -242,7 +260,7 @@
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: #2B2B2B;
+  background: #000000;
 }
 
 .dark ::-webkit-scrollbar-thumb {

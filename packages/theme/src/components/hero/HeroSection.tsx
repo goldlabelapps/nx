@@ -18,7 +18,7 @@ export function HeroSection({ config, badgeLabel }: HeroSectionProps) {
   const pillBadge = badgeLabel || siteConfig.statement.badge || "Modular Application Template";
 
   return (
-    <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-28 sm:pt-36 pb-16 overflow-hidden">
+    <section className="relative min-h-[45vh] flex flex-col items-center justify-center pt-14 sm:pt-18 pb-8 overflow-hidden">
       <ParticleCanvas config={hero.particleField} />
       
       <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] sm:w-[900px] h-[400px] bg-gradient-to-tr from-[#012867]/15 via-slate-500/10 to-transparent rounded-full blur-3xl opacity-75" />
@@ -29,7 +29,7 @@ export function HeroSection({ config, badgeLabel }: HeroSectionProps) {
           <span>{pillBadge}</span>
         </div>
 
-        <h1 className="text-5xl sm:text-7xl lg:text-8xl font-medium tracking-tight text-slate-900 max-w-4xl mx-auto leading-[1.05]">
+        <h1 className="text-5xl sm:text-7xl lg:text-8xl font-normal tracking-tight text-slate-900 max-w-4xl mx-auto leading-[1.05]">
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#012867] via-[#01358d] to-[#011f52]">
             {hero.headline}
           </span>

@@ -13,21 +13,43 @@ vi.mock("@/components/hero/ParticleCanvas", () => ({
   ParticleCanvas: () => <div data-testid="mock-particle-canvas" />,
 }));
 
+vi.mock("@goldlabelapps/uberedux", () => {
+  const MockLink = React.forwardRef<
+    HTMLAnchorElement,
+    React.AnchorHTMLAttributes<HTMLAnchorElement> & { href?: string }
+  >(function MockLink({ href, children, ...props }, ref) {
+    return (
+      <a href={href} ref={ref} {...props}>
+        {children}
+      </a>
+    );
+  });
+  MockLink.displayName = "MockAppRouterLink";
+  return {
+    AppRouterLink: MockLink,
+  };
+});
+
 vi.mock("@goldlabelapps/flash", () => ({
-  CleverText: ({ text }: { text: string }) => <span>{text}</span>,
+  CleverText: ({ text }: { text: string }) => <span data-testid="clever-text">{text}</span>,
 }));
 
-import ExperiencePage from "./experience/page";
-
 describe("HomePage assembly", () => {
-  it("renders home page with hero search bar section", () => {
+  it("renders framework landing page with headline, tech tags, and CleverText", () => {
     render(<HomePage />);
-    expect(screen.queryByText("Instant Search • 20+ Years Web Development")).not.toBeInTheDocument();
-    expect(screen.getByPlaceholderText(/Search 20\+ years/i)).toBeInTheDocument();
-  });
+    const openSourceLink = screen.getByRole("link", { name: /Open Source/i });
+    expect(openSourceLink).toBeInTheDocument();
+    expect(openSourceLink).toHaveAttribute("href", "https://github.com/goldlabelapps/nx");
+    expect(openSourceLink).toHaveAttribute("target", "_blank");
 
-  it("renders static /experience page with ErasTimeline component", () => {
-    render(<ExperiencePage />);
-    expect(screen.getByText(/every era/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/NX°/i)[0]).toBeInTheDocument();
+    expect(screen.getByText(/rapidly bootstrapping modern apps/i)).toBeInTheDocument();
+    expect(screen.getByText("Government Standard")).toBeInTheDocument();
+    expect(screen.getByText("Foundational governance, security, and hygiene baseline.")).toBeInTheDocument();
+    expect(screen.getByText("AGENTS.md")).toBeInTheDocument();
+    expect(screen.getByText("Developer Overview")).toBeInTheDocument();
+    expect(screen.getByText("Developer Guide")).toBeInTheDocument();
+    expect(screen.getByText("Installation & Setup")).toBeInTheDocument();
+    expect(screen.getByText("Testing & Verification")).toBeInTheDocument();
   });
 });

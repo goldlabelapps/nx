@@ -4,7 +4,7 @@ import { render, screen, fireEvent, waitFor, act } from "@testing-library/react"
 import userEvent from "@testing-library/user-event";
 import { Header } from "./Header";
 import { AppProviders } from "@/components/providers/AppProviders";
-import { siteConfig } from "@/config";
+import { siteConfig } from "@/lib/nxConfig";
 
 const pushMock = vi.fn();
 const refreshMock = vi.fn();
@@ -37,63 +37,93 @@ describe("Header component", () => {
     vi.stubGlobal("confirm", vi.fn().mockReturnValue(true));
   });
 
-  it("renders brand logo and navigation links", () => {
-    render(<AppProviders><Header /></AppProviders>);
+  it("renders brand logo and navigation links", async () => {
+    await act(async () => {
+      render(<AppProviders><Header /></AppProviders>);
+    });
     expect(screen.getByLabelText(siteConfig.brand.name)).toBeInTheDocument();
 
     siteConfig.navigation.links.forEach((link) => {
-      expect(screen.getByText(link.label)).toBeInTheDocument();
+      if (link.icon === "Github") {
+        expect(screen.getByTitle(link.label)).toBeInTheDocument();
+      } else {
+        expect(screen.getByText(link.label)).toBeInTheDocument();
+      }
     });
   });
 
-  it("passes iconOnly prop to logo when iconOnly is set", () => {
-    const { container } = render(<AppProviders><Header iconOnly /></AppProviders>);
+  it("passes iconOnly prop to logo when iconOnly is set", async () => {
+    let container: HTMLElement;
+    await act(async () => {
+      const res = render(<AppProviders><Header iconOnly /></AppProviders>);
+      container = res.container;
+    });
     expect(screen.getByLabelText(siteConfig.brand.name)).toBeInTheDocument();
-    expect(container.querySelector("span.font-extrabold")).not.toBeInTheDocument();
+    expect(container!.querySelector("span.font-extrabold")).not.toBeInTheDocument();
   });
 
-  it("renders sign-in action when signed out, and opens settings dialog with settings icon button", async () => {
+  it("renders sign-in action when toggle menu is toggled open, and opens sign-in dialog when clicked", async () => {
     render(<AppProviders><Header /></AppProviders>);
-    expect(screen.getByRole("link", { name: /sign in/i })).toBeInTheDocument();
 
-    const user = userEvent.setup();
+    const userMenuBtn = screen.getByRole("button", { name: /toggle menu/i });
+    fireEvent.click(userMenuBtn);
+
+    const signInBtn = screen.getByRole("button", { name: /sign in/i });
+    expect(signInBtn).toBeInTheDocument();
+
+    fireEvent.click(signInBtn);
+
+    expect(screen.getByRole("dialog", { name: /sign in/i })).toBeInTheDocument();
+  });
+
+  it("opens Reset App Data confirm dialog when button is clicked inside settings", async () => {
+    await act(async () => {
+      render(<AppProviders><Header /></AppProviders>);
+    });
+
+    const userMenuBtn = screen.getByRole("button", { name: /toggle menu/i });
+    await act(async () => {
+      fireEvent.click(userMenuBtn);
+    });
+
     const settingsBtn = screen.getByRole("button", { name: /settings/i });
-    expect(settingsBtn).toBeInTheDocument();
+    await act(async () => {
+      fireEvent.click(settingsBtn);
+    });
 
-    await user.click(settingsBtn);
+    const resetBtn = screen.getByRole("button", { name: /reset app/i });
+    await act(async () => {
+      fireEvent.click(resetBtn);
+    });
 
-    expect(screen.getByRole("dialog", { name: /settings/i })).toBeInTheDocument();
-    expect(screen.getByText(/appearance/i)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /sign out & clear/i })).toBeInTheDocument();
-  });
+    expect(screen.getByRole("dialog", { name: /reset app data\?/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /reset app data/i })).toBeInTheDocument();
+  }, 30000);
 
-  it("opens Sign Out & Clear Data confirm dialog when button is clicked inside settings", async () => {
-    render(<AppProviders><Header /></AppProviders>);
-    const user = userEvent.setup();
-
-    await user.click(screen.getByRole("button", { name: /settings/i }));
-    await user.click(screen.getByRole("button", { name: /sign out & clear/i }));
-
-    expect(screen.getByRole("dialog", { name: /sign out & clear data\?/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /sign out & clear data/i })).toBeInTheDocument();
-  });
-
-  it("replaces sign-in actions with account link when authenticated", async () => {
-    const fetchMock = vi.fn().mockResolvedValueOnce({
+  it("replaces sign-in action with account avatar link when authenticated", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({ authenticated: true }),
     });
 
     vi.stubGlobal("fetch", fetchMock);
 
-    render(<AppProviders><Header /></AppProviders>);
+    await act(async () => {
+      render(<AppProviders><Header /></AppProviders>);
+    });
+
+    const user = userEvent.setup();
+    const userMenuBtn = await screen.findByRole("button", { name: /toggle menu/i });
+    await act(async () => {
+      await user.click(userMenuBtn);
+    });
 
     await waitFor(() => {
       expect(screen.getByRole("link", { name: /account/i })).toBeInTheDocument();
     });
 
-    expect(screen.queryByRole("link", { name: /sign in/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /^sign out$/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /account/i })).toHaveAttribute("href", "/account");
+    expect(screen.queryByRole("button", { name: /sign in/i })).not.toBeInTheDocument();
   });
 
   it("updates background styling on scroll", async () => {

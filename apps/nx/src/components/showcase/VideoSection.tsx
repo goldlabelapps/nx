@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { siteConfig } from "@/config";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
+import { videosConfig, brandConfig } from "@/lib/nxConfig";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { VideoModal } from "@/components/hero/VideoModal";
@@ -22,7 +22,7 @@ export function VideoSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const videos: VideoItem[] = siteConfig.videos?.items || [];
+  const videos: VideoItem[] = videosConfig?.items || [];
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev === 0 ? videos.length - 1 : prev - 1));
@@ -58,13 +58,13 @@ export function VideoSection() {
 
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:!text-white">
             <CleverText
-              text={siteConfig.videos?.title || `${siteConfig.brand.name} in Action`}
+              text={videosConfig?.title || `${brandConfig.name} in Action`}
               speed={40}
               style={{ fontFamily: "inherit" }}
             />
           </h2>
           <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            {siteConfig.videos?.subtitle || "Watch live demonstration recordings of the app's core flows, dashboard, and mobile experience."}
+            {videosConfig?.subtitle || "Watch live demonstration recordings of the app's core flows, dashboard, and mobile experience."}
           </p>
         </div>
 

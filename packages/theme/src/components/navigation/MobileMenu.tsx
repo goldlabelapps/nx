@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
 import { Menu, X, ChevronDown, ExternalLink } from "lucide-react";
 import { useSiteConfig } from "../../context/ConfigContext";
 import type { DropdownItem } from "../../types";

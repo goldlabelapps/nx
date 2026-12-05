@@ -1,59 +1,59 @@
 import { createTheme } from '@mui/material/styles';
 import type { DesignSystemMode, DesignSystemThemeConfig } from '../design-system/types';
 
-export function createAppTheme(mode: DesignSystemMode = 'light', themeConfig?: DesignSystemThemeConfig) {
+export function createAppTheme(mode: DesignSystemMode = 'dark', themeConfig?: DesignSystemThemeConfig) {
   const isDark = mode === 'dark';
-  const resolvedPrimary = themeConfig?.primary ?? (isDark ? '#FFFFFF' : '#5A5A5A');
-  const resolvedSecondary = themeConfig?.secondary ?? (isDark ? '#F5F5F5' : '#7A7A7A');
+  const resolvedPrimary = themeConfig?.primary ?? (isDark ? '#0CF3DA' : '#126A71');
+  const resolvedSecondary = themeConfig?.secondary ?? (isDark ? '#24C3B2' : '#24C3B2');
 
-  const palette = {
+  const paletteMap = {
     dark: {
       primary: resolvedPrimary,
       secondary: resolvedSecondary,
-      background: '#111111',
-      paper: '#1C1C1C',
-      text: '#FFFFFF',
-      textSecondary: '#CBD5E1',
-      border: 'rgba(255, 255, 255, 0.16)',
-      borderSoft: 'rgba(255, 255, 255, 0.10)',
-      shadow: '0 12px 40px rgba(0, 0, 0, 0.35)',
-      buttonShadow: '0 12px 30px rgba(0, 0, 0, 0.4)',
+      background: '#126A71',
+      paper: '#0b2529',
+      text: '#f0fdfc',
+      textSecondary: '#7fc3be',
+      border: 'rgba(12, 243, 218, 0.18)',
+      borderSoft: 'rgba(12, 243, 218, 0.10)',
+      shadow: '0 12px 40px rgba(0, 0, 0, 0.5)',
+      buttonShadow: '0 12px 30px rgba(12, 243, 218, 0.25)',
       error: {
         main: '#F87171',
         light: '#FCA5A5',
         dark: '#EF4444',
-        contrastText: '#0F172A',
+        contrastText: '#041416',
       },
       warning: {
         main: '#FBBF24',
         light: '#FDE047',
         dark: '#F59E0B',
-        contrastText: '#0F172A',
+        contrastText: '#041416',
       },
       info: {
-        main: '#38BDF8',
-        light: '#7DD3FC',
-        dark: '#0284C7',
-        contrastText: '#0F172A',
+        main: '#0CF3DA',
+        light: '#7DF7EA',
+        dark: '#24C3B2',
+        contrastText: '#041416',
       },
       success: {
         main: '#4ADE80',
         light: '#86EFAC',
         dark: '#22C55E',
-        contrastText: '#0F172A',
+        contrastText: '#041416',
       },
     },
     light: {
       primary: resolvedPrimary,
       secondary: resolvedSecondary,
-      background: '#FFFFFF',
+      background: '#126A71',
       paper: '#FFFFFF',
-      text: '#1E1E1E',
-      textSecondary: '#5A5A5A',
-      border: 'rgba(31, 31, 31, 0.14)',
-      borderSoft: 'rgba(31, 31, 31, 0.08)',
-      shadow: '0 12px 40px rgba(31, 31, 31, 0.12)',
-      buttonShadow: '0 12px 30px rgba(31, 31, 31, 0.18)',
+      text: '#0d3236',
+      textSecondary: '#3d6a6f',
+      border: 'rgba(18, 106, 113, 0.16)',
+      borderSoft: 'rgba(18, 106, 113, 0.08)',
+      shadow: '0 12px 40px rgba(18, 106, 113, 0.12)',
+      buttonShadow: '0 12px 30px rgba(18, 106, 113, 0.18)',
       error: {
         main: '#DC2626',
         light: '#EF4444',
@@ -67,9 +67,9 @@ export function createAppTheme(mode: DesignSystemMode = 'light', themeConfig?: D
         contrastText: '#FFFFFF',
       },
       info: {
-        main: '#2563EB',
-        light: '#3B82F6',
-        dark: '#1E40AF',
+        main: '#126A71',
+        light: '#24C3B2',
+        dark: '#0e545a',
         contrastText: '#FFFFFF',
       },
       success: {
@@ -79,7 +79,8 @@ export function createAppTheme(mode: DesignSystemMode = 'light', themeConfig?: D
         contrastText: '#FFFFFF',
       },
     },
-  }[mode];
+  };
+  const palette = paletteMap[mode && mode in paletteMap ? (mode as keyof typeof paletteMap) : 'light'];
 
   const resolvedPalette = {
     ...palette,
@@ -94,11 +95,11 @@ export function createAppTheme(mode: DesignSystemMode = 'light', themeConfig?: D
       mode,
       primary: {
         main: resolvedPalette.primary,
-        contrastText: isDark ? '#111111' : '#FFFFFF',
+        contrastText: isDark ? '#041416' : '#FFFFFF',
       },
       secondary: {
         main: resolvedPalette.secondary,
-        contrastText: isDark ? '#111111' : '#FFFFFF',
+        contrastText: isDark ? '#041416' : '#FFFFFF',
       },
       error: palette.error,
       warning: palette.warning,
@@ -138,6 +139,32 @@ export function createAppTheme(mode: DesignSystemMode = 'light', themeConfig?: D
         fontWeight: 400,
         fontSize: '1.5rem',
         color: resolvedPalette.secondary,
+      },
+      h4: {
+        fontFamily: 'var(--font-title)',
+        fontWeight: 400,
+        fontSize: '1.25rem',
+        color: resolvedPalette.secondary,
+      },
+      h5: {
+        fontFamily: 'var(--font-title)',
+        fontWeight: 400,
+        fontSize: '1.1rem',
+        color: resolvedPalette.secondary,
+      },
+      h6: {
+        fontFamily: 'var(--font-title)',
+        fontWeight: 400,
+        fontSize: '1rem',
+        color: resolvedPalette.secondary,
+      },
+      subtitle1: {
+        fontFamily: 'var(--font-title)',
+        fontWeight: 400,
+      },
+      subtitle2: {
+        fontFamily: 'var(--font-title)',
+        fontWeight: 400,
       },
       button: {
         textTransform: 'none',

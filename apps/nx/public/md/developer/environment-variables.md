@@ -1,15 +1,16 @@
 ---
-order: 9517
+order: 40
 title: Environment Variables
-description: NX repository documentation
-icon: docs
-tags: configuration, environment-variables, devops
-image: developer
+description: Comprehensive reference of client-side and server-side environment variables for NX°.
+category: Developer Guide
+icon: Key
+tags: ["configuration", "environment-variables", "devops", "security"]
+image: terminal
 ---
 
 # Environment Variables Reference
 
-This document provides a comprehensive list of all client-side and server-side environment variables required across **GpxRoute°**.
+This document provides a comprehensive list of all client-side and server-side environment variables required across **NX°**.
 
 ---
 

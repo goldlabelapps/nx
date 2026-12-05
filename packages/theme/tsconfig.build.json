@@ -11,7 +11,13 @@
     "isolatedModules": false,
     "jsx": "react-jsx",
     "rootDir": "src",
-    "paths": {},
+    "baseUrl": ".",
+    "paths": {
+      "@goldlabelapps/flash": ["../flash/dist"],
+      "@goldlabelapps/flash/*": ["../flash/dist/*"],
+      "@goldlabelapps/uberedux": ["../uberedux/dist"],
+      "@goldlabelapps/uberedux/*": ["../uberedux/dist/*"]
+    },
     "moduleResolution": "bundler"
   },
   "include": ["src/**/*"],

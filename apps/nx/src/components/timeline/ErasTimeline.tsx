@@ -13,7 +13,7 @@ import {
   Clock,
   RotateCcw,
 } from "lucide-react";
-import Link from "next/link";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
 import { Slider } from "@mui/material";
 import { cn } from "@/lib/utils";
 
@@ -23,9 +23,10 @@ const getServerSnapshot = () => false;
 
 interface ErasTimelineProps {
   onlyTimeline?: boolean;
+  heroSearchBar?: React.ReactNode;
 }
 
-export function ErasTimeline({ onlyTimeline = false }: ErasTimelineProps) {
+export function ErasTimeline({ onlyTimeline = false, heroSearchBar }: ErasTimelineProps) {
   const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
   // sliderIndex: 0 = All Eras (1999–Present), 1..eras.length = Era 1..N
   const [sliderIndex, setSliderIndex] = useState<number>(0);
@@ -107,7 +108,7 @@ export function ErasTimeline({ onlyTimeline = false }: ErasTimelineProps) {
             onClick={() => setSliderIndex(0)}
             className={cn(
               "flex flex-col items-center cursor-pointer transition-all text-left group",
-              sliderIndex === 0 ? "scale-105" : "opacity-70 hover:opacity-100"
+              sliderIndex === 0 ? "scale-105" : "opacity-85 hover:opacity-100"
             )}
           >
             <span
@@ -121,12 +122,12 @@ export function ErasTimeline({ onlyTimeline = false }: ErasTimelineProps) {
             <span
               className={cn(
                 "text-[11px] sm:text-xs font-bold transition-colors",
-                sliderIndex === 0 ? "text-indigo-600 dark:text-indigo-400" : "text-slate-500 dark:text-slate-400"
+                sliderIndex === 0 ? "text-indigo-600 dark:text-indigo-400" : "text-slate-600 dark:text-slate-200"
               )}
             >
               All
             </span>
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 hidden sm:inline">1999–26</span>
+            <span className="text-[10px] text-slate-500 dark:text-slate-300 hidden sm:inline">1999–26</span>
           </button>
 
           {eras.map((era, index) => {
@@ -139,7 +140,7 @@ export function ErasTimeline({ onlyTimeline = false }: ErasTimelineProps) {
                 onClick={() => setSliderIndex(step)}
                 className={cn(
                   "flex flex-col items-center cursor-pointer transition-all group",
-                  isSelected ? "scale-105" : "opacity-70 hover:opacity-100"
+                  isSelected ? "scale-105" : "opacity-85 hover:opacity-100"
                 )}
               >
                 <span
@@ -154,12 +155,12 @@ export function ErasTimeline({ onlyTimeline = false }: ErasTimelineProps) {
                 <span
                   className={cn(
                     "text-[11px] sm:text-xs font-bold transition-colors line-clamp-1 max-w-[60px] sm:max-w-none text-center",
-                    isSelected ? "text-indigo-600 dark:text-indigo-400" : "text-slate-600 dark:text-slate-400"
+                    isSelected ? "text-indigo-600 dark:text-indigo-400" : "text-slate-700 dark:text-slate-200"
                   )}
                 >
                   {era.years.split("–")[0]}
                 </span>
-                <span className="text-[10px] text-slate-400 dark:text-slate-500 hidden md:inline max-w-[70px] truncate">
+                <span className="text-[10px] text-slate-500 dark:text-slate-300 hidden md:inline max-w-[70px] truncate">
                   {era.name.split(" ")[0]}
                 </span>
               </button>
@@ -316,17 +317,17 @@ export function ErasTimeline({ onlyTimeline = false }: ErasTimelineProps) {
   }
 
   return (
-    <section id="timeline" className="relative z-10 w-full max-w-5xl mx-auto px-4 py-4 sm:py-6">
-      <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 dark:border-slate-800 space-y-8">
+    <section id="timeline" className="relative z-10 w-full max-w-5xl mx-auto px-4 pt-12 sm:pt-20 pb-8">
+      <div className="text-slate-900 dark:text-slate-100 space-y-8">
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#C09F52]/10 border border-[#85580C]/30 dark:border-[#C09F52]/30 text-xs font-bold text-[#85580C] dark:text-[#F1D57A]">
             <Briefcase className="w-3.5 h-3.5" />
-            <span>Experience</span>
+            <span>Career</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:!text-white">
-            <CleverText text="engineering every era" speed={40} style={{ fontFamily: "inherit" }} />
+            <CleverText text="JavaScript across every era" speed={40} style={{ fontFamily: "inherit" }} />
           </h2>
           <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
             Use the linear timeline slider or select a web era to explore 20+ years of fullstack professional experience.
@@ -335,6 +336,13 @@ export function ErasTimeline({ onlyTimeline = false }: ErasTimelineProps) {
 
         {/* Interactive Era Timeline Slider */}
         {timelineContent}
+
+        {/* Hero Search Component rendered underneath the timeline */}
+        {heroSearchBar && (
+          <div className="-mt-4">
+            {heroSearchBar}
+          </div>
+        )}
       </div>
 
       {/* Eras Ribbon Filter Grid */}

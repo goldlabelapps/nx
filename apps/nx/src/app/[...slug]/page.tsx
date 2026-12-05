@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getGuideBySlug, getAllGuides, getGuideStaticSlugs } from "@/lib/markdown";
-import { GuideLayout } from "@/components/guide/GuideLayout";
-import { MarkdownContent } from "@/components/guide/MarkdownContent";
-import { siteConfig } from "@/config";
+import { getMarkdownBySlug, getAllMarkdown, getMarkdownStaticSlugs } from "@/lib/markdown";
+import { MarkdownLayout } from "@/components/markdown/MarkdownLayout";
+import { MarkdownContent } from "@/components/markdown/MarkdownContent";
+import { siteConfig } from "@/lib/nxConfig";
 import { getFeaturedImageUrl } from "@/lib/images";
 
 interface PageProps {
@@ -13,12 +13,12 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return getGuideStaticSlugs();
+  return getMarkdownStaticSlugs();
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const guide = getGuideBySlug(slug);
+  const guide = getMarkdownBySlug(slug);
 
   if (!guide) {
     return {
@@ -64,17 +64,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function HowToSlugPage({ params }: PageProps) {
   const { slug } = await params;
-  const guide = getGuideBySlug(slug);
+  const guide = getMarkdownBySlug(slug);
 
   if (!guide) {
     notFound();
   }
 
-  const allGuides = getAllGuides();
+  const allGuides = getAllMarkdown();
 
   return (
-    <GuideLayout guides={allGuides} currentGuide={guide}>
+    <MarkdownLayout guides={allGuides} currentGuide={guide}>
       <MarkdownContent content={guide.content} hideFirstH1 filePath={guide.filePath} />
-    </GuideLayout>
+    </MarkdownLayout>
   );
 }

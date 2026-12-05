@@ -23,4 +23,11 @@ describe('heading component', () => {
     render(<Heading as="span" variant="h2">Display title</Heading>);
     expect(screen.getByText('Display title').tagName).toBe('SPAN');
   });
+
+  it('always enforces normal font weight (400) for heading elements', () => {
+    render(<Heading as="h1">Normal Heading</Heading>);
+    const element = screen.getByText('Normal Heading');
+    expect(element.tagName).toBe('H1');
+    expect(window.getComputedStyle(element).fontWeight).toBe('400');
+  });
 });

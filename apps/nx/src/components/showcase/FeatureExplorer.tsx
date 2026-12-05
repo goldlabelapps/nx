@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { siteConfig } from "@/config";
+import { featuresConfig } from "@/lib/nxConfig";
 import {
   Terminal,
   Code2,
@@ -14,7 +14,7 @@ import {
 import { cn } from "@/lib/utils";
 
 export function FeatureExplorer() {
-  const items = siteConfig.features.items;
+  const items = featuresConfig.items;
   const [activeItemId, setActiveItemId] = useState(items[0]?.id || "");
   const [copiedCode, setCopiedCode] = useState(false);
 
@@ -44,11 +44,11 @@ export function FeatureExplorer() {
             <span>Modular Architecture</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-            {siteConfig.features.sectionTitle || "Techstack"}
+            {featuresConfig.sectionTitle || "Techstack"}
           </h2>
-          {siteConfig.features.subtitle && (
+          {featuresConfig.subtitle && (
             <p className="mt-4 text-base sm:text-lg text-slate-600">
-              {siteConfig.features.subtitle}
+              {featuresConfig.subtitle}
             </p>
           )}
         </div>

@@ -25,7 +25,7 @@ export function StatementSection({ config }: StatementSectionProps) {
           </div>
         )}
 
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-slate-100 max-w-4xl mx-auto">
+        <h2 className="text-3xl sm:text-5xl font-normal tracking-tight leading-tight text-slate-100 max-w-4xl mx-auto">
           {statement.headline}
         </h2>
 

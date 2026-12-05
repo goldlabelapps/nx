@@ -1,45 +1,27 @@
 ---
-order: 990
-title: Privacy Policy
-description: Privacy policy and data handling guidelines for Goldlabel Apps Ltd.
-tags: legal, privacy, policy
-icon: shield
-image: goldlabel
+title: "Privacy Policy"
+description: "Privacy policy and data protection practices for NX°."
+order: 1
+category: "Legal"
 ---
 
 # Privacy Policy
 
-**Effective Date:** September 7, 2026
+**Last Updated:** September 2026
 
-Goldlabel Apps Ltd ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclosure, and safeguard your information when you visit our website and applications.
+## Overview
 
-## 1. Information We Collect
+NX° respects your privacy and is committed to protecting user data. This document outlines our principles and practices regarding data collection, usage, and storage.
 
-We may collect personal information that you voluntarily provide to us when you express an interest in obtaining information about us or our products and services, when you participate in activities on our site, or when you contact us directly.
+## Information We Collect
 
-- **Personal Data:** Name, email address, contact preferences, and phone number when voluntarily submitted via contact forms or communication channels.
-- **Technical Data:** IP address, browser type, device details, operating system, and usage telemetry collected automatically for diagnostic and security purposes.
+- **Anonymous Analytics**: Basic usage metrics for site performance.
+- **Account Data**: Authentication identifiers provided during sign-in (e.g. Firebase Auth).
 
-## 2. How We Use Your Information
+## Data Usage & Protection
 
-We use personal information collected via our website for business purposes described below:
+We do not sell, rent, or share personal data with third parties for marketing purposes.
 
-- To provide, operate, and maintain our services.
-- To improve, personalize, and expand our platform.
-- To communicate with you regarding updates, inquiries, or support requests.
-- To detect, prevent, and address technical issues or security vulnerabilities.
+## Contact
 
-## 3. Data Protection & Security
-
-We implement reasonable administrative, technical, and physical security measures to help protect your personal information. However, please also remember that no system or transmission over the internet can be guaranteed to be 100% secure.
-
-## 4. Third-Party Services
-
-We do not sell or rent your personal information to third parties. We may share information with trusted third-party service providers solely to assist in operating our site and delivering services (e.g. hosting, analytics, notification services).
-
-## 5. Contact Us
-
-If you have questions or comments about this Privacy Policy, please contact us at:
-
-- **Email:** goldlabel.apps@gmail.com
-- **Address:** 321-323 High Road, Chadwell Heath, Essex RM6 6AX
+For privacy-related inquiries, please contact `support@goldlabel.pro`.

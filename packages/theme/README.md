@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 - **Hero & Canvas**: `HeroSection`, `ParticleCanvas`, `VideoModal`
 - **Navigation & Footer**: `Header`, `Footer`, `DropdownMenu`, `MobileMenu`, `ShareMenu`, `BrandLogo`, `LogoContextMenu`
 - **Showcase Blocks**: `FeatureExplorer`, `SolutionsSection`, `StatementSection`, `UseCaseSlider`, `VideoSection`, `BlogSection`
-- **Lead Capture & Guides**: `DownloadBanner`, `GuideLayout`, `MarkdownContent`, `VideoLayout`
+- **Lead Capture & Guides**: `DownloadBanner`, `Standard`, `MarkdownContent`, `VideoLayout`
 - **Context & Config**: `ConfigProvider`, `useSiteConfig`, `ThemeProvider`, `useTheme`
 - **Utilities & Types**: `cn`, `detectUserOS`, full TypeScript definitions (`SiteConfig`, `BrandConfig`, etc.)
 
@@ -53,4 +53,4 @@ The [`apps/nx`](../../apps/nx) application serves as the complete reference impl
 
 ## License
 
-MIT ©[Goldlabel Apps Ltd](https://github.com/goldlabelapps)
+MIT ©[Goldlabel°](https://github.com/goldlabelapps)

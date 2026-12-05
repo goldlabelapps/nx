@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
 import { usePathname } from "next/navigation";
 import { FeaturedImage } from "@goldlabelapps/theme";
 import {
@@ -18,7 +18,9 @@ import {
   Sparkles,
   Layers,
   FileText,
+  X,
 } from "lucide-react";
+import { Dialog, IconButton } from "@mui/material";
 import { cn } from "@/lib/utils";
 
 interface VideoLayoutProps {
@@ -97,12 +99,7 @@ export function VideoLayout({ videos, currentVideo }: VideoLayoutProps) {
                 </div>
               </button>
 
-              <nav
-                className={cn(
-                  "space-y-1.5 pt-3 lg:pt-3",
-                  isMobileNavOpen ? "block" : "hidden lg:block"
-                )}
-              >
+              <nav className="hidden lg:block space-y-1.5 pt-3 lg:pt-3">
                 {videos.map((item) => {
                   const isActive =
                     pathname === `/videos/${item.id}` ||
@@ -351,6 +348,108 @@ export function VideoLayout({ videos, currentVideo }: VideoLayoutProps) {
         </main>
         </div>
       </div>
+
+      {/* Mobile Video Playlist Full Screen MUI Dialog */}
+      <Dialog
+        fullScreen
+        open={isMobileNavOpen}
+        onClose={() => setIsMobileNavOpen(false)}
+        aria-labelledby="mobile-video-menu-title"
+        PaperProps={{
+          className: "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100",
+        }}
+      >
+        <div className="flex flex-col h-full bg-white dark:bg-slate-900 p-4 sm:p-6 overflow-y-auto">
+          {/* Header */}
+          <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-2">
+              <Video className="h-5 w-5 text-[#0f172a] dark:text-slate-100" />
+              <h2 id="mobile-video-menu-title" className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Live Walkthroughs & Demos
+              </h2>
+            </div>
+            <IconButton
+              onClick={() => setIsMobileNavOpen(false)}
+              aria-label="Close menu"
+              className="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+            >
+              <X className="h-5 w-5" />
+            </IconButton>
+          </div>
+
+          {/* Playlist Links */}
+          <nav className="flex-1 overflow-y-auto space-y-2">
+            {videos.map((item) => {
+              const isActive =
+                pathname === `/videos/${item.id}` ||
+                (item.id === videos[0]?.id && pathname === "/videos");
+              const itemIsPortrait = item.orientation === "portrait";
+
+              return (
+                <Link
+                  key={item.id}
+                  href={`/videos/${item.id}`}
+                  onClick={() => setIsMobileNavOpen(false)}
+                  className={cn(
+                    "group flex items-start gap-3 p-3.5 rounded-2xl text-xs transition-all duration-200",
+                    isActive
+                      ? "bg-[#0f172a] text-white shadow-md shadow-[#0f172a]/20"
+                      : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800 border border-slate-100 dark:border-slate-800"
+                  )}
+                >
+                  <div
+                    className={cn(
+                      "mt-0.5 rounded-xl p-2 shrink-0 transition-colors",
+                      isActive
+                        ? "bg-white/15 text-white"
+                        : "bg-slate-100 dark:bg-slate-800 text-slate-500 group-hover:bg-[#0f172a]/10 group-hover:text-[#0f172a]"
+                    )}
+                  >
+                    {itemIsPortrait ? (
+                      <Smartphone className="h-4 w-4" />
+                    ) : (
+                      <Play className="h-4 w-4 fill-current" />
+                    )}
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-1 mb-1">
+                      <span
+                        className={cn(
+                          "font-bold truncate",
+                          isActive ? "text-white" : "text-slate-900 dark:text-slate-100"
+                        )}
+                      >
+                        {item.title}
+                      </span>
+                      {item.duration && (
+                        <span
+                          className={cn(
+                            "text-[10px] shrink-0 font-medium",
+                            isActive ? "text-slate-300" : "text-slate-400"
+                          )}
+                        >
+                          {item.duration}
+                        </span>
+                      )}
+                    </div>
+                    {item.tagline && (
+                      <p
+                        className={cn(
+                          "text-[11px] line-clamp-2 leading-relaxed",
+                          isActive ? "text-slate-300" : "text-slate-500 dark:text-slate-400"
+                        )}
+                      >
+                        {item.tagline}
+                      </p>
+                    )}
+                  </div>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </Dialog>
     </div>
   );
 }

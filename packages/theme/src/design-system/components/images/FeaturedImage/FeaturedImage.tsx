@@ -3,8 +3,8 @@
 import ErrorOutlineRoundedIcon from '@mui/icons-material/ErrorOutlineRounded';
 import { Box } from '@mui/material';
 import { alpha, useTheme as useMuiTheme } from '@mui/material/styles';
-import { useState } from 'react';
-import { useTheme as useThemeContext } from '../../../../context/ThemeContext';
+import { useContext, useState } from 'react';
+import { ThemeContext } from '../../../../context/ThemeContext';
 import defaultOgManifest from '../../../../data/og-images.json';
 import type { FeaturedImageProps, OgImageItem, OgImagesManifest } from './types';
 
@@ -12,7 +12,7 @@ function findOgImageItem(manifest: OgImagesManifest, slug: string): OgImageItem 
   if (!slug || !manifest?.items) return undefined;
   const lowerSlug = slug.trim().toLowerCase();
   const directMatch = manifest.items.find(
-    (item) =>
+    (item: OgImageItem) =>
       item.id?.toLowerCase() === lowerSlug ||
       item.category?.toLowerCase() === lowerSlug ||
       item.name?.toLowerCase() === lowerSlug
@@ -22,7 +22,7 @@ function findOgImageItem(manifest: OgImagesManifest, slug: string): OgImageItem 
   const categorySegment = lowerSlug.split('/')[0];
   if (categorySegment && categorySegment !== lowerSlug) {
     return manifest.items.find(
-      (item) =>
+      (item: OgImageItem) =>
         item.id?.toLowerCase() === categorySegment ||
         item.category?.toLowerCase() === categorySegment ||
         item.name?.toLowerCase() === categorySegment
@@ -42,9 +42,9 @@ export default function FeaturedImage({
   borderRadius: propBorderRadius,
   flushTop = false,
 }: FeaturedImageProps) {
-  const contextTheme = useThemeContext()?.theme;
+  const themeContext = useContext(ThemeContext);
   const muiTheme = useMuiTheme();
-  const activeTheme = contextTheme === 'dark' || muiTheme?.palette?.mode === 'dark' ? 'dark' : 'light';
+  const activeTheme = themeContext ? themeContext.theme : (muiTheme?.palette?.mode ?? 'dark');
 
   let resolvedSrc = image?.src;
   let resolvedAlt = typeof alt === 'string' ? alt : (typeof image?.alt === 'string' ? image.alt : null);
@@ -67,7 +67,7 @@ export default function FeaturedImage({
       if (version) {
         resolvedSrc = version.path;
         if (resolvedAlt == null) {
-          resolvedAlt = ogItem.name;
+          resolvedAlt = ogItem.name ?? null;
         }
         if (resolvedImageWidth == null && version.dimensions?.width) {
           resolvedImageWidth = version.dimensions.width;
@@ -109,7 +109,7 @@ export default function FeaturedImage({
         ...(resolvedPaddingTop ? { paddingTop: resolvedPaddingTop } : {}),
         overflow: 'hidden',
         borderRadius: propBorderRadius ?? defaultRadius,
-        bgcolor: 'grey.100',
+        bgcolor: 'transparent',
         position: 'relative',
       }}
     >

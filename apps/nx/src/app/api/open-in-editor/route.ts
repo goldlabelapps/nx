@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { exec } from "child_process";
 import fs from "fs";
 import path from "path";
-import { getGuideBySlug, getAllGuides } from "@/lib/markdown";
+import { getMarkdownBySlug, getAllMarkdown } from "@/lib/markdown";
 
 export async function POST(req: Request) {
   try {
@@ -29,12 +29,12 @@ export async function POST(req: Request) {
         .replace(/^\/|\/$/g, "");
 
       const slugQuery = cleaned || "index";
-      const guide = getGuideBySlug(slugQuery);
+      const guide = getMarkdownBySlug(slugQuery);
 
       if (guide && guide.filePath && fs.existsSync(guide.filePath)) {
         targetFile = guide.filePath;
       } else {
-        const allGuides = getAllGuides();
+        const allGuides = getAllMarkdown();
         const match = allGuides.find(
           (g) =>
             g.cleanSlug === slugQuery ||

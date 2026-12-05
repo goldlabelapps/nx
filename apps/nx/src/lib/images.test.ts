@@ -7,14 +7,16 @@ describe("getFeaturedImageUrl", () => {
     expect(url).toBe("/custom-image.png");
   });
 
-  it("resolves dark theme manifest image for known slug", () => {
-    const url = getFeaturedImageUrl({ slug: "flash", theme: "dark" });
-    expect(url).toBe("/jpg/flash/flash-og-dark.jpg");
+  it("resolves dark theme manifest image for known slug regardless of theme option", () => {
+    const urlDark = getFeaturedImageUrl({ slug: "flash", theme: "dark" });
+    const urlLight = getFeaturedImageUrl({ slug: "flash", theme: "light" });
+    expect(urlDark).toBe("/jpg/flash/flash-og-dark.jpg");
+    expect(urlLight).toBe("/jpg/flash/flash-og-dark.jpg");
   });
 
-  it("resolves light theme manifest image for known slug when requested", () => {
-    const url = getFeaturedImageUrl({ slug: "react", theme: "light" });
-    expect(url).toBe("/jpg/react/react-og-light.jpg");
+  it("resolves dark theme manifest image when configured in nx.config.json", () => {
+    const url = getFeaturedImageUrl({ slug: "react" });
+    expect(url).toBe("/jpg/react/react-og-dark.jpg");
   });
 
   it("resolves image based on matching tags", () => {

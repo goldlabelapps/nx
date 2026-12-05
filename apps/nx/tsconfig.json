@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -19,17 +23,33 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"],
-      "@goldlabelapps/theme": ["../../packages/theme/src"],
-      "@goldlabelapps/theme/*": ["../../packages/theme/src/*"],
-      "@goldlabelapps/notify": ["../../packages/notify/src"],
-      "@goldlabelapps/notify/*": ["../../packages/notify/src/*"],
-      "@goldlabelapps/agent-layer": ["./node_modules/@goldlabelapps/agent-layer/dist/src"],
-      "@goldlabelapps/agent-layer/*": ["./node_modules/@goldlabelapps/agent-layer/dist/src/*"],
-      "@goldlabelapps/saas": ["../../packages/saas/src"],
-      "@goldlabelapps/saas/*": ["../../packages/saas/src/*"],
-      "@goldlabelapps/uberedux": ["./node_modules/@goldlabelapps/uberedux/dist"],
-      "@goldlabelapps/uberedux/*": ["./node_modules/@goldlabelapps/uberedux/dist/*"]
+      "@/*": [
+        "./src/*"
+      ],
+      "@goldlabelapps/theme": [
+        "../../packages/theme/src"
+      ],
+      "@goldlabelapps/theme/*": [
+        "../../packages/theme/src/*"
+      ],
+      "@goldlabelapps/flash": [
+        "../../packages/flash/src"
+      ],
+      "@goldlabelapps/flash/*": [
+        "../../packages/flash/src/*"
+      ],
+      "@goldlabelapps/agent-layer": [
+        "../../packages/agent-layer/src"
+      ],
+      "@goldlabelapps/agent-layer/*": [
+        "../../packages/agent-layer/src/*"
+      ],
+      "@goldlabelapps/uberedux": [
+        "../../packages/uberedux/src"
+      ],
+      "@goldlabelapps/uberedux/*": [
+        "../../packages/uberedux/src/*"
+      ]
     }
   },
   "include": [
@@ -40,5 +60,7 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }

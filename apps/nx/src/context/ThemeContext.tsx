@@ -52,10 +52,23 @@ function getSystemTheme(): ResolvedTheme {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [mode, setModeState] = useState<ThemeMode>(() => getStoredMode() ?? defaultConfigTheme);
-  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() => getSystemTheme());
+  const [mode, setModeState] = useState<ThemeMode>(() => {
+    if (typeof window !== "undefined") {
+      const stored = getStoredMode();
+      if (stored) return stored;
+    }
+    return defaultConfigTheme;
+  });
+  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() => {
+    if (typeof window !== "undefined") {
+      return getSystemTheme();
+    }
+    return defaultResolvedTheme;
+  });
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const handleChange = (e: MediaQueryListEvent) => {
       setSystemTheme(e.matches ? "dark" : "light");

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AppBar, Box, Toolbar } from '@mui/material';
 import Heading from '../../headings/Heading/Heading';
-import type { SiteFooterProps } from './types';
+import type { SiteFooterColumn, SiteFooterLink, SiteFooterProps } from './types';
 
 export default function Footer({ columns = [] }: SiteFooterProps) {
   const [isVisible, setIsVisible] = useState(false);
@@ -11,12 +11,12 @@ export default function Footer({ columns = [] }: SiteFooterProps) {
   const footerRef = useRef<HTMLElement | null>(null);
 
   const visibleColumns = columns
-    .filter((column) => Boolean(column?.title && column?.href))
+    .filter((column: SiteFooterColumn) => Boolean(column?.title && column?.href))
     .slice(0, 4)
-    .map((column) => ({
+    .map((column: SiteFooterColumn) => ({
       title: column.title,
       href: column.href,
-      children: (column.children ?? []).filter((child) => Boolean(child?.title && child?.href)).slice(0, 3),
+      children: (column.children ?? []).filter((child: SiteFooterLink) => Boolean(child?.title && child?.href)).slice(0, 3),
     }));
 
   useEffect(() => {
@@ -140,7 +140,7 @@ export default function Footer({ columns = [] }: SiteFooterProps) {
           className="site-footer-columns"
           
         >
-          {visibleColumns.map((column) => (
+          {visibleColumns.map((column: { title: string; href: string; children: SiteFooterLink[] }) => (
             <section
               key={`${column.href}-${column.title}`}
               aria-label={`${column.title} links`}
@@ -152,7 +152,7 @@ export default function Footer({ columns = [] }: SiteFooterProps) {
               </Heading>
               {column.children.length ? (
                 <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
-                  {column.children.map((child) => (
+                  {column.children.map((child: SiteFooterLink) => (
                     <li key={`${child.href}-${child.title}`}>
                       <a href={child.href}>{child.title}</a>
                     </li>

@@ -40,13 +40,6 @@ export const nxLightStyle = {
     color: '#1E1E1E',
     transition: 'background-color 0.2s ease',
   },
-  a: {
-    color: '#012867',
-    textDecoration: 'none',
-    '&:hover': {
-      color: '#011f52',
-    },
-  },
   code: {
     backgroundColor: '#F1F5F9',
     color: '#0F172A',
@@ -103,13 +96,6 @@ export const nxDarkStyle = {
     backgroundColor: '#111111',
     color: '#F8FAFC',
     transition: 'background-color 0.2s ease',
-  },
-  a: {
-    color: '#F8FAFC',
-    textDecoration: 'none',
-    '&:hover': {
-      color: '#E2E8F0',
-    },
   },
   code: {
     backgroundColor: '#1E293B',

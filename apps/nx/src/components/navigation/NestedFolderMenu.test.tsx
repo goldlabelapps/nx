@@ -2,13 +2,14 @@ import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { NestedFolderMenu } from "./NestedFolderMenu";
-import { GuideMeta } from "@/lib/markdown";
+import { MarkdownMeta } from "@/lib/markdown";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/flash/history",
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }),
 }));
 
-const mockGuides: GuideMeta[] = [
+const mockGuides: MarkdownMeta[] = [
   {
     slug: "/",
     cleanSlug: "index",

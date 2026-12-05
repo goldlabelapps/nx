@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
 import { usePathname } from "next/navigation";
 import {
   ChevronDown,
@@ -65,12 +65,18 @@ export function DropdownMenu({ item }: { item: NavItem }) {
     }, 150);
   };
 
+  React.useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
   const dropdownItems = (item.dropdown || []) as DropdownItem[];
   const rawPathname = usePathname();
   const pathname = rawPathname || "";
   const isSectionActive =
-    Boolean(item.href && item.href !== "#" && pathname && pathname.startsWith(item.href)) ||
-    dropdownItems.some((d) => Boolean(d.href && pathname && pathname === d.href));
+    (Boolean(item.href) && item.href !== "#" && pathname === item.href) ||
+    dropdownItems.some((d) => Boolean(d.href && (pathname === d.href || pathname.startsWith(d.href + "/"))));
 
   const triggerClasses = cn(
     "flex items-center gap-1 px-3.5 py-1.5 text-sm font-medium transition-colors rounded-full cursor-pointer",

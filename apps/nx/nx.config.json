@@ -1,37 +1,488 @@
 {
-    "name": "Lorem Ipsum",
-    "tagline": "Dolor Sit Amet",
-    "favicon": "/svg/favicon.svg",
-    "url": "https://lorem.goldlabel.pro",
-    "port": 4500,
-    "founder": {
-        "name": "Founder",
-        "email": "founder@goldlabel.pro"
+  "name": "NX°",
+  "founder": {
+    "name": "Email",
+    "email": "nx@goldlabel.pro"
+  },
+  "metadata": {
+    "title": "NX° — Modern App Framework",
+    "tagline": "Built on modular JavaScript and NextJS, NX° streamlines fullstack development for server-side Node and client-side React.",
+    "siteUrl": "https://nx.goldlabel.pro",
+    "twitterImage": "/png/open-graph.png",
+    "ogImage": "/png/open-graph.png",
+    "themeColor": "#000000"
+  },
+  "brand": {
+    "name": "NX°",
+    "tagline": "Fast to build, affordable to deploy, and powered by proven web standards.",
+    "logoType": "svg",
+    "logoSrc": "/svg/favicon.svg",
+    "logoLight": "/svg/headerlogo_light.svg",
+    "logoDark": "/svg/headerlogo_dark.svg"
+  },
+  "favicon": "/svg/favicon.svg",
+  "url": "https://nx.goldlabel.pro",
+  "social": {
+    "facebook": "https://www.facebook.com/goldlabelapps/",
+    "github": "https://github.com/goldlabelapps"
+  },
+  "theme": {
+    "defaultTheme": "dark",
+    "featuredImageTheme": "dark",
+    "light": {
+      "mode": "light",
+      "primary": "#0f172a",
+      "secondary": "#0F172A",
+      "background": "#0F172A",
+      "paper": "#FFFFFF",
+      "text": "#0F172A",
+      "textSecondary": "#64748B"
     },
-    "social": {
-        "github": "https://github.com/goldlabelapps",
-        "twitter": "https://twitter.com/goldlabelapps",
-        "twitterHandle": "@goldlabelapps"
-    },
-    "theme": {
-        "defaultTheme": "light",
-        "light": {
-            "mode": "light",
-            "primary": "#0f172a",
-            "secondary": "#0F172A",
-            "background": "#FFFFFF",
-            "paper": "#FFFFFF",
-            "text": "#0F172A",
-            "textSecondary": "#64748B"
-        },
-        "dark": {
-            "mode": "dark",
-            "primary": "#f8fafc",
-            "secondary": "#94A3B8",
-            "background": "#0F172A",
-            "paper": "#1E293B",
-            "text": "#F8FAFC",
-            "textSecondary": "#94A3B8"
-        }
+    "dark": {
+      "mode": "dark",
+      "primary": "#f8fafc",
+      "secondary": "#a3a3a3",
+      "background": "#000000",
+      "paper": "#171717",
+      "text": "#F8FAFC",
+      "textSecondary": "#a3a3a3"
     }
+  },
+  "pwa": {
+    "enabled": true,
+    "name": "NX°",
+    "shortName": "NX°",
+    "startUrl": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "themeColor": "#000000",
+    "backgroundColor": "#000000",
+    "appleTouchIcon": "/png/favicon.png",
+    "favicon": "/svg/favicon.svg",
+    "icons": [
+      {
+        "src": "/png/icon-192.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "/png/icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "/png/icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "maskable"
+      },
+      {
+        "src": "/svg/favicon.svg",
+        "sizes": "512x512",
+        "type": "image/svg+xml",
+        "purpose": "any"
+      },
+      {
+        "src": "/svg/favicon.svg",
+        "sizes": "any",
+        "type": "image/svg+xml",
+        "purpose": "any"
+      }
+    ]
+  },
+  "navigation": {
+    "remoteControlBadge": {
+      "enabled": true,
+      "label": "Docs",
+      "href": "/developer/developer-guide",
+      "tooltip": "Access documentation and guides"
+    },
+    "links": [
+      {
+        "label": "Developer",
+        "href": "/developer",
+        "dropdown": [
+          {
+            "title": "Installation",
+            "href": "/developer",
+            "description": "Installation and setup guide",
+            "icon": "Download"
+          },
+          {
+            "title": "Testing",
+            "href": "/developer/testing",
+            "description": "Running unit and integration test suites",
+            "icon": "ShieldCheck"
+          },
+          {
+            "title": "Agentic AI Workflows",
+            "href": "/developer/agentic-ai-workflows",
+            "description": "Building apps with AI agentic workflows",
+            "icon": "Sparkles"
+          }
+        ]
+      },
+      {
+        "label": "Packages",
+        "href": "/packages",
+        "dropdown": [
+          {
+            "title": "Flash",
+            "href": "/packages/flash",
+            "description": "Flash animation engine & React cartridge library",
+            "icon": "Zap"
+          },
+          {
+            "title": "Uberedux",
+            "href": "/packages/uberedux",
+            "description": "State management and routing utilities",
+            "icon": "Layers"
+          },
+          {
+            "title": "CLI",
+            "href": "/packages/cli",
+            "description": "Command line interface tools",
+            "icon": "Terminal"
+          }
+        ]
+      },
+      {
+        "label": "Download",
+        "href": "https://github.com/goldlabelapps/nx",
+        "external": true,
+        "icon": "Github"
+      }
+    ],
+    "primaryCta": {
+      "label": "GitHub",
+      "href": "https://github.com/goldlabelapps/nx",
+      "icon": "Github"
+    },
+    "secondaryCta": {
+      "label": "Documentation",
+      "href": "/"
+    }
+  },
+  "hero": {
+    "headline": "JavaScript whatever the weather",
+    "subheadline": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    "gradientWords": [
+      "JavaScript",
+      "whatever",
+      "the",
+      "weather"
+    ],
+    "primaryCta": {
+      "label": "Get started",
+      "href": "/developer",
+      "icon": "ArrowRight"
+    },
+    "secondaryCta": {
+      "label": "Clone Repo",
+      "href": "https://github.com/goldlabelapps/nx",
+      "icon": "Github"
+    },
+    "video": {
+      "enabled": false
+    },
+    "particleField": {
+      "enabled": true,
+      "count": 85,
+      "interactive": true,
+      "colors": [
+        "#0f172a",
+        "#01358d",
+        "#F97316",
+        "#64748B",
+        "#f8fafc"
+      ],
+      "maxSpeed": 0.45,
+      "connectionDistance": 140
+    }
+  },
+  "statement": {
+    "badge": "Architecture & Design",
+    "headline": "Built with modern primitives, typed configurations, and responsive presentation.",
+    "subtext": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.",
+    "floatingIcons": [
+      {
+        "name": "code",
+        "symbol": "⚡",
+        "color": "#0f172a",
+        "x": 12,
+        "y": 15,
+        "size": 24,
+        "delay": 0
+      },
+      {
+        "name": "layers",
+        "symbol": "🧩",
+        "color": "#334155",
+        "x": 88,
+        "y": 20,
+        "size": 24,
+        "delay": 1.2
+      },
+      {
+        "name": "sparkles",
+        "symbol": "✨",
+        "color": "#475569",
+        "x": 10,
+        "y": 72,
+        "size": 26,
+        "delay": 2.1
+      },
+      {
+        "name": "shield",
+        "symbol": "🛡️",
+        "color": "#64748b",
+        "x": 90,
+        "y": 68,
+        "size": 28,
+        "delay": 0.8
+      },
+      {
+        "name": "terminal",
+        "symbol": "💻",
+        "color": "#94a3b8",
+        "x": 50,
+        "y": 10,
+        "size": 20,
+        "delay": 1.5
+      },
+      {
+        "name": "lock",
+        "symbol": "🔒",
+        "color": "#1e293b",
+        "x": 50,
+        "y": 88,
+        "size": 22,
+        "delay": 2.7
+      }
+    ]
+  },
+  "features": {
+    "sectionTitle": "Modular Features & Primitives",
+    "subtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
+    "items": [
+      {
+        "id": "design-system",
+        "tag": "Theming",
+        "tabLabel": "Design Primitives",
+        "title": "Customizable Theme & Design System",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.",
+        "badge": "Theming",
+        "previewType": "code",
+        "codeSnippet": {
+          "language": "json",
+          "filename": "theme-config.json",
+          "code": "{\n  \"theme\": {\n    \"name\": \"corporate-slate\",\n    \"primaryColor\": \"#0f172a\",\n    \"borderRadius\": \"0.5rem\",\n    \"mode\": \"light\",\n    \"typography\": \"Plus Jakarta Sans\"\n  },\n  \"modules\": [\"hero\", \"features\", \"solutions\", \"videos\"]\n}"
+        },
+        "cta": {
+          "label": "View Documentation",
+          "href": "/"
+        }
+      },
+      {
+        "id": "developer-tooling",
+        "tag": "Tooling",
+        "tabLabel": "CLI & Scripts",
+        "title": "Interactive CLI & Monorepo Tooling",
+        "description": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.",
+        "badge": "Fast",
+        "previewType": "terminal",
+        "terminalSnippet": {
+          "prompt": "template-monorepo",
+          "commands": [
+            {
+              "cmd": "pnpm dev"
+            },
+            {
+              "output": "✔ Ready on http://localhost:5530"
+            },
+            {
+              "cmd": "pnpm test"
+            },
+            {
+              "output": "✦ All unit tests passed in 1.2s"
+            }
+          ]
+        },
+        "cta": {
+          "label": "Explore CLI Guide",
+          "href": "/api-reference"
+        }
+      },
+      {
+        "id": "type-safe-configs",
+        "tag": "TypeScript",
+        "tabLabel": "Type Safety",
+        "title": "Strict Type Safety & Schemas",
+        "description": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
+        "badge": "TypeScript",
+        "previewType": "code",
+        "codeSnippet": {
+          "language": "typescript",
+          "filename": "site.config.ts",
+          "code": "export interface SiteConfig {\n  brand: BrandConfig;\n  navigation: NavigationConfig;\n  hero: HeroConfig;\n  features: FeaturesConfig;\n  solutions: SolutionsConfig;\n  videos: VideosConfig;\n}"
+        },
+        "cta": {
+          "label": "View Architecture",
+          "href": "/calculator"
+        }
+      },
+      {
+        "id": "automated-workflows",
+        "tag": "CI/CD",
+        "tabLabel": "Automations",
+        "title": "Continuous Integration & Testing",
+        "description": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos.",
+        "badge": "Automated",
+        "previewType": "interactive-ui",
+        "cta": {
+          "label": "Read Setup Guide",
+          "href": "/configuration"
+        }
+      }
+    ]
+  },
+  "videos": {
+    "title": "Videos",
+    "subtitle": "Showing versatility in approach, we can reuse the right approaches in any programming language or environment.",
+    "items": [
+      {
+        "id": "inwyk",
+        "title": "It's Not What You Know",
+        "tagline": "London, October 2000",
+        "description": "Whilst working at a design agency in London around the year 2000 I was given the opportunity to work on a personal project and chose to make a film. I was experimenting with animated human characters in 3D with Poser and rendering them over the top of live action. The final film took several weeks to produce, filming on the underground, rendering 3D animation and creating some original titles in flash.",
+        "videoUrl": "/mp4/INWYK_trailer.mp4",
+        "orientation": "landscape",
+        "duration": "1:25",
+        "badge": "2000 Short Film",
+        "category": "3D Animation & Short Film",
+        "tags": [
+          "Flash",
+          "3D Animation",
+          "Poser",
+          "London Underground",
+          "Short Film",
+          "2000"
+        ],
+        "keyFeatures": [
+          "Written in October 2000 at a design agency in London",
+          "3D Poser human character animation rendered over live action London Underground footage",
+          "Original titles and motion graphics produced in Macromedia Flash",
+          "Predicts instant digital knowledge and AI access 25+ years in advance"
+        ]
+      },
+      {
+        "id": "magento-plugin",
+        "title": "Magento Plugin",
+        "tagline": "Showing versatility in approach across e-commerce & backend platforms",
+        "description": "Showing versatility in approach, we can reuse the right approaches in any programming language or environment.",
+        "videoUrl": "/mp4/demo-1.mp4",
+        "orientation": "landscape",
+        "duration": "3:26",
+        "badge": "E-Commerce",
+        "category": "E-Commerce & Backend",
+        "tags": [
+          "Magento",
+          "E-Commerce",
+          "PHP",
+          "Plugin",
+          "Monorepo"
+        ],
+        "keyFeatures": [
+          "Showing versatility in approach across e-commerce platforms",
+          "Reusing modern primitives and clean design architecture",
+          "Adaptable to any programming language or environment"
+        ]
+      }
+    ]
+  },
+  "solutions": {
+    "title": "Simple & Flexible Plans",
+    "subtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit.",
+    "cards": [
+      {
+        "id": "standard",
+        "badge": "Open Source",
+        "tier": "Starter Plan",
+        "heading": "Free & Open Source",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio.",
+        "features": [
+          "Modular React & Next.js components",
+          "Tailwind CSS v4 & responsive utilities",
+          "Full TypeScript strict mode support",
+          "Light & dark mode theming support",
+          "Automated CI & Vitest test suite"
+        ],
+        "cta": {
+          "label": "Get Started",
+          "href": "/",
+          "variant": "primary"
+        },
+        "highlighted": true
+      },
+      {
+        "id": "enterprise",
+        "badge": "Enterprise",
+        "tier": "Enterprise Tier",
+        "heading": "Custom Solutions",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor.",
+        "features": [
+          "Everything in Starter Plan",
+          "Custom design tokens & branding system",
+          "Advanced monorepo integrations",
+          "Dedicated deployment pipelines",
+          "Priority 24/7 technical support"
+        ],
+        "cta": {
+          "label": "Contact Team",
+          "href": "mailto:weizang@goldlabel.pro",
+          "variant": "secondary"
+        },
+        "highlighted": false
+      }
+    ]
+  },
+  "authCta": {
+    "badge": "Open Source • Monorepo",
+    "title": "Open Source on GitHub",
+    "subtitle": "NX° is a powerful framework for rapidly bootstrapping modern apps. Built on modular JavaScript and NextJS, it streamlines fullstack development for both server-side Node and client-side React so you can launch new web apps fast, without starting from scratch.",
+    "primaryCta": {
+      "label": "View on GitHub",
+      "href": "https://github.com/goldlabelapps/nx"
+    },
+    "secondaryCta": {
+      "label": "Guide",
+      "href": "/developer/installation"
+    },
+    "cliQuickInstall": {
+      "label": "Get Started",
+      "command": "git clone https://github.com/goldlabelapps/nx.git && cd nx && pnpm install"
+    },
+    "trustBadge": "NX°"
+  },
+  "footer": {
+    "tagline": "Pairs with Google Antigravity, Copilot, or Cursor. Your AI understands the full monoropos instantly",
+    "bottomLinks": [
+      {
+        "label": "Privacy Policy",
+        "href": "/legal/privacy-policy"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/legal/terms-of-service"
+      },
+      {
+        "label": "Security & Guidelines",
+        "href": "/legal/security-and-guidelines"
+      }
+    ],
+    "copyright": "© 2026 Wei Zang. NX°."
+  }
 }

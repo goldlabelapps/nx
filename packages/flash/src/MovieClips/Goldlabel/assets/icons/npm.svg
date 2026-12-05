@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512px" height="512px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <title>npm</title>
+    <style>
+        .npm-bg { fill: #CB3837; }
+        @media (prefers-color-scheme: dark) {
+            .npm-bg { fill: #000000 !important; }
+        }
+    </style>
+    <path class="npm-bg" fill="#CB3837" d="M4 0h16a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/>
+    <path d="M5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z" fill="#FFFFFF"/>
+</svg>

@@ -16,14 +16,14 @@
     "moduleResolution": "bundler",
     "baseUrl": ".",
     "paths": {
-      "@nx/ui": ["packages/ui"],
-      "@nx/ui/*": ["packages/ui/*"],
+      "@goldlabelapps/agent-layer": ["packages/agent-layer/src"],
+      "@goldlabelapps/agent-layer/*": ["packages/agent-layer/src/*"],
+      "@goldlabelapps/flash": ["packages/flash/src"],
+      "@goldlabelapps/flash/*": ["packages/flash/src/*"],
       "@goldlabelapps/theme": ["packages/theme/src"],
       "@goldlabelapps/theme/*": ["packages/theme/src/*"],
-      "@nx/markdown": ["packages/markdown/src"],
-      "@nx/markdown/*": ["packages/markdown/src/*"],
-      "@goldlabelapps/notify": ["packages/notify/src"],
-      "@goldlabelapps/notify/*": ["packages/notify/src/*"]
+      "@goldlabelapps/uberedux": ["packages/uberedux/src"],
+      "@goldlabelapps/uberedux/*": ["packages/uberedux/src/*"]
     }
   }
 }

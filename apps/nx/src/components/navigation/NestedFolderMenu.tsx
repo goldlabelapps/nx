@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Link from "next/link";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
 import { usePathname } from "next/navigation";
 import {
   Folder,
@@ -20,7 +20,7 @@ import {
   ShieldCheck,
   Home,
 } from "lucide-react";
-import { GuideMeta } from "@/lib/markdown";
+import { MarkdownMeta } from "@/lib/markdown";
 import {
   MenuItemNode,
   buildNestedMenuTree,
@@ -46,7 +46,7 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export interface NestedFolderMenuProps {
-  guides: GuideMeta[];
+  guides: MarkdownMeta[];
   currentCleanSlug?: string;
   onNavigate?: () => void;
   className?: string;

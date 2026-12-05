@@ -6,19 +6,18 @@ import { createAppTheme } from '../../../styles/theme';
 import type { DesignSystemProviderProps } from './types';
 import { getNxStyle } from '../nxStyle';
 
+import { Waiting } from '../../../components/navigation/Waiting';
+
 function resolveInitialMode(mode?: 'light' | 'dark') {
-  if (mode) {
-    return mode;
-  }
-
-  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-
-  return 'light';
+  return mode || 'dark';
 }
 
-export default function DesignSystemProvider({ children, mode, themeConfig }: DesignSystemProviderProps) {
+export default function DesignSystemProvider({
+  children,
+  mode,
+  themeConfig,
+  waiting,
+}: DesignSystemProviderProps) {
   const resolvedMode = useMemo(() => resolveInitialMode(mode), [mode]);
   const theme = createAppTheme(resolvedMode, themeConfig);
   const style = getNxStyle(resolvedMode);
@@ -37,6 +36,7 @@ export default function DesignSystemProvider({ children, mode, themeConfig }: De
           },
         }}
       />
+      {waiting === false ? null : waiting || <Waiting isDark={resolvedMode === 'dark'} />}
       {children}
     </ThemeProvider>
   );

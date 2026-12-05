@@ -1,17 +1,16 @@
 "use client";
 
 import React from "react";
-import { Mail, MapPin, Building2, Send } from "lucide-react";
+import { Mail, Send } from "lucide-react";
 import { CleverText } from "@goldlabelapps/flash";
 import { profileData } from "@/data/profileData";
 import { Button } from "@/components/ui/Button";
 
 export function QuickContactSection() {
-  const founderEmail = profileData.founder?.email || "goldlabel.apps@gmail.com";
-  const founderLinkedin = profileData.founder?.linkedin || "https://www.linkedin.com/in/chris-dorward/";
+  const founderEmail = profileData.founder?.email || "weizang@goldlabel.pro";
 
   // WhatsApp state
-  const [waMessage, setWaMessage] = React.useState("Hi Chris, I saw your site on goldlabel.pro!");
+  const [waMessage, setWaMessage] = React.useState("Hi Wei, I saw your site on NX°!");
 
   // Email form state
   const [senderEmail, setSenderEmail] = React.useState("");
@@ -22,7 +21,7 @@ export function QuickContactSection() {
 
   const handleOpenWhatsapp = (e: React.FormEvent) => {
     e.preventDefault();
-    const finalWaUrl = `https://wa.me/447745763122?text=${encodeURIComponent(waMessage || "Hi Chris!")}`;
+    const finalWaUrl = `https://wa.me/447745763122?text=${encodeURIComponent(waMessage || "Hi Wei!")}`;
     window.open(finalWaUrl, "_blank", "noopener,noreferrer");
   };
 
@@ -74,7 +73,7 @@ export function QuickContactSection() {
             <CleverText text="Get in Touch" speed={40} style={{ fontFamily: "inherit" }} />
           </h2>
           <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-            Looking for a Senior Fullstack / Agentic AI Developer for your project, platform, or contract? Connect directly via WhatsApp, LinkedIn, or email.
+            Want to get in touch with Wei Zang about NX°? Send a message directly via email or WhatsApp.
           </p>
         </div>
 
@@ -96,7 +95,7 @@ export function QuickContactSection() {
                   Send an Email
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                  Send an instant email directly to my inbox.
+                  Send an instant email directly to Wei Zang.
                 </p>
               </div>
             </div>
@@ -162,7 +161,7 @@ export function QuickContactSection() {
                   WhatsApp
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                  Type your message below and start a chat on WhatsApp (+44 7745 763 122).
+                  Type your message below and start a chat on WhatsApp.
                 </p>
               </div>
             </div>
@@ -187,51 +186,46 @@ export function QuickContactSection() {
             </form>
           </div>
 
-          {/* LinkedIn Direct */}
+          {/* Email Direct Card */}
           <a
-            href={founderLinkedin}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`mailto:${founderEmail}`}
             className="group p-5 rounded-2xl bg-sky-50/60 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-800/60 hover:border-sky-500/80 dark:hover:border-sky-500 transition-all duration-200 flex flex-col justify-between"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-sm">
-                  <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.75a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9z" />
-                  </svg>
+                  <Mail className="w-5 h-5" />
                 </div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 bg-sky-100 dark:bg-sky-900/50 px-2 py-0.5 rounded-full">
-                  Professional Network
+                  Direct Email
                 </span>
               </div>
               <div>
                 <h3 className="font-bold text-slate-900 dark:!text-white text-base group-hover:text-sky-700 dark:group-hover:text-sky-400 transition-colors">
-                  LinkedIn Profile & Messaging
+                  weizang@goldlabel.pro
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                  Connect on LinkedIn or send a direct message via your LinkedIn account.
+                  Click to open your mail client and send an email directly to Wei Zang.
                 </p>
               </div>
             </div>
             <div className="mt-4 pt-3 border-t border-sky-200/60 dark:border-sky-900/60 flex items-center justify-between text-xs font-bold text-sky-700 dark:text-sky-400">
-              <span>Open LinkedIn Profile</span>
+              <span>Send Direct Email</span>
               <Send className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </div>
           </a>
         </div>
 
-        {/* Company Location Banner */}
+        {/* Project Creator Banner */}
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400 max-w-5xl mx-auto">
           <div className="flex items-center gap-2">
-            <Building2 className="w-4 h-4 text-slate-500 shrink-0" />
-            <span className="font-semibold text-slate-800 dark:!text-white">Goldlabel Apps Ltd</span>
+            <span className="font-semibold text-slate-800 dark:!text-white">NX°</span>
             <span>•</span>
-            <span>UK Co. 5460545</span>
+            <span>Created by Wei Zang</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-            <span>London / Essex, United Kingdom</span>
+            <Mail className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+            <span>weizang@goldlabel.pro</span>
           </div>
         </div>
       </div>

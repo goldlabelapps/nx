@@ -11,7 +11,7 @@ export const defaultConfig: SiteConfig = {
     twitterHandle: "@goldlabelapps",
     twitterImage: "/png/open-graph.png",
     ogImage: "/png/open-graph.png",
-    themeColor: "#FFFFFF",
+    themeColor: "#012867",
   },
   brand: {
     name: "NX°",
@@ -34,8 +34,8 @@ export const defaultConfig: SiteConfig = {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    themeColor: "#FFFFFF",
-    backgroundColor: "#FFFFFF",
+    themeColor: "#012867",
+    backgroundColor: "#0F172A",
     appleTouchIcon: "/png/favicon_light.png",
     favicon: "/svg/favicon.svg",
     icons: [],
@@ -100,7 +100,7 @@ export const defaultConfig: SiteConfig = {
     brandName: "Goldlabel",
     columns: [],
     bottomLinks: [],
-    copyright: "© 2026 Goldlabel Apps Ltd",
+    copyright: "© 2026 Goldlabel°",
   },
 };
 

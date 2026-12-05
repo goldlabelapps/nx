@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { FeaturedImage } from "@goldlabelapps/theme";
 import { VideoSection } from "@/components/showcase/VideoSection";
 import { DownloadBanner } from "@/components/download/DownloadBanner";
-import { siteConfig } from "@/config";
+import { siteConfig } from "@/lib/nxConfig";
 import { getFeaturedImageUrl } from "@/lib/images";
 
 const featuredImageUrl = getFeaturedImageUrl({ slug: "nx" });

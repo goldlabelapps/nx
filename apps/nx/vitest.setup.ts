@@ -1,5 +1,47 @@
 import "@testing-library/jest-dom/vitest";
+import React from "react";
 import { vi } from "vitest";
+
+vi.mock("next/image", () => ({
+  __esModule: true,
+  default: (props: React.ComponentPropsWithoutRef<"img"> & { priority?: boolean }) => {
+    const { src, alt, width, height, className, ...rest } = props;
+    delete (rest as Record<string, unknown>).priority;
+    return React.createElement("img", { src, alt, width, height, className, ...rest });
+  },
+}));
+
+// Mock next/navigation
+const mockRouter = {
+  push: vi.fn(),
+  replace: vi.fn(),
+  prefetch: vi.fn(),
+  back: vi.fn(),
+  forward: vi.fn(),
+  refresh: vi.fn(),
+};
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => mockRouter,
+  usePathname: () => "/",
+  useSearchParams: () => new URLSearchParams(),
+  useParams: () => ({}),
+  useSelectedLayoutSegment: () => null,
+  useSelectedLayoutSegments: () => [],
+  redirect: vi.fn(),
+  notFound: vi.fn(),
+}));
+
+vi.mock("next/dist/client/components/navigation", () => ({
+  useRouter: () => mockRouter,
+  usePathname: () => "/",
+  useSearchParams: () => new URLSearchParams(),
+  useParams: () => ({}),
+  useSelectedLayoutSegment: () => null,
+  useSelectedLayoutSegments: () => [],
+  redirect: vi.fn(),
+  notFound: vi.fn(),
+}));
 
 // Mock matchMedia
 Object.defineProperty(window, "matchMedia", {

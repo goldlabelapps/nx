@@ -1,4 +1,4 @@
-import { getAgentFetchHandler } from "@/config/agent-layer.config";
+import { getAgentFetchHandler } from "@/lib/agent-layer";
 
 export async function POST(request: Request) {
   const handler = await getAgentFetchHandler();

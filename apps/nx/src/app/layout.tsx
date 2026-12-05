@@ -1,13 +1,10 @@
 import { Suspense } from "react";
-import Script from "next/script";
 import type { Metadata, Viewport } from "next";
-import { siteConfig } from "@/config/site.config";
-import { nxConfig } from "@/lib/nxConfig";
+import { siteConfig, nxConfig } from "@/lib/nxConfig";
 import { Header } from "@/components/navigation/Header";
 import { Footer } from "@/components/footer/Footer";
 import { AppProviders } from "@/components/providers/AppProviders";
 import "./globals.css";
-
 
 export const viewport: Viewport = {
   themeColor: siteConfig.pwa.themeColor,
@@ -76,15 +73,14 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
-        <Script
+        <script
           id="theme-initializer"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var stored=localStorage.getItem('theme');var def='${nxConfig.theme.defaultTheme}';var res=stored==='dark'||stored==='light'?stored:(stored==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):def);if(res==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}else{document.documentElement.classList.remove('dark');document.documentElement.style.colorScheme='light';}}catch(e){}})()`,
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-white dark:bg-[#0F172A] text-slate-900 dark:text-slate-100 antialiased selection:bg-[#0f172a] dark:selection:bg-slate-700 selection:text-white font-sans transition-colors duration-200">
+      <body className="min-h-screen flex flex-col bg-white dark:bg-black text-slate-900 dark:text-slate-100 antialiased selection:bg-[#0f172a] dark:selection:bg-slate-700 selection:text-white font-sans transition-colors duration-200">
         <AppProviders>
           <Suspense fallback={null}>
             <Header iconOnly />

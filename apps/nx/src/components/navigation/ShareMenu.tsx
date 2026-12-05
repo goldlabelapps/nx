@@ -8,7 +8,7 @@ import {
   WhatsappShareButton,
 } from "react-share";
 import { Share2, Copy, Check } from "lucide-react";
-import { siteConfig } from "@/config";
+import { siteConfig } from "@/lib/nxConfig";
 import { cn } from "@/lib/utils";
 
 export interface ShareMenuProps {

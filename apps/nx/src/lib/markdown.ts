@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-export interface GuideMeta {
+export interface MarkdownMeta {
   slug: string;
   cleanSlug: string;
   title: string;
@@ -16,7 +16,7 @@ export interface GuideMeta {
   filePath?: string;
 }
 
-export interface GuideArticle extends GuideMeta {
+export interface MarkdownArticle extends MarkdownMeta {
   content: string;
   rawMarkdown: string;
 }
@@ -74,10 +74,10 @@ export function parseFrontmatter(fileContent: string): { data: Record<string, st
   return { data, content };
 }
 
-const MD_DIRECTORY = path.join(process.cwd(), "public", "md");
+const MD_DIRECTORY = typeof process !== "undefined" && typeof process.cwd === "function" && path?.join ? path.join(process.cwd(), "public", "md") : "";
 
 function getMarkdownFilesRecursively(dir: string, baseDir: string = dir): string[] {
-  if (!fs.existsSync(dir)) return [];
+  if (!fs || !fs.existsSync || !dir || !fs.existsSync(dir)) return [];
   let results: string[] = [];
   const list = fs.readdirSync(dir);
   for (const file of list) {
@@ -151,13 +151,13 @@ export function slugifyPath(pathStr: string): string {
 /**
  * Returns a list of all markdown guide files available in public/md (recursively)
  */
-export function getAllGuides(): GuideMeta[] {
-  if (!fs.existsSync(MD_DIRECTORY)) {
+export function getAllMarkdown(): MarkdownMeta[] {
+  if (!fs || !fs.existsSync || !MD_DIRECTORY || !fs.existsSync(MD_DIRECTORY)) {
     return [];
   }
 
   const relativeFiles = getMarkdownFilesRecursively(MD_DIRECTORY);
-  const guidesMap = new Map<string, GuideMeta>();
+  const guidesMap = new Map<string, MarkdownMeta>();
 
   for (const file of relativeFiles) {
     const fullPath = path.join(MD_DIRECTORY, file);
@@ -205,12 +205,12 @@ export function getAllGuides(): GuideMeta[] {
 /**
  * Gets a specific guide by slug array or slug string
  */
-export function getGuideBySlug(slug: string | string[]): GuideArticle | null {
+export function getMarkdownBySlug(slug: string | string[]): MarkdownArticle | null {
   const rawInput = Array.isArray(slug) ? slug.join("/") : slug;
   const normalizedSlug = rawInput.replace(/^\/|\/$/g, "");
   const targetName = normalizedSlug === "" || normalizedSlug === "index" ? "index" : slugifyPath(normalizedSlug);
 
-  const all = getAllGuides();
+  const all = getAllMarkdown();
   let match = all.find(
     (g) =>
       g.cleanSlug === targetName ||
@@ -223,7 +223,7 @@ export function getGuideBySlug(slug: string | string[]): GuideArticle | null {
     match = all.find((g) => g.cleanSlug.endsWith(`/${targetName}`) || g.cleanSlug.split("/").pop() === targetName);
   }
 
-  if (match && match.filePath && fs.existsSync(match.filePath)) {
+  if (match && match.filePath && fs?.existsSync && fs.existsSync(match.filePath)) {
     const rawContent = fs.readFileSync(match.filePath, "utf-8");
     const { data, content } = parseFrontmatter(rawContent);
 
@@ -237,6 +237,7 @@ export function getGuideBySlug(slug: string | string[]): GuideArticle | null {
   }
 
   // Fallback check direct file candidate
+  if (!path?.join || !fs?.existsSync) return null;
   const candidateFile = path.join(MD_DIRECTORY, `${targetName}.md`);
   const candidateIndex = path.join(MD_DIRECTORY, targetName, "index.md");
   const actualFile = fs.existsSync(candidateFile) ? candidateFile : fs.existsSync(candidateIndex) ? candidateIndex : null;
@@ -270,11 +271,19 @@ export function getGuideBySlug(slug: string | string[]): GuideArticle | null {
 /**
  * Returns static params for SSG generation
  */
-export function getGuideStaticSlugs(): { slug: string[] }[] {
-  const guides = getAllGuides();
+export function getMarkdownStaticSlugs(): { slug: string[] }[] {
+  const guides = getAllMarkdown();
   return guides
     .filter((g) => g.cleanSlug !== "index")
     .map((g) => ({
       slug: g.cleanSlug.split("/"),
     }));
 }
+
+
+// Backwards compatibility aliases
+export type GuideMeta = MarkdownMeta;
+export type GuideArticle = MarkdownArticle;
+export const getAllGuides = getAllMarkdown;
+export const getGuideBySlug = getMarkdownBySlug;
+export const getGuideStaticSlugs = getMarkdownStaticSlugs;
