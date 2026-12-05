@@ -1,6 +1,6 @@
 {
   "name": "@goldlabelapps/agent-layer",
-  "version": "4.0.6",
+  "version": "4.0.7",
   "description": "An agentic web layer for making web content, knowledge, and capabilities discoverable, queryable, and actionable by AI agents.",
   "keywords": [
     "agentic-web",

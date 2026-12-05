@@ -1,6 +1,6 @@
 {
   "name": "@goldlabelapps/uberedux",
-  "version": "4.0.6",
+  "version": "4.0.7",
   "description": "Shared Redux store/provider/hooks used across NX apps.",
   "publishConfig": {
     "access": "public"
