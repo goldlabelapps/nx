@@ -1,6 +1,6 @@
 {
   "name": "nx",
-  "version": "4.0.7",
+  "version": "4.0.8",
   "private": true,
   "packageManager": "pnpm@9.15.4",
   "type": "module",

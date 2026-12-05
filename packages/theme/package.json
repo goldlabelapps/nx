@@ -1,6 +1,6 @@
 {
   "name": "@goldlabelapps/theme",
-  "version": "4.0.7",
+  "version": "4.0.8",
   "description": "NX° theme tokens, UI primitives, and layout showcase blocks",
   "publishConfig": {
     "access": "public"
