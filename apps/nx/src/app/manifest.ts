@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
-import { pwaConfig } from "@/config";
+import { pwaConfig } from "@/lib/nxConfig";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    id: pwaConfig.startUrl || "/",
     name: pwaConfig.name,
     short_name: pwaConfig.shortName,
     description: pwaConfig.tagline,

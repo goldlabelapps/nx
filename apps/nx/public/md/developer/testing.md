@@ -1,9 +1,11 @@
 ---
-order: 3
-title: Testing & Quality
-description: Unit testing, end-to-end testing, and code quality tooling.
+order: 70
+title: Testing
+description: Unit testing, end-to-end testing, and code quality tooling commands.
+category: Developer Guide
 icon: ShieldCheck
-tags: testing, quality-assurance, vitest
+tags: ["testing", "quality-assurance", "vitest", "playwright", "ci-cd"]
+image: terminal
 ---
 
 # Testing & Quality

@@ -86,7 +86,7 @@ export function VideoModal({
               ) : (
                 <Monitor className="h-3.5 w-3.5 text-[#38BDF8] shrink-0" />
               )}
-              <h3 className="text-xs sm:text-sm font-semibold text-neutral-200 truncate">
+              <h3 className="text-xs sm:text-sm font-normal text-neutral-200 truncate">
                 {title}
               </h3>
             </div>

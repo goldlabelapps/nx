@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { siteConfig } from "@/config";
+import { authCtaConfig } from "@/lib/nxConfig";
 import { Button } from "@/components/ui/Button";
 import {
   Terminal,
@@ -17,7 +17,7 @@ export function DownloadBanner() {
 
   const handleCopyCommand = async () => {
     try {
-      await navigator.clipboard.writeText(siteConfig.authCta.cliQuickInstall.command);
+      await navigator.clipboard.writeText(authCtaConfig.cliQuickInstall.command);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -40,16 +40,16 @@ export function DownloadBanner() {
           {/* Top Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#0f172a]/15 text-xs font-bold text-[#0f172a] mb-6 backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5 text-[#0f172a]" />
-            <span>{siteConfig.authCta.badge}</span>
+            <span>{authCtaConfig.badge}</span>
           </div>
 
           {/* Banner Title */}
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight max-w-3xl mx-auto leading-tight">
-            {siteConfig.authCta.title}
+            {authCtaConfig.title}
           </h2>
 
           <p className="mt-4 sm:mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            {siteConfig.authCta.subtitle}
+            {authCtaConfig.subtitle}
           </p>
 
           {/* Primary Action and Secondary CTA */}
@@ -62,7 +62,7 @@ export function DownloadBanner() {
             {/* Direct Download Buttons */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Button
-                href={siteConfig.authCta.primaryCta.href}
+                href={authCtaConfig.primaryCta.href}
                 variant="primary"
                 size="md"
                 icon="Github"
@@ -70,16 +70,16 @@ export function DownloadBanner() {
                 external
                 className="font-bold shadow-md shadow-[#0f172a]/20 dark:shadow-[#f8fafc]/20"
               >
-                <span>{siteConfig.authCta.primaryCta.label}</span>
+                <span>{authCtaConfig.primaryCta.label}</span>
               </Button>
 
               <Button
-                href={siteConfig.authCta.secondaryCta.href}
+                href={authCtaConfig.secondaryCta.href}
                 variant="outline"
                 size="md"
                 className="font-bold border-slate-300 hover:border-slate-400 text-slate-800 bg-white hover:text-[#0f172a]"
               >
-                <span>{siteConfig.authCta.secondaryCta.label}</span>
+                <span>{authCtaConfig.secondaryCta.label}</span>
               </Button>
             </div>
           </div>
@@ -87,12 +87,12 @@ export function DownloadBanner() {
           {/* Quick CLI Shell Command Box */}
           <div className="mt-12 sm:mt-16 max-w-xl mx-auto">
             <p className="text-xs sm:text-sm text-slate-600 mb-3 font-medium">
-              {siteConfig.authCta.cliQuickInstall.label}
+              {authCtaConfig.cliQuickInstall.label}
             </p>
             <div className="flex items-center justify-between gap-3 p-3 sm:p-4 rounded-2xl bg-slate-100 border border-slate-200 text-left font-mono text-xs sm:text-sm text-slate-800 shadow-sm overflow-hidden">
               <div className="flex items-center gap-2 overflow-x-auto select-all">
                 <Terminal className="h-4 w-4 text-slate-600 shrink-0" />
-                <span className="text-[#0f172a] font-mono font-bold">{siteConfig.authCta.cliQuickInstall.command}</span>
+                <span className="text-[#0f172a] font-mono font-bold">{authCtaConfig.cliQuickInstall.command}</span>
               </div>
               <button
                 onClick={handleCopyCommand}
@@ -107,7 +107,7 @@ export function DownloadBanner() {
           {/* Verified Guarantee Badge */}
           <div className="mt-8 flex items-center justify-center gap-2 text-xs text-slate-600 font-medium">
             <ShieldCheck className="h-4 w-4 text-slate-600 shrink-0" />
-            <span>{siteConfig.authCta.trustBadge}</span>
+            <span>{authCtaConfig.trustBadge}</span>
           </div>
         </div>
       </div>

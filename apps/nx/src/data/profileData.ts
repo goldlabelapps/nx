@@ -48,14 +48,13 @@ export interface ProfileData {
 
 export const profileData: ProfileData = {
   founder: {
-    name: "Lorem Ipsum",
-    title: "Dolor Sit Amet",
-    email: "founder@example.com",
-    phone: "+44 0000 000000",
-    github: "https://github.com/example",
-    linkedin: "https://www.linkedin.com/in/example",
-    tagline: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    bio: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    name: "Wei Zang",
+    title: "Creator & Author",
+    email: "weizang@goldlabel.pro",
+    phone: "",
+    github: "https://github.com/goldlabelapps",
+    tagline: "Pairs with Google Antigravity, Copilot, or Cursor. your AI understands the full monoropos instantly",
+    bio: "Wei Zang is the creator of NX°, a framework for rapidly bootstrapping modern fullstack apps.",
   },
   eras: [
     {

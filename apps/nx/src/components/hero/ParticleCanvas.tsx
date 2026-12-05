@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { siteConfig } from "@/config";
+import { heroConfig } from "@/lib/nxConfig";
 
 interface Particle {
   x: number;
@@ -34,7 +34,7 @@ export function ParticleCanvas({ className = "absolute inset-0 w-full h-full poi
     let dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
     const particles: Particle[] = [];
 
-    const colors = siteConfig.hero.particleField.colors || [
+    const colors = heroConfig.particleField.colors || [
       "#0f172a",
       "#1e293b",
       "#475569",
@@ -46,7 +46,7 @@ export function ParticleCanvas({ className = "absolute inset-0 w-full h-full poi
       particles.length = 0;
       for (let i = 0; i < targetCount; i++) {
         const color = colors[Math.floor(Math.random() * colors.length)];
-        const maxSpeed = siteConfig.hero.particleField.maxSpeed || 0.45;
+        const maxSpeed = heroConfig.particleField.maxSpeed || 0.45;
         const isSparkle = Math.random() > 0.65;
 
         particles.push({
@@ -86,7 +86,7 @@ export function ParticleCanvas({ className = "absolute inset-0 w-full h-full poi
 
       // If dimensions change significantly or first initialization, rescale or populate particles
       if (particles.length === 0) {
-        const baseCount = siteConfig.hero.particleField.count || 85;
+        const baseCount = heroConfig.particleField.count || 85;
         const calculatedCount = Math.min(baseCount * 1.5, Math.max(40, Math.floor((newWidth * newHeight) / 12000)));
         initParticles(calculatedCount, newWidth, newHeight);
       } else if (width > 0 && height > 0) {
@@ -139,7 +139,7 @@ export function ParticleCanvas({ className = "absolute inset-0 w-full h-full poi
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
 
-    const maxDistance = siteConfig.hero.particleField.connectionDistance || 140;
+    const maxDistance = heroConfig.particleField.connectionDistance || 140;
 
     const render = () => {
       if (!ctx || width === 0 || height === 0) {

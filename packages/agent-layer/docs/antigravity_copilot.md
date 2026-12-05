@@ -1,0 +1,104 @@
+---
+order: 9029
+title: Antigravity and Copilot
+description:  
+icon: ai
+tags: ai, antigravity, copilot
+image: biker
+---
+
+Google Antigravity is built as an “agent-first” IDE and agent platform that *implicitly* distinguishes routine tasks from AI-intensive tasks to control cost and complexity.  It offers two execution modes – **Fast** and **Planning** – and a rich set of features (subagents, browser control, permissions, etc.) that keep simple operations local or tool-driven while reserving heavy LLM work for truly complex tasks.  For example, in **Planning Mode** the agent uses deterministic tools (code search, file grepping) to analyze the codebase and generates an outline before any code is written. In **Fast Mode** it skips planning and acts immediately (using the lightweight *Gemini 3.8 Flash* model) for straightforward edits.  Underlying quotas reflect this: Google explicitly ties rate limits to the “amount of work done by the agent”, so simple tasks burn fewer credits and allow more prompt usage, whereas complex multi-step tasks consume more. Antigravity also enforces strict permissions and tool gating (e.g. browser allowlist/denylist, sandboxed terminal) to prevent uncontrolled AI actions. 
+
+In contrast, GitHub Copilot is essentially a code-completion assistant, not an agent controller: it works synchronously in the editor, lacks parallel agents or planning artifacts, and cannot run tests or manage environments. Copilot offers no equivalent of Antigravity’s mode selections or permission system; its behavior is simply “generate code here” on demand. In short, Antigravity’s architecture – with explicit planning, subagents, and quotas – is designed to keep routine tasks deterministic and AI usage scoped, whereas Copilot offers less control. The analysis below catalogs Antigravity’s modes and features, explains their cost-control rationale, compares with Copilot, and concludes with design patterns (including for NX) to achieve similar cost-aware agent orchestration.  
+
+## Antigravity Modes and Features  
+- **Fast vs Planning Mode**: Antigravity’s agent can run in *Fast* mode (immediately execute requests) or *Planning* mode (think first, then act). In Fast mode the agent uses the responsive *Gemini Flash* model to make quick edits. In Planning mode it prepends a `/plan` instruction, uses search tools to analyze the codebase, and produces a structured implementation plan and task list *before* writing code. This planning output (an “Artifact”) is presented for user review so the agent only writes code once its approach is validated.  (See **Figure 1** below.)  
+- **IDE vs CLI Modes**: Antigravity supports both an IDE interface and a CLI. The CLI has three modes: **default** (interactive diff review for every file change), **accept-edits** (auto-apply changes), and **plan** (prepend `/plan` for analysis). These map to different autonomy levels: default = “Ask me to approve” (pause on each change), accept-edits = “Trust agent to proceed,” and plan = “Outline first”.  In plan mode, the agent uses *read-only tools* (`code_search`, `grep_search`, `view_file`) to gather info and *presents an outline* for approval before any writes.  Thus many decisions (like locating variables to rename) happen via fast deterministic search, not costly LLM queries.  
+- **Tab Completion and Editor Integration**: Antigravity still offers line- or file-wide code suggestions (Tab-complete) similar to Copilot, but this is integrated into the agent workflow. The editor view is just one “surface”; Antigravity’s side panel (Agent Manager) lets you pose high-level tasks and switch modes.  
+- **Terminal and Tools**: Antigravity agents can run shell commands via a local terminal. For example, an agent can invoke `npm test` or `docker build` as needed. These are treated as *permissions-controlled tools*, not AI tasks. (By default, running arbitrary commands is set to “Ask” permission unless specifically allowed.) Since tools like `grep` or `git` run locally, using them imposes no LLM cost.  
+- **Browser Control**: A key feature is an embedded, **isolated Chrome** browser with a dedicated *Browser Subagent*.  Agents can open localhost pages or permitted websites and even perceive the page DOM and take actions (click buttons, fill forms) – recording the session as an artifact. Crucially, external browsing is disabled by default: Antigravity uses a two-layer allowlist/denylist. Only URLs the user “Always Allows” can be accessed. A slash command `/browser` must be used to enable browsing behavior. This forces explicit user control of web tools, preventing the agent from arbitrarily calling online sources.  
+- **Subagents (Parallel Tasks)**: Antigravity lets the main agent **spawn subagents** for subtasks. Each subagent has its own context and toolset, so complex jobs can be parallelized without blowing up the main context. For example, one subagent could handle frontend CSS edits while another writes backend APIs. This isolates work and keeps each agent’s context small (more efficient). Dynamic “self-cloning” subagents (enabled via the SDK) let an agent decide on-the-fly to spawn more agents.  
+- **Artifacts (Structured Output)**: In Planning mode especially, the agent emits **Artifacts** – rich, human-readable deliverables like implementation plans, walkthrough documents, code-diff previews, screenshots, and recordings. These let users *inspect and verify* the agent’s high-level work without wading through raw LLM outputs. Artifacts reduce wasted back-and-forth by showing progress at milestone steps.  (Notably, “[Artifacts] are primarily generated during the agent’s Planning Mode”.)  
+- **Hooks and Workflows**: Antigravity provides hooks (in JSON) and workflows for custom automation. Users can define lifecycle hooks or workflows (in `.agents/`) that the agent will follow or allow custom skills to run for repetitive tasks. For example, you might create a workflow `/deploy` to have the agent run build-and-publish commands in sequence. These features let teams bake in deterministic processes (tests, linters, CI scripts) rather than rely on the LLM to do everything.  
+- **Permissions & Security**: Every sensitive operation (command, file write, URL access, MCP tool) is treated as a permission resource `action(target)`.  Rules can be set to **Deny**, **Ask**, or **Allow** each action. By default, Antigravity makes safe choices: web browsing (`read_url`/`execute_url`) *defaults to Ask* (the agent pauses and prompts). Reading/writing files inside the current project workspace is automatically *Allowed*, but actions outside or new domain access default to Ask. This scoped permission engine (with strict Deny > Ask > Allow precedence) ensures the agent can’t perform high-cost or risky actions without explicit approval.  
+
+```mermaid
+flowchart LR
+    Developer["Developer"] -->|"asks high-level task"| Manager[Agent Manager]
+    Manager --> AgentMain[Main Agent]
+    AgentMain --> SubA[Subagent A]
+    AgentMain --> SubB[Subagent B]
+    AgentMain --> LocalTools[Local Tools/Terminal]
+    AgentMain --> BrowserSub[Browser Subagent]
+    SubA --> LocalTools
+    SubB --> LocalTools
+    AgentMain --> Artifacts[Plan / Walkthrough Artifacts]
+    Developer -->|"reviews"| Artifacts
+```
+**Figure 1:** *Agent orchestration (Antigravity). The user’s request goes to the Agent Manager, which runs a Main Agent. The Main Agent may spawn subagents and use local tools or the browser as needed, producing high-level artifacts for user review.*  
+
+## Pricing, Quotas, and Model Use  
+Antigravity’s pricing model emphasizes work done, not just prompt count. All users get a **baseline quota** of Gemini model usage, refreshed regularly (5-hour and weekly limits). Free/Plus users get a meaningful weekly quota; Pro/Ultra tiers get higher quotas with faster refresh. Importantly, Google notes: “rate limits are correlated with the amount of work done by the agent, which can differ from prompt to prompt”.  In practice, this means *straightforward tasks (e.g. one-file fixes) consume little of your quota*, allowing many prompts, whereas multi-step jobs consume more.  (Google’s modeling suggests only power users hit these limits.) Once the baseline is exhausted, Pro/Ultra plans can tap “AI credits” to continue, consumed at standard Gemini rates. 
+
+Key points: Tab-completions and core features are **unlimited** (no extra cost), and access to all features (fast/plan, subagents, browser, etc.) is included.  The choice of reasoning model is flexible (Gemini Flash vs Pro, plus Claude/GPT options) and sticky per conversation. Since Flash models run locally at high speed, routine tasks incur minimal latency. There is no “pay-per-prompt” in the UI: usage is tracked behind the scenes. But the architecture (lightweight local model vs heavyweight planning model) and footnoted quota logic imply that Antigravity effectively **charges by task complexity**. 
+
+## Local vs AI Separation & Permission Patterns  
+Antigravity deliberately funnels work into local/deterministic vs LLM domains:
+
+- **Deterministic Tools First**: In Planning mode, the agent uses code search, grep, and file view tools before any code generation. This means tasks like finding where a function is used, listing TODOs, or gathering project info are done by fast tools, not by burning LLM tokens. Even in Fast mode, Antigravity leverages the **MCP (Multi-Cloud Platform) integration** to call local utilities (linters, formatters, build tools) securely. The *Antigravity CLI* can spawn sub-processes; if sandboxing is enabled, file and network access are mediated via allowlists, so the agent can only see what’s been permitted.  
+- **Granular Permissions**: The unified permission engine is a core orchestration pattern. Every command or access is checked against user-specified rules. For instance, an agent’s `run_command(“npm install”)` or `read_url(“example.com”)` will hit this rule system. By default web URLs trigger an Ask prompt; workspace file edits auto-allow; dangerous actions (e.g. `command(rm -rf)`) can be Denied outright. This enforces separation: the agent can’t go outside the codebase or network without approval, so routine code edits stay “local” by design.  
+- **Scoped Agent Workspaces**: Antigravity groups conversations under “projects,” each mapping to specific folders with their own settings. This scopes what the agent can see. Separate Chrome profiles isolate browser state (cookies, accounts). Tools registered to one project aren’t visible to others unless explicitly shared. These patterns ensure agents operate in a narrow context unless broadened by the user.  
+- **Asynchronous, Parallel Agents**: By letting agents run in the background, users can continue coding or use other tools while heavy LLM tasks complete.  Scheduled tasks (cron jobs) and the `/goal` command (complete without pausing) enable fully asynchronous operation. This design prevents idle waiting on LLM responses. It also means that if an agent needs a complex task, it can spawn subagents to split it up, rather than iterating on one giant LLM prompt (saving cost).  
+- **Feedback & Human-in-the-Loop**: The agent is not fully autonomous. Users can “grill” it (/grill-me) or intervene in plans. Every artifact or code diff can be reviewed, modified, or rejected. This human feedback loop is built into the workflows. The user effectively approves or adjusts the agent’s plan before moving to the AI-intensive generation phase. 
+
+```mermaid
+flowchart LR
+    Task["New Developer Task"]
+    Task -->|Simple change| Fast["Fast Mode\n(local model)"]
+    Task -->|Complex/Design| Plan["Planning Mode\n(outline tasks)"]
+    Fast -->|"Apply quick edits"| CodeGen["Write Code Directly"]
+    Plan -->|"Generate plan"\n(Task List Artifact)| PlanArtifact
+    PlanArtifact -->|"User Reviews Plan"| Review["Review Plan"]
+    Review -->|"Plan OK"| Execute["Agent Executes Plan"]
+    Review -->|"Plan needs change"| Fast
+    CodeGen --> Execute
+```
+**Figure 2:** *Mode decision flow. Small edits go via Fast Mode (using the local Gemini Flash model), while complex tasks trigger Planning Mode. The agent outputs a plan for review before writing code, ensuring heavy LLM usage only after approval.*  
+
+## Copilot vs. Antigravity: Limitations of Copilot  
+GitHub Copilot (and similar autocomplete tools) offer **no equivalent control**. Copilot runs as a synchronous editor assistant (essentially a single chat without planning or parallelism). It has **no built-in planning mode**, no agent manager, and no capability to run code or browse.  As one analysis notes, Copilot’s feature set is limited: it cannot auto-execute terminal commands or perform built-in browser testing, nor can it modify multiple files across a repo in one step. In practice:
+- **Single-Threaded Suggestions**: Copilot provides completions where you invoke it, one file at a time. Multi-file refactorings or end-to-end tasks must be done manually or file-by-file; there is no global plan artifact or task list.  
+- **No Environment Control**: Copilot cannot run tests, launch a local server, or inspect a live UI.  Antigravity’s agent, by contrast, can “actuate” a browser and verify results. For example, asking Copilot to “add dark mode” would yield code snippets, but Copilot can’t open the browser and confirm the change.  
+- **Fixed Context Window**: Copilot’s model (GPT-4.1/5 or Claude) has a limited context and only “sees” the open editor.  Antigravity can feed *entire repo snapshots* into Gemini’s million-token context and use multiple agents with separate contexts, effectively infinite scope.  
+- **Pricing Model**: Copilot is subscription-priced (e.g. $10–$39/user-month), regardless of how much code it generates. Antigravity (currently in free preview) uses Google AI plan quotas; heavy usage consumes pay-as-you-go credits. Thus Copilot users risk no per-use cost, but also have no cost feedback or throttling on usage.  
+In summary, Copilot offers faster one-off completions but **much less control**. It trusts the model implicitly and expects the developer to verify everything. Antigravity instead builds extensive scaffolding (plans, artifacts, permissions, subagents) to guide the AI, minimize unnecessary LLM calls, and keep the developer “in the loop.” 
+
+## Gaps & Uncertainties  
+Google’s documentation is unusually detailed, but some aspects are only *implied* rather than explicitly stated. For example, while we infer that **Gemini 3.8 Flash** is meant for fast local inference and **3.1 Pro** for deep reasoning, the docs don’t explicitly outline *exactly* which mode uses which model in every case. The rate-limit note strongly implies cost ∝ task complexity, but Google does not publish a formula (e.g. credits per token vs per action). It’s also unclear how much of Antigravity’s processing happens on-device (local) vs. cloud, though the “local agent harness” language suggests much is local. Another uncertainty: while Antigravity has many controls, it’s not fully open whether some agent decisions (e.g. “should I spawn a subagent?”) are made by the model itself or hard-coded logic. Finally, Copilot’s own internal limits (token budgets, etc.) are not transparent, so direct cost comparisons are rough. 
+
+## Task Modes (Table)  
+
+| **Task**              | **Recommended Execution Mode/Tool**           | **Rationale**                                                                                                                                      |
+|-----------------------|----------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
+| Rename or simple refactor (e.g. rename function)  | *Fast Mode / CLI `accept-edits`*   | Quick code edits: use the local agent (Gemini Flash) or CLI `code_search` to find instances and apply changes. No planning needed for a simple rename. Diff review can confirm. |
+| Run tests or linters  | *Local deterministic tool* (terminal)        | Testing is a standard build step. Invoke `npm test`, `pytest`, etc. as local commands; check results. This avoids LLM use altogether.                                                                      |
+| Minor UI tweaks (CSS adjustment)        | *Fast Mode + Browser Subagent*       | Small tweaks (e.g. color change) can be done quickly by the agent. Use Fast mode to apply CSS edits, then Browser Subagent to verify the change visually. For large redesign, use Planning.  |
+| Major architecture/design (feature design) | *Planning Mode (AI)*                | Complex, multi-step work: agent first analyzes architecture and produces an implementation plan/artifact. Only then write code. This minimizes rework.                                     |
+| Debugging (bug triage and fix) | *Planning Mode (AI) + tools*      | Agent can search error logs or docs (deterministic), propose causes and fixes, then apply code changes. Use Planning mode so the agent outlines steps and verifies with tests.                     |
+| CI/CD pipeline changes (setup CI jobs)    | *MCP CLI tools or Script + Fast Mode* | Pipeline config is mostly standard scripts (YAML, Docker). Best done with a deterministic template or CLI wizard. If AI is used (e.g. to generate a config file), fast mode suffices as it’s structured text.     |
+
+## Design Patterns for NX (Orchestration & Cost Control)  
+1. **Tiered Execution Modes**: Offer distinct modes (e.g. *fast* vs *plan*) so users control AI involvement. Small or trusted edits should use a quick/low-cost mode; large features use a planning mode with outlines for approval.  
+2. **Local Deterministic Tools**: Integrate tools (search, linters, build/test runners) so the AI agent invokes them instead of generating answers. E.g. use `grep` or a database of symbols for lookups, run tests via CLI. Keep those actions off the AI billing meter.  
+3. **Parallel Subagents**: Support spawning multiple concurrent agents with isolated contexts. Breaking a big task into sub-tasks (front/back/endpoints/UI) in parallel reduces context bloat and lets each agent focus, reducing overall LLM calls.  
+4. **Structured Artifacts & Feedback**: Make the agent output artifacts (plans, task lists, diffs, screenshots) at checkpoints. Developers review and steer the agent at each step. This prevents endless blind wandering by the model and ensures work is validated early.  
+5. **Granular Permissions & Sandboxing**: Embed a permission system for all agent actions. By default, block or ask on any high-risk action (external network, destructive commands). Allow in-project file edits without prompt, but require approval for the rest. This separation keeps routine (safe) tasks local and tightly controls AI-initiated operations.  
+6. **Differentiated Model Usage**: When possible, run a smaller/more efficient model locally for quick tasks (e.g. autocomplete, simple refactors). Reserve larger, slower LLMs for tasks that truly need reasoning (planning, complex refactors). If NX builds on an LLM, consider hybrid model selection as Antigravity does (e.g. on-device vs cloud model).  
+7. **Resource-Aware Quotas**: Track resource usage by task complexity rather than simple counts. For example, estimate “cost” by number of files modified or compute cycles, not just by prompt. Provide feedback (or throttle) when tasks become large. Ideally, refresh quotas periodically and allow bumping with credits for heavy jobs.  
+8. **Agent-Oriented UI**: Separate the *agent manager* (asynchronous view) from the coding editor. Allow users to queue tasks, review progress, and interact with agents in a dashboard. Keep the editor for fine-grained edits and code completions. This split design helps the user think in higher-level tasks rather than raw prompts.  
+9. **Workflow Automation Hooks**: Let users define workflows or policies (e.g. “always run tests before commit”, or “deploy pipeline”) that agents incorporate automatically. Encoding common procedures ensures agents don’t skip necessary steps and keeps AI focus on novel tasks.  
+10. **Transparent Cost Metrics**: Show users an estimate of “work units” or credits used by a task. Visual cues (like a quota bar) help users decide when to simplify a request. Correlating cost with the agent’s plan (e.g. “this step requires heavy reasoning”) can guide users to break up tasks.  
+
+Each of these patterns echoes Antigravity’s design of scoping the AI’s role. By combining deterministic tooling with flexible agent logic – and by putting the human firmly in control of autonomy and cost – NX can replicate Antigravity’s effective cost-control and orchestration strategies.
+
+**Sources:** Google Antigravity official docs and blogs; technical analyses and tutorials.

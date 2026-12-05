@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MobileMenu } from "./MobileMenu";
-import { siteConfig } from "@/config";
+import { siteConfig } from "@/lib/nxConfig";
 
 function getFirstDropdownTitle(item: NavItem): string {
   if (!item.dropdown || item.dropdown.length === 0) {

@@ -8,7 +8,7 @@ export default function Alert({ children, title, severity = 'info', dismissible 
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
 
-  const tone = {
+  const toneMap = {
     info: {
       border: isDark ? 'rgba(96, 165, 250, 0.4)' : 'rgba(37, 99, 235, 0.3)',
       bg: isDark ? 'rgba(96, 165, 250, 0.12)' : 'rgba(37, 99, 235, 0.08)',
@@ -37,7 +37,8 @@ export default function Alert({ children, title, severity = 'info', dismissible 
       title: isDark ? '#FCA5A5' : '#991B1B',
       text: isDark ? '#F8FAFC' : '#1E293B',
     }
-  }[severity];
+  };
+  const tone = toneMap[severity && severity in toneMap ? (severity as keyof typeof toneMap) : 'info'];
 
   return (
     <Box sx={{

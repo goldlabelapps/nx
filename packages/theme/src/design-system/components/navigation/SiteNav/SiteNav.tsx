@@ -123,5 +123,5 @@ export default function SiteNav({ items, navigateTo }: SiteNavProps) {
     setCurrentPath(pathname.endsWith('/') && pathname !== '/' ? pathname.slice(0, -1) : pathname);
   }, []);
 
-  return renderNavItems(items, navigateTo, 0, 'nav', currentPath);
+  return renderNavItems(items ?? [], navigateTo, 0, 'nav', currentPath);
 }

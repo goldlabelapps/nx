@@ -5,34 +5,34 @@
 @layer base {
   :root {
     --background: #ffffff;
-    --background-secondary: #f8fafc;
+    --background-secondary: #f0fdf4;
     --paper: #ffffff;
-    --primary: #012867;
-    --primary-hover: #011f52;
-    --secondary: #0F172A;
-    --foreground: #0f172a;
-    --foreground-muted: #475569;
+    --primary: #15803D;
+    --primary-hover: #166534;
+    --secondary: #22C55E;
+    --foreground: #052e16;
+    --foreground-muted: #3f6b4e;
     --card-bg: #ffffff;
-    --card-border: rgba(1, 40, 103, 0.1);
+    --card-border: rgba(21, 128, 61, 0.12);
     --surface-input: #ffffff;
-    --surface-input-border: #cbd5e1;
+    --surface-input-border: #bbf7d0;
   }
 
   :where(.dark, .dark *),
   .dark,
   [data-theme="dark"] {
-    --background: #2B2B2B;
-    --background-secondary: #1E293B;
-    --paper: #1E293B;
-    --primary: #F8FAFC;
-    --primary-hover: #E2E8F0;
-    --secondary: #F8FAFC;
-    --foreground: #F8FAFC;
-    --foreground-muted: #CBD5E1;
-    --card-bg: #1E293B;
-    --card-border: rgba(255, 255, 255, 0.12);
-    --surface-input: #1E293B;
-    --surface-input-border: rgba(255, 255, 255, 0.22);
+    --background: #041209;
+    --background-secondary: #081c10;
+    --paper: #0b2616;
+    --primary: #22C55E;
+    --primary-hover: #4ADE80;
+    --secondary: #4ADE80;
+    --foreground: #f0fdf4;
+    --foreground-muted: #86efac;
+    --card-bg: #0b2616;
+    --card-border: rgba(34, 197, 94, 0.16);
+    --surface-input: #0b2616;
+    --surface-input-border: rgba(34, 197, 94, 0.25);
   }
 
   input[type="text"],
@@ -81,23 +81,21 @@
   .dark input[type="week"],
   .dark textarea,
   .dark select {
-    background-color: var(--surface-input, #1e293b);
+    background-color: var(--surface-input, #0b2616);
     color: var(--foreground);
   }
 
-  * {
-    border-color: rgba(15, 23, 42, 0.12);
+  h1, h2, h3, h4, h5, h6,
+  :where(.dark, .dark *) h1,
+  :where(.dark, .dark *) h2,
+  :where(.dark, .dark *) h3,
+  :where(.dark, .dark *) h4,
+  :where(.dark, .dark *) h5,
+  :where(.dark, .dark *) h6 {
+    font-weight: 400 !important;
   }
 
-  a {
-    color: var(--primary);
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
 
-  a:hover {
-    color: var(--primary-hover);
-  }
 
   html {
     scroll-behavior: smooth;
@@ -146,15 +144,15 @@
 
   :where(.dark, .dark *) code,
   .dark code {
-    background-color: #1e293b;
-    color: #f1f5f9;
+    background-color: #0b2616;
+    color: #f0fdf4;
   }
 
   :where(.dark, .dark *) pre,
   .dark pre {
-    background-color: #0f172a;
-    color: #f8fafc;
-    border-color: #334155;
+    background-color: #041209;
+    color: #f0fdf4;
+    border-color: rgba(34, 197, 94, 0.22);
   }
 
   :where(.dark, .dark *) pre code,
@@ -165,14 +163,14 @@
 
   @media (prefers-color-scheme: dark) {
     :root:not(.light) code {
-      background-color: #1e293b;
-      color: #f1f5f9;
+      background-color: #0b2616;
+      color: #f0fdf4;
     }
 
     :root:not(.light) pre {
-      background-color: #0f172a;
-      color: #f8fafc;
-      border-color: #334155;
+      background-color: #041209;
+      color: #f0fdf4;
+      border-color: rgba(34, 197, 94, 0.22);
     }
 
     :root:not(.light) pre code {
@@ -182,59 +180,9 @@
   }
 
   ::selection {
-    background-color: #012867;
+    background-color: #15803D;
     color: #ffffff;
   }
 }
 
-/* Custom Smooth Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
-:where(.dark, .dark *) ::-webkit-scrollbar-track,
-.dark ::-webkit-scrollbar-track,
-.dark::-webkit-scrollbar-track {
-  background: #2B2B2B;
-}
-
-:where(.dark, .dark *) ::-webkit-scrollbar-thumb,
-.dark ::-webkit-scrollbar-thumb,
-.dark::-webkit-scrollbar-thumb {
-  background: #334155;
-}
-
-:where(.dark, .dark *) ::-webkit-scrollbar-thumb:hover,
-.dark ::-webkit-scrollbar-thumb:hover,
-.dark::-webkit-scrollbar-thumb:hover {
-  background: #475569;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) ::-webkit-scrollbar-track {
-    background: #0f172a;
-  }
-
-  :root:not(.light) ::-webkit-scrollbar-thumb {
-    background: #334155;
-  }
-
-  :root:not(.light) ::-webkit-scrollbar-thumb:hover {
-    background: #475569;
-  }
-}
 

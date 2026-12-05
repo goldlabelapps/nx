@@ -1,9 +1,11 @@
 ---
-order: 9059
-title: "Testing Strategy°
-description: How We Prove Quality
-icon: docs
-tags: testing, quality-assurance, strategy
+order: 80
+title: Testing Strategy
+description: Monorepo quality assurance strategy, framework guards, and testing tiers across apps and packages.
+category: Developer Guide
+icon: Shield
+tags: ["testing", "quality-assurance", "strategy", "jest", "vitest"]
+image: terminal
 ---
 
 # How We Prove Quality at NX°

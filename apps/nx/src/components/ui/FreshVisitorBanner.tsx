@@ -56,7 +56,7 @@ export function FreshVisitorBanner() {
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
           <Sparkles className="w-4 h-4 shrink-0 text-emerald-200" />
-          <span>Welcome! All settings and local data have been reset. You are visiting as a brand new visitor.</span>
+          <span>All settings and local data have been reset. You are visiting as a brand new visitor.</span>
         </div>
         <button
           type="button"

@@ -1,4 +1,4 @@
-import { GuideMeta } from "./markdown";
+import { MarkdownMeta } from "./markdown";
 
 export interface MenuItemNode {
   id: string;
@@ -8,7 +8,7 @@ export interface MenuItemNode {
   isFolder: boolean;
   order: number;
   icon?: string;
-  guide?: GuideMeta;
+  guide?: MarkdownMeta;
   children: MenuItemNode[];
   path: string;
 }
@@ -36,11 +36,12 @@ export function formatFolderTitle(slugSegment: string): string {
 /**
  * Builds a nested menu tree based on markdown directory/folder nesting structure.
  */
-export function buildNestedMenuTree(guides: GuideMeta[]): MenuItemNode[] {
+export function buildNestedMenuTree(guides: MarkdownMeta[]): MenuItemNode[] {
   const rootNodes: MenuItemNode[] = [];
   const folderMap = new Map<string, MenuItemNode>();
 
-  const sortedGuides = [...guides].sort((a, b) => a.order - b.order);
+  const navGuides = guides.filter((g) => g.category?.toLowerCase() !== "legal");
+  const sortedGuides = [...navGuides].sort((a, b) => a.order - b.order);
 
   function getOrCreateFolderNode(folderPath: string): MenuItemNode {
     if (folderMap.has(folderPath)) {
@@ -232,7 +233,7 @@ export interface BreadcrumbItem {
 /**
  * Builds breadcrumb items from the nested route segments, labelled by content item titles.
  */
-export function getBreadcrumbItems(cleanSlug: string, guides: GuideMeta[]): BreadcrumbItem[] {
+export function getBreadcrumbItems(cleanSlug: string, guides: MarkdownMeta[]): BreadcrumbItem[] {
   if (!cleanSlug || cleanSlug === "index") {
     return [];
   }

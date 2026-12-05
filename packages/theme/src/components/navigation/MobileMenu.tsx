@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
 import { Menu, X, ChevronDown, ExternalLink } from "lucide-react";
 import { useSiteConfig } from "../../context/ConfigContext";
 import type { DropdownItem } from "../../types";
@@ -85,7 +85,7 @@ export function MobileMenu({
       <div className="fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-white shadow-2xl p-6 flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-300">
         <div className="space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-            <span className="font-extrabold text-lg text-[#012867]">Menu</span>
+            <span className="font-extrabold text-lg text-[#15803D]">Menu</span>
             <button
               onClick={handleClose}
               className="p-2 -mr-2 text-slate-500 hover:text-slate-900 rounded-full hover:bg-slate-100 transition-colors"
@@ -117,7 +117,7 @@ export function MobileMenu({
                     </button>
 
                     {isExpanded && (
-                      <div className="pl-3 space-y-1 border-l-2 border-[#012867]/20 ml-3 mt-1">
+                      <div className="pl-3 space-y-1 border-l-2 border-[#15803D]/20 ml-3 mt-1">
                         {dropdownItems.map((sub, sIdx) => {
                           const content = (
                             <div className="px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors">
@@ -126,7 +126,7 @@ export function MobileMenu({
                                   {sub.title}
                                 </span>
                                 {sub.badge && (
-                                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#012867]/[0.08] text-[#012867]">
+                                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#15803D]/[0.08] text-[#15803D]">
                                     {sub.badge}
                                   </span>
                                 )}
@@ -196,7 +196,7 @@ export function MobileMenu({
                 >
                   <span>{item.label}</span>
                   {item.badge && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#012867]/[0.08] text-[#012867]">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#15803D]/[0.08] text-[#15803D]">
                       {item.badge}
                     </span>
                   )}
@@ -210,7 +210,7 @@ export function MobileMenu({
           <Button
             href={siteConfig.navigation.primaryCta.href}
             variant="primary"
-            className="w-full justify-center shadow-md bg-[#012867] hover:bg-[#011f52] text-white"
+            className="w-full justify-center shadow-md bg-[#15803D] hover:bg-[#166534] text-white"
             onClick={handleClose}
           >
             {siteConfig.navigation.primaryCta.label}

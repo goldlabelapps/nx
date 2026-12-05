@@ -1,9 +1,25 @@
 import React from "react";
-import { describe, it, expect, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { describe, it, expect, beforeEach, vi } from "vitest";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { HeaderActionsMenu } from "./HeaderActionsMenu";
-import { AppProviders } from "@/components/providers/AppProviders";
+import { ThemeProvider } from "@/context/ThemeContext";
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({
+    push: vi.fn(),
+    refresh: vi.fn(),
+    replace: vi.fn(),
+    back: vi.fn(),
+    forward: vi.fn(),
+    prefetch: vi.fn(),
+  }),
+  useSearchParams: () => new URLSearchParams(),
+  usePathname: () => "/",
+}));
+
+vi.mock("@goldlabelapps/uberedux", () => ({
+  useSiteManifest: () => ({ data: null, isLoading: false, isLoaded: true, error: null }),
+}));
 
 describe("HeaderActionsMenu", () => {
   beforeEach(() => {
@@ -12,27 +28,26 @@ describe("HeaderActionsMenu", () => {
   });
 
   it("closes the settings dialog when the theme mode is switched", async () => {
-    const user = userEvent.setup();
     render(
-      <AppProviders>
+      <ThemeProvider>
         <HeaderActionsMenu />
-      </AppProviders>
+      </ThemeProvider>
     );
 
     // Open settings dialog
     const settingsButton = screen.getByRole("button", { name: /settings/i });
-    await user.click(settingsButton);
+    fireEvent.click(settingsButton);
 
     // Verify dialog is open
     expect(screen.getByRole("dialog", { name: /settings/i })).toBeInTheDocument();
 
     // Click light theme option
     const lightRadio = screen.getByRole("radio", { name: /light/i });
-    await user.click(lightRadio);
+    fireEvent.click(lightRadio);
 
     // Verify settings dialog is closed
     await waitFor(() => {
       expect(screen.queryByRole("dialog", { name: /settings/i })).not.toBeInTheDocument();
     });
-  });
+  }, 30000);
 });

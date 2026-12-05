@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { buildNestedMenuTree, filterMenuNodes, getAncestorFolderIds, formatFolderTitle, getBreadcrumbItems } from "./nestedMenu";
-import { GuideMeta } from "./markdown";
+import { MarkdownMeta } from "./markdown";
 
 describe("nestedMenu library", () => {
   it("formats folder titles correctly", () => {
@@ -10,7 +10,7 @@ describe("nestedMenu library", () => {
     expect(formatFolderTitle("design_system")).toBe("Design System");
   });
 
-  const mockGuides: GuideMeta[] = [
+  const mockGuides: MarkdownMeta[] = [
     {
       slug: "/",
       cleanSlug: "index",
@@ -46,6 +46,14 @@ describe("nestedMenu library", () => {
       description: "Deep engineering doc",
       order: 5,
     },
+    {
+      slug: "/legal/privacy-policy",
+      cleanSlug: "legal/privacy-policy",
+      title: "Privacy Policy",
+      description: "Legal doc",
+      category: "Legal",
+      order: 10,
+    },
   ];
 
   it("builds nested menu tree from markdown folder paths", () => {
@@ -76,6 +84,12 @@ describe("nestedMenu library", () => {
     expect(engineeringFolderNode).toBeDefined();
     const archItem = engineeringFolderNode?.children.find((c) => c.cleanSlug === "docs/engineering/architecture");
     expect(archItem?.name).toBe("Architecture Guide");
+
+    // Check legal items are excluded from navigation menu
+    const legalFolderNode = tree.find((n) => n.id === "folder:legal");
+    expect(legalFolderNode).toBeUndefined();
+    const legalItem = tree.find((n) => n.cleanSlug === "legal/privacy-policy");
+    expect(legalItem).toBeUndefined();
   });
 
   it("filters menu nodes recursively by search query", () => {

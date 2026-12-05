@@ -1,54 +1,59 @@
-<div>
-    <h1 style="display: flex; align-items: center; gap: 4px;">
-        <a href="https://goldlabel.pro" target="_blank" rel="noreferrer" style="display: inline-flex; align-items: center;">
-            <img
-                src="https://goldlabel.pro/png/favicon.png"
-                width="75"
-                height="75"
-            />
-        </a>
-    </h1>
-</div>
+<a href="https://nx.goldlabel.pro/"><img src="apps/nx/public/svg/favicon.svg" alt="Modern NX" width="64" height="64" /></a>
 
-> 100% Free & Open Source. Built for humans & AI pair programmers alike. Zero licensing fees, zero friction. Unlike traditional frameworks, NX° has no learning curve. Use Google Antigravity, Copilot, or Cursor, your AI understands the full monoropos instantly—allowing you to compose modular, production-ready Next.js applications through simple descriptive prompts.
+# Modern NX
 
-## Quick Start
+> Open Source Next.js starter for agentic engineers
 
-Follow this simple flow to get up and running:
+An agent-native Next.js monorepo built with Turborepo and pnpm. Designed for use with coding assistants such as Google Antigravity, GitHub Copilot, and Cursor, and aligned with [Government Standards](https://github.com/goldlabelapps/government-standard).
 
-1. **Clone the repository and enter directory**:
-   ```bash
-   git clone https://github.com/goldlabelapps/nx.git
-   cd nx
-   ```
+## Monorepo Structure
 
-2. **Add environment credentials**:
-   ```bash
-   cp apps/nx/.env.example apps/nx/.env.local
-   # Update apps/nx/.env.local with any required credentials/keys
-   ```
+- [apps/nx](apps/nx): Next.js 16 application (`nx`) with config-driven branding, Markdown documentation routes, PWA support, and agent endpoints.
+- [packages/agent-layer](packages/agent-layer): Agentic web layer (`@goldlabelapps/agent-layer`) for `/llms.txt`, knowledge graphs, capability registries, and protocol adapters.
+- [packages/flash](packages/flash): React and TypeScript timeline/MovieClip animation library (`@goldlabelapps/flash`).
+- [packages/theme](packages/theme): Shared design tokens, UI primitives, and layout components (`@goldlabelapps/theme`).
+- [packages/uberedux](packages/uberedux): Shared Redux store, provider, and navigation hooks (`@goldlabelapps/uberedux`).
 
-3. **Install dependencies**:
-   ```bash
-   pnpm install
-   ```
+## Prerequisites
 
-4. **Run the CLI & execute tests**:
-   ```bash
-   pnpm cli
-   ```
+- Node.js `>=20 <25` (`.nvmrc` specifies `24`)
+- `pnpm@9.15.4`
 
-5. **Start the development server**:
-   ```bash
-   pnpm dev
-   ```
+## Quickstart
 
-6. **Verify hot reloading**:
-   Open the codebase in your code editor. Edit the hero text component in `apps/nx/src/app/page.tsx` (or `apps/nx/src/components/Hero.tsx`) to verify live updates in your browser.
+```bash
+git clone https://github.com/goldlabelapps/nx.git
+cd nx
+pnpm install
+pnpm dev
+```
 
-#### Features
+## Scripts
 
-- Free Forever & Open Source: Full community ownership with MIT licensing.
-- Plug-and-Play Cartridges: Modular feature packs that drop right into your stack.
-- Agent-Native Architecture: Prompt-driven app composition designed for modern AI coders.
-- Zero-Boilerplate Speed: Skip setup, ship fast, and eliminate legacy overhead.
+Run from the repository root:
+
+- `pnpm dev`: Start the `nx` Next.js development server.
+- `pnpm build`: Build all workspace packages and apps via Turborepo.
+- `pnpm lint`: Run ESLint across all packages and apps.
+- `pnpm type-check`: Run TypeScript type checking across all packages and apps.
+- `pnpm test`: Run unit tests across all packages and apps.
+- `pnpm run ci`: Run lint, type-check, test, and build in sequence.
+
+## Governance, Security, and Hygiene Baseline
+
+- [AGENTS.md](AGENTS.md): Operational directives, UK Government AI Standards (CDDO, GDS, NCSC), defensive security boundaries, and monorepo invariants.
+- [.agents/rules/government-standards.md](.agents/rules/government-standards.md): Normative control matrix (`GS-AI-DATA-02`, `GS-AI-CODE-02`, `GS-AI-CODE-03`, `GS-AI-LOG-01`, `NCSC-AI-01`, `NCSC-SC-01`, `GDS-A11Y-01`).
+- [.github/copilot-instructions.md](.github/copilot-instructions.md): Pair-programmer instructions for AI assistants.
+- [.github/workflows/security-gate.yml](.github/workflows/security-gate.yml): GitHub Actions workflow template for the hygiene gate (currently commented out).
+- [scripts/verify-hygiene.py](scripts/verify-hygiene.py): Python 3 runner that scans for hardcoded secrets and verifies internal Markdown links.
+- [scripts/setup-hooks.sh](scripts/setup-hooks.sh): Installs a local `.git/hooks/pre-commit` hook to run the hygiene check on staged files.
+
+Run the hygiene check manually at any time:
+
+```bash
+python3 scripts/verify-hygiene.py
+```
+
+## Licence
+
+Released under the [MIT Licence](LICENSE).

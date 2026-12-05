@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect, useCallback, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import Link from "next/link";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, Sparkles, ExternalLink } from "lucide-react";
-import { siteConfig } from "@/config";
+import { Menu, X, ChevronDown, Sparkles, ExternalLink, Palette } from "lucide-react";
+import { siteConfig } from "@/lib/nxConfig";
 import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
@@ -125,7 +125,7 @@ export function MobileMenu({
                     <div className="flex items-center gap-2">
                       <span>{item.label}</span>
                       {item.badge && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#012867]/[0.08] dark:bg-amber-400/20 text-[#012867] dark:text-amber-300">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#15803D]/[0.08] dark:bg-amber-400/20 text-[#15803D] dark:text-amber-300">
                           {item.badge}
                         </span>
                       )}
@@ -236,7 +236,7 @@ export function MobileMenu({
               >
                 <span>{item.label}</span>
                 {item.badge ? (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#012867]/[0.08] dark:bg-amber-400/20 text-[#012867] dark:text-amber-300">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#15803D]/[0.08] dark:bg-amber-400/20 text-[#15803D] dark:text-amber-300">
                     {item.badge}
                   </span>
                 ) : item.external ? (
@@ -252,8 +252,9 @@ export function MobileMenu({
       <div className="pt-6 pb-4 space-y-3 border-t border-slate-100 dark:border-slate-800 mt-4">
         {/* Quick Theme Switcher */}
         <div className="space-y-1.5">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1">
-            Appearance
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 flex items-center gap-1.5">
+            <Palette className="w-3 h-3" />
+            <span>Appearance</span>
           </div>
           <ThemeToggle variant="segmented" />
         </div>

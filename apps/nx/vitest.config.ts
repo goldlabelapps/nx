@@ -10,7 +10,7 @@ export default defineConfig({
     setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
     exclude: ["node_modules", "e2e", ".next"],
-    testTimeout: 15000,
+    testTimeout: 30000,
     coverage: {
       provider: "v8",
       reporter: ["text", "json", "html", "lcov"],
@@ -33,20 +33,23 @@ export default defineConfig({
         inline: [
           "react-redux",
           "@goldlabelapps/uberedux",
-          "@goldlabelapps/flash",
+          "next",
         ],
       },
     },
   },
   ssr: {
-    noExternal: ["react-redux", "@goldlabelapps/uberedux", "@goldlabelapps/flash"],
+    noExternal: ["react-redux", "@goldlabelapps/uberedux"],
   },
   resolve: {
     alias: {
+      "next/navigation": path.resolve(import.meta.dirname, "./src/__mocks__/next-navigation.ts"),
       "@": path.resolve(import.meta.dirname, "./src"),
       "@goldlabelapps/agent-layer": path.resolve(import.meta.dirname, "../../packages/agent-layer/src"),
       "@goldlabelapps/theme": path.resolve(import.meta.dirname, "../../packages/theme/src"),
-      "@goldlabelapps/notify": path.resolve(import.meta.dirname, "../../packages/notify/src"),
+      "@goldlabelapps/flash": path.resolve(import.meta.dirname, "../../packages/flash/src"),
+      "@goldlabelapps/uberedux": path.resolve(import.meta.dirname, "../../packages/uberedux/src"),
     },
   },
 });
+

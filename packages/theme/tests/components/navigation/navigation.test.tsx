@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from 'vitest';
 import Breadcrumb from '../../../src/design-system/components/navigation/Breadcrumb/Breadcrumb';
 import Share from '../../../src/design-system/components/navigation/Share/Share';
 import SiteNav from '../../../src/design-system/components/navigation/SiteNav/SiteNav';
+import { LayoutActions } from '../../../src/components/navigation/LayoutActions';
+import { Header } from '../../../src/components/navigation/Header';
 
 describe('site navigation', () => {
   it('renders breadcrumb trail with current page marker', () => {
@@ -73,10 +75,10 @@ describe('site navigation', () => {
   it('renders share actions and copies the provided url', async () => {
     const originalClipboard = navigator.clipboard;
     const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.assign(navigator, {
-      clipboard: {
-        writeText,
-      },
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+      writable: true,
     });
 
     try {
@@ -104,7 +106,41 @@ describe('site navigation', () => {
       // Unmount to trigger Share cleanup and clear pending timeout callbacks.
       unmount();
     } finally {
-      Object.assign(navigator, { clipboard: originalClipboard });
+      Object.defineProperty(navigator, 'clipboard', {
+        value: originalClipboard,
+        configurable: true,
+        writable: true,
+      });
     }
+  });
+
+  it('renders LayoutActions and extraActions slot', () => {
+    const setMobileMenuOpen = vi.fn();
+    const { container } = render(
+      <LayoutActions
+        mobileMenuOpen={false}
+        setMobileMenuOpen={setMobileMenuOpen}
+        extraActions={<span data-testid="extra-action">Custom Action</span>}
+      />
+    );
+
+    const actionContainer = container.firstElementChild as HTMLElement;
+    expect(actionContainer).toBeTruthy();
+    expect(screen.getByTestId('extra-action')).toBeTruthy();
+  });
+
+  it('renders Header with optional slot props without breaking', () => {
+    const { container } = render(
+      <Header
+        leftSlot={<span data-testid="left-slot">Left Slot</span>}
+        rightSlot={<span data-testid="right-slot">Right Slot</span>}
+        extraActions={<span data-testid="header-extra">Extra Action</span>}
+      />
+    );
+
+    expect(container.querySelector('header')).toBeTruthy();
+    expect(screen.getByTestId('left-slot')).toBeTruthy();
+    expect(screen.getByTestId('right-slot')).toBeTruthy();
+    expect(screen.getByTestId('header-extra')).toBeTruthy();
   });
 });

@@ -1,4 +1,4 @@
-import { videosConfig } from "@/config/videos.config";
+import { videosConfig } from "@/lib/nxConfig";
 
 /**
  * Returns all configured video walkthroughs

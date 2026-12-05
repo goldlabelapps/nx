@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200px" height="630px" viewBox="0 0 1200 630" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>sky</title>
+    <defs>
+        <radialGradient cx="50%" cy="50%" fx="50%" fy="50%" r="109.24886%" gradientTransform="translate(0.5, 0.5), scale(0.525, 1), rotate(91.6928), translate(-0.5, -0.5)" id="radialGradient-1">
+            <stop stop-color="#DAEFF3" offset="0%"></stop>
+            <stop stop-color="#6EC1D4" offset="100%"></stop>
+        </radialGradient>
+    </defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="sky" fill="url(#radialGradient-1)" x="0" y="0" width="1200" height="630"></rect>
+    </g>
+</svg>

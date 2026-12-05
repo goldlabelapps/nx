@@ -6,9 +6,10 @@ import type { CardProps } from './types';
 
 export default function Card({ children, padding = 'md', variant = 'paper', hoverLift = false, mode }: CardProps) {
   const [isHovered, setIsHovered] = useState(false);
-  const pad = { sm: 2, md: 3, lg: 4 }[padding] ?? 3;
+  const padMap = { sm: 2, md: 3, lg: 4 };
+  const pad = padMap[padding && padding in padMap ? (padding as keyof typeof padMap) : 'md'];
 
-  const styling = {
+  const variantMap = {
     paper: {
       bgcolor: mode === 'light' ? '#FFFFFF' : mode === 'dark' ? '#1C1C1C' : 'background.paper',
       color: mode === 'light' ? '#1E1E1E' : mode === 'dark' ? '#FFFFFF' : 'text.primary',
@@ -37,7 +38,8 @@ export default function Card({ children, padding = 'md', variant = 'paper', hove
       border: '1px solid transparent',
       boxShadow: '0 12px 40px rgba(40, 34, 28, 0.12)',
     },
-  }[variant];
+  };
+  const styling = variantMap[variant && variant in variantMap ? (variant as keyof typeof variantMap) : 'paper'];
 
   return (
     <Box

@@ -1,11 +1,12 @@
 import { describe, it, expect } from "vitest";
 import manifest from "./manifest";
-import { pwaConfig } from "@/config";
+import { pwaConfig } from "@/lib/nxConfig";
 
 describe("Web App Manifest generator", () => {
   it("generates manifest matching pwa.config.ts specifications", () => {
     const generatedManifest = manifest();
 
+    expect(generatedManifest.id).toBe(pwaConfig.startUrl);
     expect(generatedManifest.name).toBe(pwaConfig.name);
     expect(generatedManifest.short_name).toBe(pwaConfig.shortName);
     expect(generatedManifest.description).toBe(pwaConfig.tagline);

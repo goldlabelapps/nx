@@ -1,0 +1,86 @@
+{
+  "name": "@goldlabelapps/flash",
+  "version": "4.0.8",
+  "description": "A lightweight React + TypeScript library inspired by the classic Flash programming model.",
+  "license": "MIT",
+  "author": "Goldlabel°",
+  "keywords": [
+    "react",
+    "typescript",
+    "gsap",
+    "flash",
+    "actionscript",
+    "movieclip",
+    "animation",
+    "timeline",
+    "stage",
+    "ui",
+    "agentic",
+    "agentic-ai",
+    "ai-agents",
+    "antigravity",
+    "claude-code",
+    "cursor",
+    "skills"
+  ],
+  "homepage": "https://goldlabel.pro/portfolio/flash",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/goldlabelapps/nx.git",
+    "directory": "packages/flash"
+  },
+  "bugs": {
+    "url": "https://github.com/goldlabelapps/nx/issues"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./SKILL.md": "./SKILL.md"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "SKILL.md",
+    "docs",
+    ".agents",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prebuild": "rm -rf dist",
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "tsc --noEmit"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4"
+  },
+  "peerDependencies": {
+    "@mui/material": "^5.0.0 || ^6.0.0",
+    "gsap": "^3.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@mui/material": "^6.0.0",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "gsap": "^3.15.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5"
+  }
+}

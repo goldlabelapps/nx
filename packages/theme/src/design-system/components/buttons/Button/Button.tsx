@@ -118,7 +118,9 @@ function getToneStyles(tone: ButtonTone, variant: ButtonVariant, theme: Theme) {
     },
   };
 
-  return tones[tone][styleVariant];
+  const toneKey = tone && tone in tones ? tone : 'primary';
+  const variantKey = styleVariant && styleVariant in tones[toneKey] ? styleVariant : 'solid';
+  return tones[toneKey][variantKey as 'solid' | 'outline' | 'ghost'];
 }
 
 export default function Button({
@@ -138,6 +140,7 @@ export default function Button({
   sx,
 }: NxButtonProps) {
   const theme = useTheme();
+  const sizeKey = size && size in SIZE_STYLES ? size : 'md';
   const mergedSx = {
     borderRadius: '3px',
     fontWeight: 400,
@@ -150,7 +153,7 @@ export default function Button({
     '&.Mui-disabled': {
       opacity: 0.55,
     },
-    ...SIZE_STYLES[size],
+    ...SIZE_STYLES[sizeKey],
     ...getToneStyles(tone, variant, theme),
   };
 
@@ -158,7 +161,7 @@ export default function Button({
 
   return (
     <MuiButton
-      variant={VARIANT_MAP[variant]}
+      variant={VARIANT_MAP[variant ?? 'solid']}
       disableElevation
       fullWidth={fullWidth}
       disabled={disabled}

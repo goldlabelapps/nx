@@ -22,7 +22,7 @@ export function SolutionsSection({ config }: SolutionsSectionProps) {
             <Sparkles className="h-3.5 w-3.5" />
             <span>Pricing & Plans</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-normal text-slate-900 tracking-tight">
             {solutions.title}
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600">
@@ -52,7 +52,7 @@ export function SolutionsSection({ config }: SolutionsSectionProps) {
                   )}
                 </div>
 
-                <h3 className="text-3xl font-extrabold text-slate-900 mb-2">
+                <h3 className="text-3xl font-normal text-slate-900 mb-2">
                   {card.heading}
                 </h3>
                 <p className="text-sm text-slate-600 mb-8 leading-relaxed">

@@ -88,7 +88,7 @@ export default function App() {
       movie="spinPulse"
       width={400}
       height={300}
-      color="#0f172a"
+      color="#041209"
       loop
       debug
     />

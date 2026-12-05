@@ -14,7 +14,7 @@ export function StatementSection({ config }: StatementSectionProps) {
   const statement = config ? { ...siteConfig.statement, ...config } : siteConfig.statement;
 
   return (
-    <section className="py-24 sm:py-32 relative bg-slate-900 text-white overflow-hidden">
+    <section className="py-24 sm:py-32 relative bg-[#041209] text-white overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#38bdf81a_1px,transparent_1px)] [background-size:24px_24px] opacity-25" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
@@ -25,7 +25,7 @@ export function StatementSection({ config }: StatementSectionProps) {
           </div>
         )}
 
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-slate-100 max-w-4xl mx-auto">
+        <h2 className="text-3xl sm:text-5xl font-normal tracking-tight leading-tight text-slate-100 max-w-4xl mx-auto">
           {statement.headline}
         </h2>
 

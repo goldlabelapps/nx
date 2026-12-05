@@ -1,16 +1,18 @@
 ---
-order: 9052
-title: Git
-description: Proud to share code
-icon: docs
-tags: git, version-control, workflow
-image: developer
+order: 50
+title: Git Workflow
+description: Open source practices, version control standards, and repository guidelines.
+category: Developer Guide
+icon: GitBranch
+tags: ["git", "version-control", "workflow", "open-source"]
+image: git
 ---
-Proud to share code
 
-On GitHub there's nowhere for a developer to hide. You can't _create_ a history (yet). You either have one or you don't and you can tell a great deal from a developer's GitHub profile. [Here is ours](https://github.com/goldlabelapps).
+# Git & Open Source Workflow
 
-Progress in software is only possible by standing on the shoulders of giants. Learning from, building upon, and contributing to the work of those who came before us. 
+On GitHub there's nowhere for a developer to hide. You can't *create* a history retroactively. You either have one or you don't, and you can tell a great deal from a developer's GitHub profile. [Explore Goldlabel on GitHub](https://github.com/goldlabelapps).
+
+Progress in software is made possible by standing on the shoulders of giants: learning from, building upon, and contributing back to the work of those who came before us. 
 
 Experienced developers are proud to share code openly in the public domain, so others can benefit, innovate, and continue this tradition of collaborative growth.
 

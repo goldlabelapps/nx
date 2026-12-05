@@ -1,7 +1,6 @@
 import React from "react";
 import { describe, it, expect, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { ThemeProvider, useTheme, useSystemTheme } from "./ThemeContext";
 
 function TestConsumer() {
@@ -25,15 +24,15 @@ describe("ThemeContext & ThemeProvider", () => {
     document.documentElement.className = "";
   });
 
-  it("defaults to configured theme mode ('light') and resolves theme accordingly", () => {
+  it("defaults to configured theme mode ('dark') and resolves theme accordingly", () => {
     render(
       <ThemeProvider>
         <TestConsumer />
       </ThemeProvider>
     );
 
-    expect(screen.getByTestId("current-mode").textContent).toBe("light");
-    expect(screen.getByTestId("current-theme").textContent).toBe("light");
+    expect(screen.getByTestId("current-mode").textContent).toBe("dark");
+    expect(screen.getByTestId("current-theme").textContent).toBe("dark");
   });
 
   it("restores a persisted light mode from localStorage", () => {
@@ -50,30 +49,28 @@ describe("ThemeContext & ThemeProvider", () => {
     expect(document.documentElement.classList.contains("dark")).toBe(false);
   });
 
-  it("swaps between light, dark, and system mode and persists the choice", async () => {
-    const user = userEvent.setup();
-
+  it("swaps between light, dark, and system mode and persists the choice", () => {
     render(
       <ThemeProvider>
         <TestConsumer />
       </ThemeProvider>
     );
 
-    expect(screen.getByTestId("current-mode").textContent).toBe("light");
+    expect(screen.getByTestId("current-mode").textContent).toBe("dark");
 
-    await user.click(screen.getByText("Set Light"));
+    fireEvent.click(screen.getByText("Set Light"));
     expect(screen.getByTestId("current-mode").textContent).toBe("light");
     expect(screen.getByTestId("current-theme").textContent).toBe("light");
     expect(document.documentElement.classList.contains("dark")).toBe(false);
     expect(localStorage.getItem("theme")).toBe("light");
 
-    await user.click(screen.getByText("Set Dark"));
+    fireEvent.click(screen.getByText("Set Dark"));
     expect(screen.getByTestId("current-mode").textContent).toBe("dark");
     expect(screen.getByTestId("current-theme").textContent).toBe("dark");
     expect(document.documentElement.classList.contains("dark")).toBe(true);
     expect(localStorage.getItem("theme")).toBe("dark");
 
-    await user.click(screen.getByText("Set System"));
+    fireEvent.click(screen.getByText("Set System"));
     expect(screen.getByTestId("current-mode").textContent).toBe("system");
     expect(localStorage.getItem("theme")).toBe("system");
   });

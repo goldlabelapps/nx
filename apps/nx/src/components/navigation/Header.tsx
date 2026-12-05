@@ -1,18 +1,11 @@
 "use client";
-
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import { User } from "lucide-react";
-import { siteConfig } from "@/config";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
+import { useSearchParams } from "next/navigation";
+import { siteConfig } from "@/lib/nxConfig";
 import { LogoContextMenu } from "./LogoContextMenu";
 import { DropdownMenu } from "./DropdownMenu";
-import { MobileMenu } from "./MobileMenu";
-import { HeaderActionsMenu } from "./HeaderActionsMenu";
-import { ShareMenu } from "./ShareMenu";
-import { SearchDialog } from "@/components/search/SearchDialog";
-import { Button } from "@/components/ui/Button";
+import { LayoutActions } from "./LayoutActions";
 import { cn } from "@/lib/utils";
 
 export interface HeaderProps {
@@ -20,14 +13,11 @@ export interface HeaderProps {
 }
 
 export function Header({ iconOnly = false }: HeaderProps = {}) {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isSigningOut, setIsSigningOut] = useState(false);
   const showFreshVisitorBanner = searchParams.get("reset") === "true";
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -37,106 +27,6 @@ export function Header({ iconOnly = false }: HeaderProps = {}) {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const [user, setUser] = useState<{ photoURL?: string | null; displayName?: string | null; email?: string | null } | null>(null);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    const checkSessionServerState = async () => {
-      if (typeof fetch !== "function") return;
-
-      try {
-        const response = await fetch("/api/auth/session", {
-          method: "GET",
-          cache: "no-store",
-        });
-
-        if (!response.ok) {
-          if (isMounted) setIsAuthenticated(false);
-          return;
-        }
-
-        const payload = (await response.json()) as { authenticated?: boolean };
-        if (isMounted) {
-          setIsAuthenticated(Boolean(payload.authenticated));
-        }
-      } catch {
-        if (isMounted) {
-          setIsAuthenticated(false);
-        }
-      }
-    };
-
-    void checkSessionServerState();
-
-    return () => {
-      isMounted = false;
-    };
-  }, [pathname]);
-
-  useEffect(() => {
-    let isMounted = true;
-    let unsubscribe: (() => void) | undefined;
-
-    const setupAuthListener = async () => {
-      try {
-        const { onAuthStateChanged } = await import("firebase/auth");
-        const { getFirebaseClientAuth } = await import("@/lib/firebase/client");
-        const auth = getFirebaseClientAuth();
-
-        unsubscribe = onAuthStateChanged(auth, (u) => {
-          if (isMounted) {
-            if (u) {
-              setIsAuthenticated(true);
-              setUser({ photoURL: u.photoURL, displayName: u.displayName, email: u.email });
-            } else {
-              setUser(null);
-            }
-          }
-        });
-      } catch {
-        // Fallback to server check if firebase auth is not configured
-      }
-    };
-
-    void setupAuthListener();
-
-    return () => {
-      isMounted = false;
-      if (unsubscribe) unsubscribe();
-    };
-  }, []);
-
-  const handleSignOut = async () => {
-    if (!window.confirm("Sign out of your account?")) {
-      return;
-    }
-
-    setIsSigningOut(true);
-    setIsAuthenticated(false);
-    setUser(null);
-
-    try {
-      router.push("/");
-
-      try {
-        const { signOut } = await import("firebase/auth");
-        const { getFirebaseClientAuth } = await import("@/lib/firebase/client");
-        await signOut(getFirebaseClientAuth());
-      } catch {
-        // ignore client SDK sign-out failures and clear server session anyway
-      }
-
-      await fetch("/api/auth/sign-out", {
-        method: "POST",
-      });
-
-      router.refresh();
-    } finally {
-      setIsSigningOut(false);
-    }
-  };
 
   return (
     <header
@@ -160,6 +50,24 @@ export function Header({ iconOnly = false }: HeaderProps = {}) {
                 return <DropdownMenu key={idx} item={item} />;
               }
 
+              if (item.icon === "Github") {
+                return (
+                  <a
+                    key={idx}
+                    href={item.href || "https://github.com/goldlabelapps/nx"}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noreferrer" : undefined}
+                    title={item.label}
+                    aria-label={item.label}
+                    className="p-2 text-slate-600 hover:text-[#0f172a] hover:bg-slate-100/80 rounded-full transition-colors inline-flex items-center justify-center cursor-pointer"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+                      <path d="M12 1.5A10.5 10.5 0 0 0 8.68 22c.53.1.72-.23.72-.52v-1.8c-2.94.64-3.56-1.25-3.56-1.25-.48-1.2-1.17-1.52-1.17-1.52-.96-.65.07-.64.07-.64 1.06.08 1.62 1.08 1.62 1.08.94 1.6 2.47 1.14 3.07.87.1-.68.37-1.14.67-1.4-2.35-.27-4.82-1.17-4.82-5.22 0-1.15.42-2.08 1.08-2.82-.1-.27-.47-1.37.1-2.85 0 0 .9-.29 2.96 1.08a10.4 10.4 0 0 1 5.39 0c2.06-1.37 2.95-1.08 2.95-1.08.58 1.48.22 2.58.11 2.85.67.74 1.08 1.67 1.08 2.82 0 4.06-2.48 4.95-4.83 5.21.38.33.72.98.72 1.98v2.93c0 .29.19.63.73.52A10.5 10.5 0 0 0 12 1.5Z" />
+                    </svg>
+                  </a>
+                );
+              }
+
               return (
                 <Link
                   key={idx}
@@ -176,65 +84,12 @@ export function Header({ iconOnly = false }: HeaderProps = {}) {
         </div>
 
         {/* Right Action CTAs */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Instant Search Dialog */}
-          <SearchDialog />
-
-          {/* Share Action */}
-          <ShareMenu />
-
-          {/* Settings menu dialog */}
-          <HeaderActionsMenu
-            isAuthenticated={isAuthenticated}
-            user={user}
-            onSignOut={handleSignOut}
-          />
-
-          {/* Mobile Menu Trigger */}
-          <MobileMenu
-            isOpen={mobileMenuOpen}
-            onToggle={() => setMobileMenuOpen((prev) => !prev)}
-            onClose={() => setMobileMenuOpen(false)}
-          />
-
-          {/* Auth Actions */}
-          <div className="flex items-center gap-2">
-            {isAuthenticated ? (
-              <div className="flex items-center gap-2">
-                <Link
-                  href="/account"
-                  title="Account"
-                  aria-label="Account"
-                  className="relative h-7 w-7 md:h-9 md:w-9 rounded-full overflow-hidden hover:opacity-80 transition-opacity focus:outline-none focus:ring-2 focus:ring-slate-400 shrink-0 flex items-center justify-center bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
-                >
-                  {user?.photoURL ? (
-                    <Image
-                      src={user.photoURL}
-                      alt={user.displayName || "User avatar"}
-                      fill
-                      sizes="(max-width: 768px) 28px, 36px"
-                      className="object-cover"
-                    />
-                  ) : (
-                    <User className="h-4 w-4 text-slate-600 dark:text-slate-300" />
-                  )}
-                </Link>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Button
-                  href="/sign-in"
-                  variant="outline"
-                  size="sm"
-                  className="font-semibold"
-                >
-                  Sign in
-                </Button>
-              </div>
-            )}
-          </div>
-        </div>
+        <LayoutActions
+          mobileMenuOpen={mobileMenuOpen}
+          setMobileMenuOpen={setMobileMenuOpen}
+        />
       </div>
     </header>
   );
 }
+

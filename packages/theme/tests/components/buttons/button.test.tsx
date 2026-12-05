@@ -30,6 +30,6 @@ describe('button primitive', () => {
     );
 
     const button = screen.getByRole('button', { name: 'Open navigation' });
-    expect(getComputedStyle(button).color).toBe('rgb(90, 90, 90)');
+    expect(getComputedStyle(button).color).toBe('rgb(21, 128, 61)');
   });
 });

@@ -5,29 +5,29 @@
 @layer base {
   :root {
     --background: #ffffff;
-    --background-secondary: #f8fafc;
+    --background-secondary: #f0fdf4;
     --paper: #ffffff;
-    --primary: #0f172a;
-    --primary-hover: #1e293b;
-    --secondary: #0F172A;
-    --foreground: #0f172a;
-    --foreground-muted: #64748b;
+    --primary: #15803D;
+    --primary-hover: #166534;
+    --secondary: #22C55E;
+    --foreground: #052e16;
+    --foreground-muted: #3f6b4e;
     --card-bg: #ffffff;
-    --card-border: rgba(15, 23, 42, 0.1);
+    --card-border: rgba(21, 128, 61, 0.12);
   }
 
   .dark {
     color-scheme: dark;
-    --background: #2B2B2B;
-    --background-secondary: #1E293B;
-    --paper: #1E293B;
-    --primary: #f8fafc;
-    --primary-hover: #e2e8f0;
-    --secondary: #94A3B8;
-    --foreground: #F8FAFC;
-    --foreground-muted: #94A3B8;
-    --card-bg: #1E293B;
-    --card-border: rgba(255, 255, 255, 0.1);
+    --background: #041209;
+    --background-secondary: #081c10;
+    --paper: #0b2616;
+    --primary: #22C55E;
+    --primary-hover: #4ADE80;
+    --secondary: #4ADE80;
+    --foreground: #f0fdf4;
+    --foreground-muted: #86efac;
+    --card-bg: #0b2616;
+    --card-border: rgba(34, 197, 94, 0.16);
   }
 
   * {
@@ -79,8 +79,12 @@
   }
 
   ::selection {
-    background-color: #0f172a;
+    background-color: #15803D;
     color: #ffffff;
+  }
+
+  a, a:link, a:visited {
+    color: inherit;
   }
 }
 
@@ -91,25 +95,55 @@
  * utilities whenever the `.dark` class is active. Being unlayered, they take
  * precedence over Tailwind's utility layer regardless of specificity.
  */
-.dark [class*="bg-white"] {
-  background-color: #1e293b;
+.dark body {
+  background-color: #041209 !important;
+}
+
+.dark a:not([class*="bg-"]),
+.dark a:not([class*="bg-"]):link,
+.dark a:not([class*="bg-"]):visited {
+  color: #ffffff !important;
+}
+
+.dark a:not([class*="bg-"]):hover {
+  color: #4ADE80 !important;
+}
+
+.dark *:not(body)[class*="bg-white"] {
+  background-color: #0b2616;
 }
 
 .dark [class*="bg-slate-50"] {
-  background-color: #111827;
+  background-color: #041209;
 }
 
 .dark [class*="bg-slate-100"] {
-  background-color: #1e293b;
+  background-color: #0b2616;
 }
 
 .dark [class*="bg-slate-200"] {
-  background-color: #334155;
+  background-color: #14532d;
+}
+
+.dark [class*="bg-slate-950"] {
+  background-color: #041209;
+}
+
+.dark [class*="bg-slate-900"] {
+  background-color: #0b2616;
+}
+
+.dark [class*="bg-slate-800"] {
+  background-color: #0f331d;
+}
+
+.dark [class*="bg-slate-700"] {
+  background-color: #14532d;
 }
 
 .dark [class*="bg-gradient-to-b"] {
   background-image: none;
-  background-color: #1e293b;
+  background-color: #0b2616;
 }
 
 .dark [class*="text-slate-900"] {
@@ -146,17 +180,24 @@
   border-color: rgba(255, 255, 255, 0.08);
 }
 
+.dark [class*="border-slate-800"] {
+  border-color: rgba(34, 197, 94, 0.16);
+}
+
+.dark [class*="border-slate-700"],
 .dark [class*="border-slate-300"] {
-  border-color: #334155;
+  border-color: rgba(34, 197, 94, 0.22);
 }
 
 .dark [class*="hover:bg-slate-50"]:hover,
-.dark [class*="hover:bg-slate-100"]:hover {
-  background-color: #334155;
+.dark [class*="hover:bg-slate-100"]:hover,
+.dark [class*="hover:bg-slate-800"]:hover {
+  background-color: #14532d;
 }
 
-.dark [class*="hover:bg-slate-200"]:hover {
-  background-color: #475569;
+.dark [class*="hover:bg-slate-200"]:hover,
+.dark [class*="hover:bg-slate-700"]:hover {
+  background-color: #166534;
 }
 
 .dark [class*="hover:text-slate-900"]:hover {
@@ -178,48 +219,48 @@
   color: #f8fafc;
 }
 
-/* Light and Dark mode accent remapping: Purple/indigo accents mapped to Gold */
+/* Light and Dark mode accent remapping: Purple/indigo accents mapped to Time Machine Green */
 [class*="text-indigo-"] {
-  color: #85580C !important;
+  color: #15803D !important;
 }
 
 [class*="border-indigo-"] {
-  border-color: rgba(133, 88, 12, 0.4) !important;
+  border-color: rgba(21, 128, 61, 0.4) !important;
 }
 
 [class*="bg-indigo-50"],
 [class*="bg-indigo-100"] {
-  background-color: rgba(133, 88, 12, 0.12) !important;
+  background-color: rgba(21, 128, 61, 0.12) !important;
 }
 
 [class*="bg-indigo-500"],
 [class*="bg-indigo-600"] {
-  background-color: #85580C !important;
+  background-color: #15803D !important;
   color: #ffffff !important;
 }
 
 .dark [class*="text-indigo-"],
 .dark [class*="dark:text-indigo-"] {
-  color: #C09F52 !important;
+  color: #4ADE80 !important;
 }
 
 .dark [class*="border-indigo-"],
 .dark [class*="dark:border-indigo-"] {
-  border-color: rgba(192, 159, 82, 0.4) !important;
+  border-color: rgba(34, 197, 94, 0.4) !important;
 }
 
 .dark [class*="bg-indigo-50"],
 .dark [class*="bg-indigo-100"],
 .dark [class*="bg-indigo-950"],
 .dark [class*="dark:bg-indigo-"] {
-  background-color: rgba(192, 159, 82, 0.12) !important;
+  background-color: rgba(34, 197, 94, 0.12) !important;
 }
 
 .dark [class*="bg-indigo-500"],
 .dark [class*="bg-indigo-600"] {
-  background-color: #1e293b !important;
-  color: #f8fafc !important;
-  border: 1px solid rgba(192, 159, 82, 0.4) !important;
+  background-color: #15803D !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(34, 197, 94, 0.4) !important;
 }
 
 /* Custom Smooth Scrollbar */
@@ -242,13 +283,13 @@
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: #2B2B2B;
+  background: #041209;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #14532d;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #15803D;
 }

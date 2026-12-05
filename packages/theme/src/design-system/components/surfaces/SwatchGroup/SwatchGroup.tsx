@@ -14,7 +14,7 @@ export default function SwatchGroup({ items }: SwatchGroupProps) {
         alignItems: 'flex-start',
       }}
     >
-      {items.map((item) => (
+      {items.map((item: { label: string; value: string }) => (
         <Swatch key={item.label} label={item.label} value={item.value} />
       ))}
     </Box>

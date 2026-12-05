@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import confetti from "canvas-confetti";
 import { useSiteConfig } from "../../context/ConfigContext";
 import { Button } from "../ui/Button";
 import {
@@ -28,14 +27,6 @@ export function DownloadBanner({ config }: DownloadBannerProps) {
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
-    
-    confetti({
-      particleCount: 80,
-      spread: 70,
-      origin: { y: 0.85 },
-      colors: ["#012867", "#64748B", "#38BDF8", "#01358d", "#0F172A"],
-    });
-
     setSubmitted(true);
   };
 
@@ -60,7 +51,7 @@ export function DownloadBanner({ config }: DownloadBannerProps) {
             <span>{authCta.badge}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight max-w-3xl mx-auto leading-tight mb-4">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-normal text-slate-900 tracking-tight max-w-3xl mx-auto leading-tight mb-4">
             {authCta.title}
           </h2>
 

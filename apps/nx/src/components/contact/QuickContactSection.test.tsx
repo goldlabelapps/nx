@@ -9,7 +9,7 @@ describe("QuickContactSection", () => {
     expect(screen.getByText("WhatsApp")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("Type your WhatsApp message...")).toBeInTheDocument();
     expect(screen.getByText("Open Chat (Send)")).toBeInTheDocument();
-    expect(screen.getByText("LinkedIn Profile & Messaging")).toBeInTheDocument();
+    expect(screen.getAllByText("weizang@goldlabel.pro")[0]).toBeInTheDocument();
     expect(screen.getByText("Send an Email")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("Your email address")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("Your email message")).toBeInTheDocument();

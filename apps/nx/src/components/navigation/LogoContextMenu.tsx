@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import Link from "next/link";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
 import Image from "next/image";
 import { Copy, Check, FileText } from "lucide-react";
-import { siteConfig } from "@/config";
+import { siteConfig } from "@/lib/nxConfig";
 
 export function BrandLogo({ className = "h-8 w-auto", iconOnly = false }: { className?: string; iconOnly?: boolean }) {
   const logoLight = siteConfig.brand.logoLight || "/svg/headerlogo_light.svg";

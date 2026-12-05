@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
 import { usePathname } from "next/navigation";
 import {
   ChevronDown,
@@ -89,8 +89,8 @@ export function DropdownMenu({ item }: DropdownMenuProps) {
           isOpen
             ? "text-slate-900 bg-slate-100"
             : isSectionActive
-            ? "text-[#012867] bg-[#012867]/[0.06] font-semibold"
-            : "text-slate-600 hover:text-[#012867] hover:bg-slate-100/80"
+            ? "text-[#15803D] bg-[#15803D]/[0.06] font-semibold"
+            : "text-slate-600 hover:text-[#15803D] hover:bg-slate-100/80"
         )}
       >
         <span>{item.label}</span>
@@ -117,8 +117,8 @@ export function DropdownMenu({ item }: DropdownMenuProps) {
                     className={cn(
                       "flex items-start gap-3 rounded-xl p-2.5 transition-colors group",
                       isActive
-                        ? "bg-[#012867]/[0.08] text-[#012867]"
-                        : "hover:bg-[#012867]/[0.05]"
+                        ? "bg-[#15803D]/[0.08] text-[#15803D]"
+                        : "hover:bg-[#15803D]/[0.05]"
                     )}
                   >
                     {IconComponent && (
@@ -126,8 +126,8 @@ export function DropdownMenu({ item }: DropdownMenuProps) {
                         className={cn(
                           "mt-0.5 rounded-lg p-1.5 transition-colors",
                           isActive
-                            ? "bg-[#012867] text-white"
-                            : "bg-slate-100 text-slate-600 group-hover:bg-[#012867]/10 group-hover:text-[#012867]"
+                            ? "bg-[#15803D] text-white"
+                            : "bg-slate-100 text-slate-600 group-hover:bg-[#15803D]/10 group-hover:text-[#15803D]"
                         )}
                       >
                         <IconComponent className="h-4 w-4" />
@@ -139,19 +139,19 @@ export function DropdownMenu({ item }: DropdownMenuProps) {
                           className={cn(
                             "text-xs font-bold transition-colors",
                             isActive
-                              ? "text-[#012867]"
-                              : "text-slate-900 group-hover:text-[#012867]"
+                              ? "text-[#15803D]"
+                              : "text-slate-900 group-hover:text-[#15803D]"
                           )}
                         >
                           {dropdownItem.title}
                         </span>
                         {dropdownItem.badge && (
-                          <span className="rounded-full bg-[#012867]/[0.06] px-1.5 py-0.2 text-[10px] font-bold text-[#012867] border border-[#012867]/15">
+                          <span className="rounded-full bg-[#15803D]/[0.06] px-1.5 py-0.2 text-[10px] font-bold text-[#15803D] border border-[#15803D]/15">
                             {dropdownItem.badge}
                           </span>
                         )}
                         {dropdownItem.external && (
-                          <ExternalLink className="h-3 w-3 text-slate-400 group-hover:text-[#012867]" />
+                          <ExternalLink className="h-3 w-3 text-slate-400 group-hover:text-[#15803D]" />
                         )}
                       </div>
                       {dropdownItem.description && (

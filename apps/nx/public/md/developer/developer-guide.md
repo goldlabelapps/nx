@@ -1,11 +1,14 @@
 ---
-order: 9041
+order: 30
 title: Developer Guide
-description: NX repository documentation
-icon: docs
-tags: engineering, developer-guide, workflow
-image: developer
+description: 
+category: Developer Guide
+icon: ai
+tags: ["engineering", "developer-guide", "monorepo", "architecture"]
+image: ai
 ---
+
+Monorepo structure, package boundaries, and architecture model for NX°.
 
 ## Purpose
 
@@ -27,8 +30,6 @@ A Turborepo-managed monorepo with Next.js applications and shared packages:
 - `apps/nx` -> config-driven Next.js application
 - `packages/theme` -> reusable UI, tokens, and component primitives
 - `packages/uberedux` -> shared state and provider patterns
-- `packages/cli` -> shared CLI toolchain for workspaces
-- `packages/saas` -> SaaS auth guards, session verification, and routing zones
 
 ### Why is it organized this way?
 
@@ -60,7 +61,6 @@ To keep shared product logic, design systems, and delivery infrastructure reusab
 - `turbo.json` -> task orchestration
 - `apps/` -> deployable product surfaces
 - `packages/` -> shared product infrastructure
-- `docs/` -> product, delivery, and technical documentation
 
 ### NX App: `apps/nx`
 
@@ -133,12 +133,11 @@ App-level checks:
 
 ## Recommended Onboarding Sequence
 
-1. Read `docs/README.md`
-2. Read `docs/business/executive-overview.md`
-3. Read `docs/business/operations-and-delivery.md`
-4. Read `docs/concepts/project-evolution.md`
-5. Review `apps/nx`
-6. Explore `packages/theme`
+1. Read `/developer` Overview
+2. Read `/developer/installation`
+3. Read `/developer/developer-guide`
+4. Read `/developer/environment-variables`
+5. Read `/developer/testing-strategy`
 
 ## First Places to Inspect for Common Tasks
 
@@ -154,16 +153,7 @@ Shared state & runtime plumbing:
 
 - `packages/uberedux/src`
 
-Shared UI & Design System:
-
-- `packages/theme/src`
-
-Shared state & runtime plumbing:
-
-- `packages/uberedux/src`
-- `packages/saas/src`
-
 ## Read Next
 
-- [Operations and Delivery](/goldlabel/operations-and-delivery)
-- [Despecialisation](/goldlabel/despecialisation)
+- [Testing Strategy](./testing-strategy.md)
+- [Environment Variables](./environment-variables.md)

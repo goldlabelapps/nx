@@ -59,7 +59,7 @@ export function FeatureExplorer({
             <Zap className="h-3.5 w-3.5" />
             <span>{badge}</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-normal text-slate-900 tracking-tight">
             {sectionTitle}
           </h2>
           {subtitle && (
@@ -110,7 +110,7 @@ export function FeatureExplorer({
                 <span>{activeItem.tag}</span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+              <h3 className="text-2xl sm:text-3xl font-normal text-slate-900 leading-tight">
                 {activeItem.title}
               </h3>
 
@@ -217,7 +217,7 @@ export function FeatureExplorer({
                     <Zap className="h-6 w-6" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-slate-900 text-base">{activeItem.title}</h4>
+                    <h4 className="font-normal text-slate-900 text-base">{activeItem.title}</h4>
                     <p className="text-xs text-slate-500 mt-1 max-w-sm">{activeItem.description}</p>
                   </div>
                   {activeItem.cta && (

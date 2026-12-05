@@ -17,7 +17,6 @@ interface NxConfig {
   tagline: string;
   favicon: string;
   url: string;
-  port: number;
   founder: {
     name: string;
     email: string;
@@ -29,9 +28,22 @@ interface NxConfig {
   };
   theme: {
     defaultTheme: "light" | "dark";
+    featuredImageTheme?: "light" | "dark" | "auto";
     light: NxThemePalette;
     dark: NxThemePalette;
   };
+  metadata?: Partial<SiteMetadata>;
+  brand?: Partial<BrandConfig>;
+  pwa?: Partial<PwaConfig>;
+  navigation?: Partial<NavigationConfig>;
+  hero?: Partial<HeroConfig>;
+  statement?: Partial<StatementConfig>;
+  features?: Partial<FeaturesConfig>;
+  videos?: Partial<VideosConfig>;
+  useCases?: Partial<UseCasesConfig>;
+  solutions?: Partial<SolutionsConfig>;
+  authCta?: Partial<AuthCtaConfig>;
+  footer?: Partial<FooterConfig>;
 }
 
 interface SiteMetadata {
@@ -80,9 +92,16 @@ interface NavItem {
   badge?: string;
   external?: boolean;
   dropdown?: DropdownGroup[] | DropdownItem[];
+  icon?: string;
+}
+
+interface HeaderCTAConfig {
+  label: string;
+  route: string;
 }
 
 interface NavigationConfig {
+  headerCTA?: HeaderCTAConfig;
   remoteControlBadge?: {
     enabled: boolean;
     label: string;
@@ -174,6 +193,7 @@ interface TerminalSnippet {
 interface FeatureItem {
   id: string;
   tag: string;
+  tags?: string[];
   tabLabel?: string;
   title: string;
   description: string;
@@ -269,30 +289,6 @@ interface SolutionsConfig {
   cards: SolutionCard[];
 }
 
-interface BlogPost {
-  id: string;
-  title: string;
-  date: string;
-  category: "Product" | "Enterprise" | "Model" | "Engineering" | "Announcement" | "Architecture" | "Installation" | "Strategy";
-  readTime?: string;
-  href: string;
-  summary?: string;
-  content?: string;
-  gradient?: string;
-  tags?: string[];
-  image?: string;
-  featuredImage?: string;
-}
-
-interface BlogsConfig {
-  title: string;
-  subtitle?: string;
-  viewAllCta: {
-    label: string;
-    href: string;
-  };
-  posts: BlogPost[];
-}
 
 interface AuthCtaConfig {
   badge: string;
@@ -327,13 +323,8 @@ interface FooterConfig {
   tagline: string;
   address?: string;
   companyNumber?: string;
-  columns: FooterColumn[];
   bottomLinks: Array<{
     label: string;
-    href: string;
-  }>;
-  socialLinks?: Array<{
-    platform: string;
     href: string;
   }>;
   copyright: string;
@@ -362,6 +353,13 @@ interface PwaConfig {
   icons: PwaIcon[];
 }
 
+interface ThemeConfig {
+  defaultTheme: "light" | "dark";
+  featuredImageTheme?: "light" | "dark" | "auto";
+  light: NxThemePalette;
+  dark: NxThemePalette;
+}
+
 interface SiteConfig {
   metadata: SiteMetadata;
   brand: BrandConfig;
@@ -373,7 +371,7 @@ interface SiteConfig {
   videos: VideosConfig;
   useCases: UseCasesConfig;
   solutions: SolutionsConfig;
-  blogs: BlogsConfig;
   authCta: AuthCtaConfig;
   footer: FooterConfig;
+  theme: ThemeConfig;
 }

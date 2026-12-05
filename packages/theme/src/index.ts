@@ -3,6 +3,10 @@ export * from "./lib/utils";
 export * from "./context";
 export * from "./components";
 
+export type { ButtonProps } from "./components/ui/Button";
+export type { CardProps } from "./components/ui/Card";
+export type { BashProps, BashCommand } from "./components/ui/Bash";
+
 export { default as DesignSystemProvider } from "./design-system/components/DesignSystemProvider/DesignSystemProvider";
 export { default as Heading } from "./design-system/components/headings/Heading/Heading";
 export { default as Logo } from "./design-system/components/brand/Logo/Logo";
@@ -13,8 +17,6 @@ export { default as ListItemText } from "./design-system/components/lists/ListIt
 export { default as ListSubheader } from "./design-system/components/lists/ListSubheader/ListSubheader";
 export { default as Alert } from "./design-system/components/feedback/Alert/Alert";
 export { default as Field } from "./design-system/components/feedback/Field/Field";
-export type { AlertProps } from "./design-system/components/feedback/Alert/types";
-export type { FieldProps } from "./design-system/components/feedback/Field/types";
 export { default as NxButton } from "./design-system/components/buttons/Button/Button";
 export { Button } from "./components/ui/Button";
 export { default as IconButton } from "./design-system/components/buttons/IconButton/IconButton";
@@ -26,6 +28,9 @@ export { default as Swatch } from "./design-system/components/surfaces/Swatch/Sw
 export { default as SwatchGroup } from "./design-system/components/surfaces/SwatchGroup/SwatchGroup";
 export { default as Icon, ICON_NAMES } from "./design-system/components/icons/Icon/Icon";
 export { DesktopOnly, MobileOnly, useIsMobile } from "./design-system/components/responsive/Viewport/Viewport";
+export { Waiting, type WaitingProps, NxPreloader, type NxPreloaderProps } from "./components/navigation/Waiting";
 export { createAppTheme } from "./styles/theme";
 export type { IconName, IconProps } from "./design-system/components/icons/Icon/Icon";
-export type { DesignSystemMode, DesignSystemProviderProps, DesignSystemThemeConfig } from "./design-system/types";
+
+
+

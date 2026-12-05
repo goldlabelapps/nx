@@ -2,7 +2,7 @@ import React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { DownloadBanner } from "./DownloadBanner";
-import { siteConfig } from "@/config";
+import { authCtaConfig } from "@/lib/nxConfig";
 
 vi.mock("canvas-confetti", () => {
   return {
@@ -24,9 +24,9 @@ describe("DownloadBanner / AuthCtaBanner component", () => {
 
   it("renders GitHub advert CTAs and copyable CLI command", () => {
     render(<DownloadBanner />);
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(siteConfig.authCta.title);
-    expect(screen.getByRole("link", { name: new RegExp(siteConfig.authCta.primaryCta.label, "i") })).toBeInTheDocument();
-    expect(screen.getByText(siteConfig.authCta.secondaryCta.label)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(authCtaConfig.title);
+    expect(screen.getByRole("link", { name: new RegExp(authCtaConfig.primaryCta.label, "i") })).toBeInTheDocument();
+    expect(screen.getByText(authCtaConfig.secondaryCta.label)).toBeInTheDocument();
   });
 
   it("copies CLI installation command", async () => {
@@ -36,7 +36,7 @@ describe("DownloadBanner / AuthCtaBanner component", () => {
     fireEvent.click(copyBtn);
     await waitFor(() => {
       expect(writeTextMock).toHaveBeenCalledWith(
-        expect.stringContaining(siteConfig.authCta.cliQuickInstall.command)
+        expect.stringContaining(authCtaConfig.cliQuickInstall.command)
       );
     });
   });

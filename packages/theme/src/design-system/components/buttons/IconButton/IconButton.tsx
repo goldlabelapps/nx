@@ -111,7 +111,9 @@ function getToneStyles(tone: ButtonTone, variant: ButtonVariant, theme: Theme) {
     },
   };
 
-  return toneColors[tone][styleVariant];
+  const toneKey = tone && tone in toneColors ? tone : 'primary';
+  const variantKey = styleVariant && styleVariant in toneColors[toneKey] ? styleVariant : 'solid';
+  return toneColors[toneKey][variantKey as 'solid' | 'outline' | 'ghost'];
 }
 
 export default function IconButton({
@@ -131,15 +133,16 @@ export default function IconButton({
 }: NxIconButtonProps) {
   const theme = useTheme();
   const muiColor = color ?? (tone === 'danger' ? 'error' : tone === 'primary' ? 'primary' : 'inherit');
+  const sizeKey = size && size in SIZE_STYLES ? size : 'md';
   const mergedSx = {
     borderRadius: '3px',
     alignSelf: 'flex-start',
-    border: VARIANT_MAP[variant] === 'outlined' ? '1px solid' : undefined,
+    border: VARIANT_MAP[variant ?? 'ghost'] === 'outlined' ? '1px solid' : undefined,
     boxShadow: variant === 'ghost' || variant === 'text' ? 'none' : undefined,
     '&.Mui-disabled': {
       opacity: 0.55,
     },
-    ...SIZE_STYLES[size],
+    ...SIZE_STYLES[sizeKey],
     ...getToneStyles(tone, variant, theme),
   };
 
@@ -151,12 +154,12 @@ export default function IconButton({
         component='a'
         href={href}
         disabled={disabled}
-        onClick={onClick}
+        onClick={onClick as unknown as React.MouseEventHandler<HTMLAnchorElement>}
         aria-label={ariaLabel}
         className={className}
-        color={muiColor}
+        color={muiColor as unknown as React.ComponentProps<typeof MuiIconButton>['color']}
         sx={composedSx}
-        {...rest}
+        {...(rest as unknown as Record<string, unknown>)}
       >
         {icon}
       </MuiIconButton>
@@ -170,7 +173,7 @@ export default function IconButton({
       type={type}
       aria-label={ariaLabel}
       className={className}
-      color={muiColor}
+      color={muiColor as unknown as React.ComponentProps<typeof MuiIconButton>['color']}
       sx={composedSx}
       {...rest}
     >

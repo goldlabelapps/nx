@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { siteConfig } from "@/config";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
+import { videosConfig, brandConfig } from "@/lib/nxConfig";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { VideoModal } from "@/components/hero/VideoModal";
@@ -22,7 +22,7 @@ export function VideoSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const videos: VideoItem[] = siteConfig.videos?.items || [];
+  const videos: VideoItem[] = videosConfig?.items || [];
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev === 0 ? videos.length - 1 : prev - 1));
@@ -51,20 +51,20 @@ export function VideoSection() {
       <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 dark:border-slate-800 space-y-8">
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#C09F52]/10 border border-[#85580C]/30 dark:border-[#C09F52]/30 text-xs font-bold text-[#85580C] dark:text-[#F1D57A]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#22C55E]/10 border border-[#15803D]/30 dark:border-[#22C55E]/30 text-xs font-bold text-[#15803D] dark:text-[#4ADE80]">
             <Play className="w-3.5 h-3.5" />
             <span>Videos</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:!text-white">
             <CleverText
-              text={siteConfig.videos?.title || `${siteConfig.brand.name} in Action`}
+              text={videosConfig?.title || `${brandConfig.name} in Action`}
               speed={40}
               style={{ fontFamily: "inherit" }}
             />
           </h2>
           <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            {siteConfig.videos?.subtitle || "Watch live demonstration recordings of the app's core flows, dashboard, and mobile experience."}
+            {videosConfig?.subtitle || "Watch live demonstration recordings of the app's core flows, dashboard, and mobile experience."}
           </p>
         </div>
 

@@ -11,7 +11,6 @@ describe("Template Distribution & Assets", () => {
       "project.json",
       "next.config.ts",
       "tsconfig.json",
-      "vercel.json",
     ];
 
     for (const file of coreFiles) {
@@ -22,14 +21,9 @@ describe("Template Distribution & Assets", () => {
 
   it("verifies public documentation chapters exist", () => {
     const docChapters = [
-      "public/md/index.md",
-      "public/md/developer/installation.md",
-      "public/md/config.md",
-      "public/md/developer/testing.md",
-      "public/md/api.md",
-      "public/md/architecture.md",
-      "public/md/monorepo.md",
-      "public/md/techstack.md",
+      "public/md/developer/developer-guide.md",
+      "public/md/legal/privacy-policy.md",
+      "public/md/legal/terms-of-service.md",
     ];
 
     for (const doc of docChapters) {

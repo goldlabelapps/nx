@@ -203,6 +203,8 @@ const ICON_COMPONENTS: Record<string, IconComponent> = {
   'flagon': FlagonIcon,
   'flagoff': FlagoffIcon,
   'prospects': ProspectsIcon,
+  'devices': ProspectsIcon,
+  'device': ProspectsIcon,
   'seniority': SeniorityIcon,
   'tag': TagIcon,
   'opensource': TagIcon,
@@ -423,7 +425,8 @@ export const ICON_NAMES = Object.keys(ICON_COMPONENTS).sort() as IconName[];
 export type IconProps = LocalIconProps;
 
 export default function Icon({ icon, color = 'inherit', size }: IconProps) {
-  const IconComponent = ICON_COMPONENTS[icon];
+  const normalizedKey = typeof icon === 'string' ? (icon.toLowerCase() as IconName) : undefined;
+  const IconComponent = ICON_COMPONENTS[icon] || (normalizedKey ? ICON_COMPONENTS[normalizedKey] : undefined);
 
   if (IconComponent) {
     const resolvedSize = typeof size === 'number' ? `${size}px` : size;

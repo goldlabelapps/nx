@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
 import { Video } from "lucide-react";
 import type { VideoItem } from "../../types";
 import { Button } from "../ui/Button";
@@ -50,7 +50,7 @@ export function VideoLayout({ videos, currentVideo }: VideoLayoutProps) {
           <main className="lg:col-span-8 space-y-6">
             <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 shadow-xl space-y-6">
               <div className="flex items-center justify-between gap-4">
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                <h1 className="text-2xl sm:text-3xl font-normal text-slate-900">
                   {currentVideo.title}
                 </h1>
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">
@@ -76,7 +76,7 @@ export function VideoLayout({ videos, currentVideo }: VideoLayoutProps) {
 
               {currentVideo.keyFeatures && (
                 <div className="pt-4 border-t border-slate-100">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
+                  <h4 className="text-xs font-normal uppercase tracking-wider text-slate-900 mb-3">
                     Key Walkthrough Highlights
                   </h4>
                   <ul className="space-y-2">

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
 import { useSiteConfig } from "../../context/ConfigContext";
 import { ChevronLeft, ChevronRight, BookOpen } from "lucide-react";
 import type { BlogPost } from "../../types";
@@ -31,7 +31,7 @@ export function BlogSection({
               <BookOpen className="h-3.5 w-3.5" />
               <span>Articles & Guides</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-normal text-slate-900 tracking-tight">
               {title}
             </h2>
             {subtitle && (
@@ -72,7 +72,7 @@ export function BlogSection({
                   <span className="text-xs text-slate-400 font-medium">{post.date}</span>
                 </div>
 
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-[#012867] transition-colors leading-snug mb-3">
+                <h3 className="text-lg sm:text-xl font-normal text-slate-900 group-hover:text-[#012867] transition-colors leading-snug mb-3">
                   {post.title}
                 </h3>
 

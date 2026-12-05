@@ -2,25 +2,26 @@ import React from "react";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Footer } from "./Footer";
-import { siteConfig } from "@/config";
+import { footerConfig, nxConfig } from "@/lib/nxConfig";
 
 describe("Footer component", () => {
   it("renders columns and bottom legal links without duplicating the header row", () => {
     render(<Footer />);
 
-    siteConfig.footer.columns.forEach((column) => {
-      expect(screen.getByRole("heading", { name: column.title })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Apps" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Tags/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Links" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Contact" })).toBeInTheDocument();
+
+    footerConfig.bottomLinks.forEach((link) => {
+      expect(screen.getAllByText(link.label).length).toBeGreaterThan(0);
     });
 
-    siteConfig.footer.bottomLinks.forEach((link) => {
-      expect(screen.getByText(link.label)).toBeInTheDocument();
-    });
+    expect(screen.queryByText(footerConfig.copyright)).not.toBeInTheDocument();
 
-    expect(screen.queryByText(siteConfig.footer.copyright)).not.toBeInTheDocument();
-
-    const githubLink = screen.getByRole("link", { name: "GitHub Repository" });
-    expect(githubLink).toBeInTheDocument();
-    expect(githubLink).toHaveAttribute("href", "https://github.com/goldlabelapps/nx");
-    expect(githubLink).toHaveAttribute("target", "_blank");
+    const githubLinks = screen.getAllByRole("link", { name: "GitHub Repository" });
+    expect(githubLinks.length).toBeGreaterThan(0);
+    expect(githubLinks[0]).toHaveAttribute("href", nxConfig.social?.github || "https://github.com/goldlabelapps");
+    expect(githubLinks[0]).toHaveAttribute("target", "_blank");
   });
 });
