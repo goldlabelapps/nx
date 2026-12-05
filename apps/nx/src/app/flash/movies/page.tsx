@@ -39,7 +39,7 @@ export default function FlashMoviesPage() {
               </span>
             </div>
             <div className="h-64 bg-slate-950 rounded-xl overflow-hidden border border-slate-800 relative">
-              <Flash movie="pingpong" width="100%" height="100%" color="#020617" loop autoPlay debug />
+              <Flash movie="pingpong" width="100%" height="100%" color="#041209" loop autoPlay debug />
             </div>
           </div>
 
@@ -55,7 +55,7 @@ export default function FlashMoviesPage() {
               </span>
             </div>
             <div className="h-64 bg-slate-950 rounded-xl overflow-hidden border border-slate-800 relative">
-              <Flash movie="logo" width="100%" height="100%" color="#020617" loop autoPlay debug />
+              <Flash movie="logo" width="100%" height="100%" color="#041209" loop autoPlay debug />
             </div>
           </div>
 
@@ -71,7 +71,7 @@ export default function FlashMoviesPage() {
               </span>
             </div>
             <div className="h-64 bg-slate-950 rounded-xl overflow-hidden border border-slate-800 relative flex items-center justify-center">
-              <Flash movie="loading" width={240} height={240} color="#020617" loop autoPlay debug />
+              <Flash movie="loading" width={240} height={240} color="#041209" loop autoPlay debug />
             </div>
           </div>
         </div>

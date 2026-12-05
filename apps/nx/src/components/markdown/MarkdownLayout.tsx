@@ -238,7 +238,7 @@ export function MarkdownLayout({
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder={`Filter ${guides.length} docs...`}
-                        className="w-full pl-8 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#85580C] focus:bg-white transition-all"
+                        className="w-full pl-8 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#15803D] focus:bg-white transition-all"
                       />
                       {searchQuery && (
                         <button
@@ -292,7 +292,7 @@ export function MarkdownLayout({
                                   <ChevronRight
                                     className={cn(
                                       "h-3.5 w-3.5 transition-transform duration-200",
-                                      isExpanded && "rotate-90 text-[#85580C]"
+                                      isExpanded && "rotate-90 text-[#15803D]"
                                     )}
                                   />
                                 </div>
@@ -397,12 +397,12 @@ export function MarkdownLayout({
               {prevGuide ? (
                 <Link
                   href={prevGuide.cleanSlug === "index" ? "/" : `/${prevGuide.cleanSlug}`}
-                  className="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-[#85580C]/40 hover:bg-[#85580C]/[0.02] transition-all group w-full sm:w-auto max-w-sm"
+                  className="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-[#15803D]/40 hover:bg-[#15803D]/[0.02] transition-all group w-full sm:w-auto max-w-sm"
                 >
-                  <ArrowLeft className="h-4 w-4 text-slate-400 group-hover:text-[#85580C] group-hover:-translate-x-0.5 transition-transform shrink-0" />
+                  <ArrowLeft className="h-4 w-4 text-slate-400 group-hover:text-[#15803D] group-hover:-translate-x-0.5 transition-transform shrink-0" />
                   <div className="text-left min-w-0">
                     <span className="text-[10px] uppercase font-bold text-slate-400 block">Previous</span>
-                    <span className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#85580C] truncate block">
+                    <span className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#15803D] truncate block">
                       {prevGuide.title}
                     </span>
                   </div>
@@ -414,15 +414,15 @@ export function MarkdownLayout({
               {nextGuide ? (
                 <Link
                   href={nextGuide.cleanSlug === "index" ? "/" : `/${nextGuide.cleanSlug}`}
-                  className="flex items-center justify-end gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-[#85580C]/40 hover:bg-[#85580C]/[0.02] transition-all group w-full sm:w-auto max-w-sm"
+                  className="flex items-center justify-end gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-[#15803D]/40 hover:bg-[#15803D]/[0.02] transition-all group w-full sm:w-auto max-w-sm"
                 >
                   <div className="text-right min-w-0">
                     <span className="text-[10px] uppercase font-bold text-slate-400 block">Next</span>
-                    <span className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#85580C] truncate block">
+                    <span className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#15803D] truncate block">
                       {nextGuide.title}
                     </span>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#85580C] group-hover:translate-x-0.5 transition-transform shrink-0" />
+                  <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#15803D] group-hover:translate-x-0.5 transition-transform shrink-0" />
                 </Link>
               ) : (
                 <div />
@@ -526,7 +526,7 @@ export function MarkdownLayout({
                               <ChevronRight
                                 className={cn(
                                   "h-3.5 w-3.5 transition-transform duration-200",
-                                  isExpanded && "rotate-90 text-[#85580C]"
+                                  isExpanded && "rotate-90 text-[#15803D]"
                                 )}
                               />
                             </div>

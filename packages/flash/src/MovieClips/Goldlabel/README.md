@@ -1,7 +1,7 @@
 
 This movie is important to get the light/dark mode right. We can control how it's embedded, which is in a next app, so we can no doubt make it an event based thing whereby if the mode changes, we can swap the light dark mode in the flash movie. So... incoming var == dark... black background and rest colour accordingly
 
-svg assets are here /Users/milky/My Drive/GitHub/modern/modern-flash/src/MovieClips/Goldlabel/assets
+SVG assets are stored alongside the `Goldlabel` MovieClip component.
 
 Create a movie optimised for 1200 x 630 display. That is open graph res - we want to be able to take snapshot of movieclips, so that is the res we'll show the movie at when we take that snapshot
 

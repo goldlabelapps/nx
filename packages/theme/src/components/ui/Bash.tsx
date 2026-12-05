@@ -26,7 +26,7 @@ const defaultCommands: BashCommand[] = [
   },
   {
     cmd: "cd",
-    arg: "nx-private/apps/nx",
+    arg: "nx/apps/nx",
   },
   {
     cmd: "pnpm install",

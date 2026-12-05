@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useSyncExternalStore } from "react";
-import { Settings, LogOut, Check, Palette, Sparkles, FileText, ChevronDown } from "lucide-react";
+import { Settings, LogOut, Check, Palette, FileText, ChevronDown } from "lucide-react";
 import {
   Dialog,
   DialogTitle,

@@ -10,7 +10,7 @@
     "siteUrl": "https://nx.goldlabel.pro",
     "twitterImage": "/png/open-graph.png",
     "ogImage": "/png/open-graph.png",
-    "themeColor": "#000000"
+    "themeColor": "#15803D"
   },
   "brand": {
     "name": "NX°",
@@ -31,21 +31,21 @@
     "featuredImageTheme": "dark",
     "light": {
       "mode": "light",
-      "primary": "#0f172a",
-      "secondary": "#0F172A",
-      "background": "#0F172A",
+      "primary": "#15803D",
+      "secondary": "#22C55E",
+      "background": "#FFFFFF",
       "paper": "#FFFFFF",
-      "text": "#0F172A",
-      "textSecondary": "#64748B"
+      "text": "#052E16",
+      "textSecondary": "#3F6B4E"
     },
     "dark": {
       "mode": "dark",
-      "primary": "#f8fafc",
-      "secondary": "#a3a3a3",
-      "background": "#000000",
-      "paper": "#171717",
-      "text": "#F8FAFC",
-      "textSecondary": "#a3a3a3"
+      "primary": "#22C55E",
+      "secondary": "#4ADE80",
+      "background": "#041209",
+      "paper": "#0B2616",
+      "text": "#F0FDF4",
+      "textSecondary": "#86EFAC"
     }
   },
   "pwa": {
@@ -56,8 +56,8 @@
     "scope": "/",
     "display": "standalone",
     "orientation": "portrait",
-    "themeColor": "#000000",
-    "backgroundColor": "#000000",
+    "themeColor": "#15803D",
+    "backgroundColor": "#041209",
     "appleTouchIcon": "/png/favicon.png",
     "favicon": "/svg/favicon.svg",
     "icons": [
@@ -148,12 +148,6 @@
             "icon": "Terminal"
           }
         ]
-      },
-      {
-        "label": "Download",
-        "href": "https://github.com/goldlabelapps/nx",
-        "external": true,
-        "icon": "Github"
       }
     ],
     "primaryCta": {
@@ -193,11 +187,11 @@
       "count": 85,
       "interactive": true,
       "colors": [
-        "#0f172a",
-        "#01358d",
-        "#F97316",
-        "#64748B",
-        "#f8fafc"
+        "#15803D",
+        "#22C55E",
+        "#4ADE80",
+        "#A7F3D0",
+        "#14532D"
       ],
       "maxSpeed": 0.45,
       "connectionDistance": 140

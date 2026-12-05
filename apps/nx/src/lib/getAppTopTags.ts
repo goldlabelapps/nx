@@ -59,7 +59,7 @@ export function getAppTopTags(): TagItem[] {
   return Array.from(tagMap.values())
     .filter((t) => t.count > 0)
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-    .slice(0, 5)
+    .slice(0, 3)
     .map((t) => ({
       label: t.name,
       slug: t.slug,

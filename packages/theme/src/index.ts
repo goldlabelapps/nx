@@ -28,7 +28,7 @@ export { default as Swatch } from "./design-system/components/surfaces/Swatch/Sw
 export { default as SwatchGroup } from "./design-system/components/surfaces/SwatchGroup/SwatchGroup";
 export { default as Icon, ICON_NAMES } from "./design-system/components/icons/Icon/Icon";
 export { DesktopOnly, MobileOnly, useIsMobile } from "./design-system/components/responsive/Viewport/Viewport";
-export { Waiting, type WaitingProps, GoldlabelFavicon, type GoldlabelFaviconProps } from "./components/navigation/Waiting";
+export { Waiting, type WaitingProps, NxPreloader, type NxPreloaderProps } from "./components/navigation/Waiting";
 export { createAppTheme } from "./styles/theme";
 export type { IconName, IconProps } from "./design-system/components/icons/Icon/Icon";
 

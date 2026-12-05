@@ -125,7 +125,7 @@ export function MobileMenu({
                     <div className="flex items-center gap-2">
                       <span>{item.label}</span>
                       {item.badge && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#012867]/[0.08] dark:bg-amber-400/20 text-[#012867] dark:text-amber-300">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#15803D]/[0.08] dark:bg-amber-400/20 text-[#15803D] dark:text-amber-300">
                           {item.badge}
                         </span>
                       )}
@@ -236,7 +236,7 @@ export function MobileMenu({
               >
                 <span>{item.label}</span>
                 {item.badge ? (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#012867]/[0.08] dark:bg-amber-400/20 text-[#012867] dark:text-amber-300">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#15803D]/[0.08] dark:bg-amber-400/20 text-[#15803D] dark:text-amber-300">
                     {item.badge}
                   </span>
                 ) : item.external ? (

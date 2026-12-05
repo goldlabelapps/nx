@@ -54,9 +54,9 @@ describe("@goldlabelapps/theme package exports", () => {
 
     expect(lightTheme.palette.error.main).toBe("#DC2626");
     expect(darkTheme.palette.error.main).toBe("#F87171");
-    expect(darkTheme.palette.error.contrastText).toBe("#041416");
+    expect(darkTheme.palette.error.contrastText).toBe("#041209");
     expect(darkTheme.palette.warning.main).toBe("#FBBF24");
     expect(darkTheme.palette.success.main).toBe("#4ADE80");
-    expect(darkTheme.palette.info.main).toBe("#0CF3DA");
+    expect(darkTheme.palette.info.main).toBe("#22C55E");
   });
 });

@@ -64,7 +64,7 @@ export function QuickContactSection() {
       <div className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200 dark:border-slate-800 space-y-8">
         {/* Header Title Section */}
         <div className="max-w-2xl mx-auto text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#C09F52]/10 border border-[#85580C]/30 dark:border-[#C09F52]/30 text-xs font-bold text-[#85580C] dark:text-[#F1D57A]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#22C55E]/10 border border-[#15803D]/30 dark:border-[#22C55E]/30 text-xs font-bold text-[#15803D] dark:text-[#4ADE80]">
             <Send className="w-3.5 h-3.5" />
             <span>Contact</span>
           </div>

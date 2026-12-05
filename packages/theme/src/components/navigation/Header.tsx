@@ -61,7 +61,7 @@ export function Header({
                   href={item.href || "#"}
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noreferrer" : undefined}
-                  className="px-3.5 py-1.5 text-sm font-medium text-slate-600 hover:text-[#012867] hover:bg-slate-100/80 rounded-full transition-colors"
+                  className="px-3.5 py-1.5 text-sm font-medium text-slate-600 hover:text-[#15803D] hover:bg-slate-100/80 rounded-full transition-colors"
                 >
                   {item.label}
                 </Link>

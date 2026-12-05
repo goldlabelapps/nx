@@ -18,7 +18,7 @@ export function BrandLogo({ className = "h-8 w-auto" }: { className?: string }) 
         className="h-8 w-8 shrink-0 object-contain"
         priority
       />
-      <span className="font-extrabold text-lg sm:text-xl tracking-tight text-[#012867] inline-flex items-center">
+      <span className="font-extrabold text-lg sm:text-xl tracking-tight text-[#15803D] inline-flex items-center">
         <span>{siteConfig.brand.name}</span>
       </span>
     </div>
@@ -49,7 +49,7 @@ export function LogoContextMenu() {
 
   const handleCopySvg = async () => {
     try {
-      const svgString = siteConfig.brand.customSvgLogo || `<svg width="34" height="34" viewBox="0 0 34 34" fill="#012867"><circle cx="17" cy="17" r="16"/></svg>`;
+      const svgString = siteConfig.brand.customSvgLogo || `<svg width="34" height="34" viewBox="0 0 34 34" fill="#15803D"><circle cx="17" cy="17" r="16"/></svg>`;
       await navigator.clipboard.writeText(svgString);
       setCopied(true);
       setTimeout(() => {
@@ -80,7 +80,7 @@ export function LogoContextMenu() {
     <div ref={containerRef} onContextMenu={handleContextMenu} className="relative inline-flex items-center">
       <Link
         href="/"
-        className="group flex items-center py-1 text-slate-900 hover:opacity-90 transition-all focus:outline-none focus:ring-2 focus:ring-[#012867]/30 rounded-lg"
+        className="group flex items-center py-1 text-slate-900 hover:opacity-90 transition-all focus:outline-none focus:ring-2 focus:ring-[#15803D]/30 rounded-lg"
         title={`Right click for ${siteConfig.brand.name} brand assets`}
         aria-label={siteConfig.brand.name}
       >
@@ -95,7 +95,7 @@ export function LogoContextMenu() {
         >
           <button
             onClick={handleCopySvg}
-            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-800 hover:bg-[#012867]/[0.05] hover:text-[#012867] transition-colors cursor-pointer"
+            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-800 hover:bg-[#15803D]/[0.05] hover:text-[#15803D] transition-colors cursor-pointer"
           >
             {copied ? (
               <Check className="h-4 w-4 text-slate-700" />
@@ -108,7 +108,7 @@ export function LogoContextMenu() {
           <a
             href={siteConfig.brand.contextMenu.guidelinesUrl}
             onClick={() => setIsOpen(false)}
-            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-800 hover:bg-[#012867]/[0.05] hover:text-[#012867] transition-colors"
+            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-800 hover:bg-[#15803D]/[0.05] hover:text-[#15803D] transition-colors"
           >
             <FileText className="h-4 w-4 text-slate-500" />
             <span>{siteConfig.brand.contextMenu.guidelinesLabel}</span>
