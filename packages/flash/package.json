@@ -26,11 +26,11 @@
   "homepage": "https://goldlabel.pro/portfolio/flash",
   "repository": {
     "type": "git",
-    "url": "https://github.com/goldlabelapps/nx-private.git",
+    "url": "https://github.com/goldlabelapps/nx.git",
     "directory": "packages/flash"
   },
   "bugs": {
-    "url": "https://github.com/goldlabelapps/nx-private/issues"
+    "url": "https://github.com/goldlabelapps/nx/issues"
   },
   "type": "module",
   "main": "dist/index.js",

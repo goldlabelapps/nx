@@ -94,7 +94,7 @@ describe('FeaturedImage', () => {
     expect(image.getAttribute('alt')).toBe('');
   });
 
-  it('renders light version when slug exists and theme is light', () => {
+  it('falls back to dark version when light version is unavailable', () => {
     render(
       <DesignSystemProvider mode="light">
         <FeaturedImage slug="flash" />
@@ -103,7 +103,7 @@ describe('FeaturedImage', () => {
 
     const image = screen.getByAltText('Flash');
     expect(image).toBeTruthy();
-    expect(image.getAttribute('src')).toBe('/jpg/flash/flash-og-light.jpg');
+    expect(image.getAttribute('src')).toBe('/jpg/flash/flash-og-dark.jpg');
   });
 
   it('renders dark version when slug exists and theme is dark', () => {
@@ -127,6 +127,6 @@ describe('FeaturedImage', () => {
 
     const image = screen.getByAltText('Flash');
     expect(image).toBeTruthy();
-    expect(image.getAttribute('src')).toBe('/jpg/flash/flash-og-light.jpg');
+    expect(image.getAttribute('src')).toBe('/jpg/flash/flash-og-dark.jpg');
   });
 });

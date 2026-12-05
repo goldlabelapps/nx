@@ -1,4 +1,3 @@
-// /Users/goldlabel/GitHub/core/gl-core/features/Flash/movieclips/Pingpongball.tsx
 import React from 'react';
 import { TMovieClip } from '../../types';
 import { SvgIcon, useTheme } from '@mui/material';

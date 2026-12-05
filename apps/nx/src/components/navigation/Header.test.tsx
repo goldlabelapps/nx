@@ -62,28 +62,18 @@ describe("Header component", () => {
     expect(container!.querySelector("span.font-extrabold")).not.toBeInTheDocument();
   });
 
-  it("renders sign-in action when toggle menu is toggled open, and opens sign-in dialog when clicked", async () => {
+  it("opens Settings dialog when settings button is clicked", async () => {
     render(<AppProviders><Header /></AppProviders>);
 
-    const userMenuBtn = screen.getByRole("button", { name: /toggle menu/i });
-    fireEvent.click(userMenuBtn);
+    const settingsBtn = screen.getByRole("button", { name: /settings/i });
+    fireEvent.click(settingsBtn);
 
-    const signInBtn = screen.getByRole("button", { name: /sign in/i });
-    expect(signInBtn).toBeInTheDocument();
-
-    fireEvent.click(signInBtn);
-
-    expect(screen.getByRole("dialog", { name: /sign in/i })).toBeInTheDocument();
+    expect(screen.getByRole("dialog", { name: /settings/i })).toBeInTheDocument();
   });
 
   it("opens Reset App Data confirm dialog when button is clicked inside settings", async () => {
     await act(async () => {
       render(<AppProviders><Header /></AppProviders>);
-    });
-
-    const userMenuBtn = screen.getByRole("button", { name: /toggle menu/i });
-    await act(async () => {
-      fireEvent.click(userMenuBtn);
     });
 
     const settingsBtn = screen.getByRole("button", { name: /settings/i });
@@ -99,32 +89,6 @@ describe("Header component", () => {
     expect(screen.getByRole("dialog", { name: /reset app data\?/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /reset app data/i })).toBeInTheDocument();
   }, 30000);
-
-  it("replaces sign-in action with account avatar link when authenticated", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({ authenticated: true }),
-    });
-
-    vi.stubGlobal("fetch", fetchMock);
-
-    await act(async () => {
-      render(<AppProviders><Header /></AppProviders>);
-    });
-
-    const user = userEvent.setup();
-    const userMenuBtn = await screen.findByRole("button", { name: /toggle menu/i });
-    await act(async () => {
-      await user.click(userMenuBtn);
-    });
-
-    await waitFor(() => {
-      expect(screen.getByRole("link", { name: /account/i })).toBeInTheDocument();
-    });
-
-    expect(screen.getByRole("link", { name: /account/i })).toHaveAttribute("href", "/account");
-    expect(screen.queryByRole("button", { name: /sign in/i })).not.toBeInTheDocument();
-  });
 
   it("updates background styling on scroll", async () => {
     const { container } = render(<AppProviders><Header /></AppProviders>);

@@ -699,7 +699,7 @@ export const fetchHandler = await createAgentFetchHandler({
 
 ## 17. Architecture & Orchestration Insights (Antigravity vs. Copilot)
 
-For detailed reference documentation, see [antigravity_copilot.md](file:///Users/milky/My%20Drive/GitHub/nx-private/packages/agent-layer/docs/antigravity_copilot.md).
+For detailed reference documentation, see [antigravity_copilot.md](https://github.com/goldlabelapps/nx/blob/master/packages/agent-layer/docs/antigravity_copilot.md).
 
 ### 17.1 Agent Execution Modes: Fast vs. Planning
 

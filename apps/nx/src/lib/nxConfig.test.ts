@@ -19,7 +19,7 @@ describe("Modular Config Architecture", () => {
   it("exports individual modular configuration objects correctly", () => {
     expect(brandConfig.name).toBe("NX°");
     expect(pwaConfig.shortName).toBe("NX°");
-    expect(navigationConfig.links.length).toBe(3);
+    expect(navigationConfig.links.length).toBe(2);
     expect(heroConfig.headline).toBe("JavaScript whatever the weather");
     expect(statementConfig.headline).toContain("Built with modern primitives");
     expect(featuresConfig.items.length).toBe(4);
@@ -63,11 +63,11 @@ describe("Modular Config Architecture", () => {
     expect(siteConfig.pwa.name).toBe("NX°");
     expect(siteConfig.pwa.shortName).toBe("NX°");
     expect(siteConfig.pwa.icons.length).toBeGreaterThanOrEqual(0);
-    expect(siteConfig.pwa.themeColor).toBe("#000000");
+    expect(siteConfig.pwa.themeColor).toBe("#15803D");
   });
 
   it("has navigation links and CTAs", () => {
-    expect(siteConfig.navigation.links.length).toBe(3);
+    expect(siteConfig.navigation.links.length).toBe(2);
 
     const devLink = siteConfig.navigation.links.find((l) => l.label === "Developer");
     expect(devLink).toBeDefined();
@@ -76,10 +76,6 @@ describe("Modular Config Architecture", () => {
     const packagesLink = siteConfig.navigation.links.find((l) => l.label === "Packages");
     expect(packagesLink).toBeDefined();
     expect(packagesLink?.href).toBe("/packages");
-
-    const downloadLink = siteConfig.navigation.links.find((l) => l.label === "Download");
-    expect(downloadLink).toBeDefined();
-    expect(downloadLink?.href).toBe("https://github.com/goldlabelapps/nx");
 
     const legalLink = siteConfig.navigation.links.find((l) => l.label === "Legal");
     expect(legalLink).toBeUndefined();

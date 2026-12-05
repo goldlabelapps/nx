@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { AppRouterLink as Link } from "@goldlabelapps/uberedux";
-import { useSearchParams, usePathname } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { siteConfig } from "@/lib/nxConfig";
 import { LogoContextMenu } from "./LogoContextMenu";
 import { DropdownMenu } from "./DropdownMenu";
@@ -14,7 +14,6 @@ export interface HeaderProps {
 
 export function Header({ iconOnly = false }: HeaderProps = {}) {
   const searchParams = useSearchParams();
-  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const showFreshVisitorBanner = searchParams.get("reset") === "true";
