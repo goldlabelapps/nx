@@ -11,7 +11,7 @@ export const defaultConfig: SiteConfig = {
     twitterHandle: "@goldlabelapps",
     twitterImage: "/png/open-graph.png",
     ogImage: "/png/open-graph.png",
-    themeColor: "#012867",
+    themeColor: "#15803D",
   },
   brand: {
     name: "NX°",
@@ -34,7 +34,7 @@ export const defaultConfig: SiteConfig = {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    themeColor: "#012867",
+    themeColor: "#15803D",
     backgroundColor: "#0F172A",
     appleTouchIcon: "/png/favicon_light.png",
     favicon: "/svg/favicon.svg",
@@ -54,7 +54,7 @@ export const defaultConfig: SiteConfig = {
       enabled: true,
       count: 85,
       interactive: true,
-      colors: ["#012867", "#01358d", "#F97316", "#64748B", "#38BDF8"],
+      colors: ["#15803D", "#22C55E", "#4ADE80", "#A7F3D0", "#14532D"],
     },
   },
   statement: {

@@ -1,77 +1,82 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSlice } from "@goldlabelapps/uberedux";
+import { twist } from "@goldlabelapps/flash";
 
-export interface GoldlabelFaviconProps {
+export interface NxPreloaderProps {
+  /** Width of the NX° mark in px (default: 120) */
   size?: number;
   className?: string;
   isDark?: boolean;
 }
 
-export function GoldlabelFavicon({
-  size = 76,
+export function NxPreloader({
+  size = 120,
   className,
   isDark = false,
-}: GoldlabelFaviconProps) {
-  const foundationFill = isDark ? "#F8FAFC" : "#0F172A";
-  const coreFill = "#15868F";
+}: NxPreloaderProps) {
+  const markRef = useRef<HTMLDivElement>(null);
+  // Match theme primary green tokens (#22C55E dark / #15803D light)
+  const markFill = isDark ? "#22C55E" : "#15803D";
+  const height = Math.round((size * 116) / 297);
+
+  useEffect(() => {
+    const el = markRef.current;
+    if (!el) return;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+
+    if (prefersReducedMotion) return;
+
+    const timeline = twist(el, {
+      loop: true,
+      duration: 0.45,
+      waitDuration: 1.4,
+      scaleMax: 1.06,
+      rotation: 2.5,
+      y: -2,
+    });
+
+    return () => {
+      timeline?.kill();
+    };
+  }, []);
 
   return (
     <div
-      data-testid="goldlabel-favicon"
+      ref={markRef}
+      data-testid="nx-preloader"
+      data-flash-effect="twist"
       style={{
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
       }}
     >
-      <style>{`
-        @keyframes goldlabelRingSpin {
-          0% {
-            transform: rotate(0deg);
-          }
-          32% {
-            transform: rotate(360deg);
-          }
-          100% {
-            transform: rotate(360deg);
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .goldlabel-outer-ring {
-            animation: none !important;
-          }
-        }
-      `}</style>
       <svg
         width={size}
-        height={size}
-        viewBox="0 0 512 512"
+        height={height}
+        viewBox="0 0 297 116"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className={className}
-        aria-label="Goldlabel"
+        aria-label="NX°"
+        role="img"
         style={{
           display: "block",
           overflow: "visible",
         }}
       >
-        <g id="goldlabel-precision-core">
+        <g id="nx-preloader-mark" transform="translate(-108, -198)" fill={markFill}>
+          <polygon points="108.4707 200.152421 141.093941 200.152421 183.666114 262.662475 183.666114 200.152421 216.59785 200.152421 216.59785 313.1484 183.666114 313.1484 141.325312 251.100813 141.325312 313.1484 108.4707 313.1484" />
+          <polygon points="232.02255 200.152421 270.507177 200.152421 290.559288 234.914486 309.99441 200.152421 348.09342 200.152421 312.925103 254.877623 351.409731 313.1484 312.153868 313.1484 289.865176 276.844781 267.499361 313.1484 228.474869 313.1484 267.499361 254.261001" />
           <path
-            className="goldlabel-outer-ring"
-            d="M256 72 C 154 72 72 154 72 256 C 72 358 154 440 256 440 C 348 440 425 379 440 297 L 358 297 C 343 343 307 368 256 368 C 194 368 144 318 144 256 C 144 194 194 144 256 144 C 307 144 343 169 358 215 L 440 215 C 425 133 348 72 256 72 Z"
-            fill={foundationFill}
-            style={{
-              transformOrigin: "center",
-              transformBox: "fill-box",
-              animation: "goldlabelRingSpin 3s cubic-bezier(0.4, 0, 0.2, 1) infinite",
-            }}
-          />
-          <polygon
-            points="215,164 400,256 215,348 256,256"
-            fill={coreFill}
+            d="M404.4707,220.192636 C404.4707,226.256085 402.311242,231.445987 397.992326,235.762341 C393.67341,240.078695 388.454719,242.236872 382.336255,242.236872 C376.269206,242.236872 371.076224,240.078695 366.757308,235.762341 C362.438392,231.445987 360.278933,226.256085 360.278933,220.192636 C360.278933,214.077801 362.438392,208.875053 366.757308,204.584392 C371.076224,200.293731 376.269206,198.1484 382.336255,198.1484 C388.454719,198.1484 393.67341,200.293731 397.992326,204.584392 C402.311242,208.875053 404.4707,214.077801 404.4707,220.192636 Z M390.125729,220.115558 C390.125729,217.957381 389.367348,216.107515 387.850585,214.56596 C386.333823,213.024405 384.495713,212.253628 382.336255,212.253628 C380.176797,212.253628 378.325833,213.024405 376.783363,214.56596 C375.240893,216.107515 374.469658,217.957381 374.469658,220.115558 C374.469658,222.273735 375.240893,224.110755 376.783363,225.626617 C378.325833,227.14248 380.176797,227.900411 382.336255,227.900411 C384.495713,227.900411 386.333823,227.14248 387.850585,225.626617 C389.367348,224.110755 390.125729,222.273735 390.125729,220.115558 Z"
+            fillRule="nonzero"
           />
         </g>
       </svg>
@@ -86,7 +91,7 @@ export interface WaitingProps {
   timeout?: number;
   /** Force explicit dark or light mode. Defaults to DOM/system theme detection. */
   isDark?: boolean;
-  /** Custom loading content to render instead of the default Goldlabel favicon */
+  /** Custom loading content to render instead of the default NX° preloader */
   children?: React.ReactNode | ((props: { isDark: boolean }) => React.ReactNode);
 }
 
@@ -180,7 +185,7 @@ export function WaitingContent({
   const renderedContent =
     typeof children === "function"
       ? (children as (props: { isDark: boolean }) => React.ReactNode)({ isDark })
-      : children || <GoldlabelFavicon size={76} isDark={isDark} />;
+      : children || <NxPreloader size={120} isDark={isDark} />;
 
   const content = (
     <div

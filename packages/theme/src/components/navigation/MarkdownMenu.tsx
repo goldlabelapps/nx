@@ -26,7 +26,7 @@ export function MarkdownMenu({
   const activeItem = currentMarkdown || currentGuide;
   return (
     <div className="p-4 rounded-2xl bg-slate-50 border border-red-500">
-      <div className="flex items-center gap-2 mb-4 text-[#012867] font-bold text-sm">
+      <div className="flex items-center gap-2 mb-4 text-[#15803D] font-bold text-sm">
         <BookOpen className="h-4 w-4" />
         <span>{title}</span>
       </div>
@@ -39,7 +39,7 @@ export function MarkdownMenu({
                 href={`${basePath}${g.slug === "/" ? "" : g.slug}`}
                 className={`block px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
                   isActive
-                    ? "bg-slate-200 text-[#012867]"
+                    ? "bg-slate-200 text-[#15803D]"
                     : "text-slate-700 hover:bg-slate-200/70"
                 }`}
               >

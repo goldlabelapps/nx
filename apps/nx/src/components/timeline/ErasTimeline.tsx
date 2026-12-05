@@ -321,7 +321,7 @@ export function ErasTimeline({ onlyTimeline = false, heroSearchBar }: ErasTimeli
       <div className="text-slate-900 dark:text-slate-100 space-y-8">
         {/* Section Header */}
         <div className="max-w-2xl mx-auto text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#C09F52]/10 border border-[#85580C]/30 dark:border-[#C09F52]/30 text-xs font-bold text-[#85580C] dark:text-[#F1D57A]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white dark:bg-[#22C55E]/10 border border-[#15803D]/30 dark:border-[#22C55E]/30 text-xs font-bold text-[#15803D] dark:text-[#4ADE80]">
             <Briefcase className="w-3.5 h-3.5" />
             <span>Career</span>
           </div>
@@ -356,8 +356,8 @@ export function ErasTimeline({ onlyTimeline = false, heroSearchBar }: ErasTimeli
               onClick={() => setSliderIndex(isSelected ? 0 : step)}
               className={`p-3.5 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
                 isSelected
-                  ? "bg-slate-900 dark:bg-slate-800 text-white dark:text-white border-[#85580C] dark:border-[#C09F52] shadow-lg scale-105"
-                  : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white hover:border-[#85580C] dark:hover:border-[#C09F52]"
+                  ? "bg-slate-900 dark:bg-slate-800 text-white dark:text-white border-[#15803D] dark:border-[#22C55E] shadow-lg scale-105"
+                  : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white hover:border-[#15803D] dark:hover:border-[#22C55E]"
               }`}
             >
               <div className={`text-xs font-bold ${isSelected ? "text-amber-300 dark:text-amber-400" : "text-indigo-600 dark:text-indigo-400"}`}>
@@ -374,9 +374,9 @@ export function ErasTimeline({ onlyTimeline = false, heroSearchBar }: ErasTimeli
 
       {/* Active Filter Indicator / Large Banner */}
       {activeEra && (
-        <div className="mb-8 p-5 rounded-2xl bg-gradient-to-r from-[#85580C]/15 via-[#85580C]/10 to-transparent dark:from-[#C09F52]/20 dark:via-[#C09F52]/10 dark:to-transparent border border-[#85580C]/40 dark:border-[#C09F52]/50 shadow-sm flex flex-wrap justify-between items-center gap-3">
+        <div className="mb-8 p-5 rounded-2xl bg-gradient-to-r from-[#15803D]/15 via-[#15803D]/10 to-transparent dark:from-[#22C55E]/20 dark:via-[#22C55E]/10 dark:to-transparent border border-[#15803D]/40 dark:border-[#22C55E]/50 shadow-sm flex flex-wrap justify-between items-center gap-3">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-[#85580C] dark:text-[#F1D57A]">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#15803D] dark:text-[#4ADE80]">
               Filtering Experiences ({filteredRoles.length} matching)
             </div>
             <div className="text-sm font-semibold text-slate-900 dark:text-white mt-1 flex items-center gap-2">

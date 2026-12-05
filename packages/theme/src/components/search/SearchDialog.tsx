@@ -108,7 +108,7 @@ export function SearchDialog({
             p: 1.5,
             maxWidth: "680px",
             maxHeight: "85vh",
-            backgroundColor: isDark ? "#0f172a" : "#ffffff",
+            backgroundColor: isDark ? "#0b2616" : "#ffffff",
             color: isDark ? "#f8fafc" : "#0f172a",
             backgroundImage: "none",
             border: isDark ? "1px solid #334155" : "1px solid #e2e8f0",

@@ -98,8 +98,8 @@ export function ShareMenu({ url, title, description: _description }: ShareMenuPr
         className={cn(
           "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer border",
           isOpen
-            ? "bg-[#012867] text-white border-[#012867] shadow-sm"
-            : "text-slate-700 bg-slate-100/80 hover:bg-[#012867]/[0.08] hover:text-[#012867] border-slate-200/80"
+            ? "bg-[#15803D] text-white border-[#15803D] shadow-sm"
+            : "text-slate-700 bg-slate-100/80 hover:bg-[#15803D]/[0.08] hover:text-[#15803D] border-slate-200/80"
         )}
       >
         <Share2 className="h-3.5 w-3.5" />
@@ -156,17 +156,17 @@ export function ShareMenu({ url, title, description: _description }: ShareMenuPr
               <button
                 type="button"
                 onClick={handleCopy}
-                className="flex items-center justify-between w-full p-2 rounded-xl hover:bg-[#012867]/[0.06] hover:text-[#012867] transition-colors cursor-pointer text-left group"
+                className="flex items-center justify-between w-full p-2 rounded-xl hover:bg-[#15803D]/[0.06] hover:text-[#15803D] transition-colors cursor-pointer text-left group"
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-medium text-slate-700 group-hover:text-[#012867]">
+                  <span className="text-xs font-medium text-slate-700 group-hover:text-[#15803D]">
                     {copied ? "Link Copied!" : "Copy Link"}
                   </span>
                 </div>
                 {copied ? (
                   <Check className="h-4 w-4 text-emerald-600" />
                 ) : (
-                  <Copy className="h-4 w-4 text-slate-400 group-hover:text-[#012867]" />
+                  <Copy className="h-4 w-4 text-slate-400 group-hover:text-[#15803D]" />
                 )}
               </button>
             </div>

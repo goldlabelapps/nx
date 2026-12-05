@@ -90,7 +90,7 @@ function TreeNodeItem({
           className={cn(
             "group flex items-center justify-between rounded-xl px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer select-none",
             isFolderActive
-              ? "bg-[#85580C]/10 text-[#85580C]"
+              ? "bg-[#15803D]/10 text-[#15803D]"
               : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
           )}
           style={{ paddingLeft: `${Math.max(10, level * 14 + 10)}px` }}
@@ -102,7 +102,7 @@ function TreeNodeItem({
             <FolderIcon
               className={cn(
                 "h-4 w-4 shrink-0 transition-colors",
-                isExpanded ? "text-[#85580C]" : "text-slate-400 group-hover:text-slate-600"
+                isExpanded ? "text-[#15803D]" : "text-slate-400 group-hover:text-slate-600"
               )}
             />
             {folderHref ? (
@@ -135,7 +135,7 @@ function TreeNodeItem({
               aria-label={isExpanded ? "Collapse folder" : "Expand folder"}
             >
               {isExpanded ? (
-                <ChevronDown className="h-3.5 w-3.5 text-[#85580C]" />
+                <ChevronDown className="h-3.5 w-3.5 text-[#15803D]" />
               ) : (
                 <ChevronRight className="h-3.5 w-3.5" />
               )}
@@ -265,7 +265,7 @@ export function NestedFolderMenu({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder={`Filter ${guides.length} folder docs...`}
-          className="w-full pl-8 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#85580C] focus:bg-white transition-all"
+          className="w-full pl-8 pr-7 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#15803D] focus:bg-white transition-all"
         />
         {searchQuery && (
           <button

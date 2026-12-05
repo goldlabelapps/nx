@@ -3,57 +3,57 @@ import type { DesignSystemMode, DesignSystemThemeConfig } from '../design-system
 
 export function createAppTheme(mode: DesignSystemMode = 'dark', themeConfig?: DesignSystemThemeConfig) {
   const isDark = mode === 'dark';
-  const resolvedPrimary = themeConfig?.primary ?? (isDark ? '#0CF3DA' : '#126A71');
-  const resolvedSecondary = themeConfig?.secondary ?? (isDark ? '#24C3B2' : '#24C3B2');
+  const resolvedPrimary = themeConfig?.primary ?? (isDark ? '#22C55E' : '#15803D');
+  const resolvedSecondary = themeConfig?.secondary ?? (isDark ? '#4ADE80' : '#22C55E');
 
   const paletteMap = {
     dark: {
       primary: resolvedPrimary,
       secondary: resolvedSecondary,
-      background: '#126A71',
-      paper: '#0b2529',
-      text: '#f0fdfc',
-      textSecondary: '#7fc3be',
-      border: 'rgba(12, 243, 218, 0.18)',
-      borderSoft: 'rgba(12, 243, 218, 0.10)',
+      background: '#041209',
+      paper: '#0b2616',
+      text: '#f0fdf4',
+      textSecondary: '#86efac',
+      border: 'rgba(34, 197, 94, 0.18)',
+      borderSoft: 'rgba(34, 197, 94, 0.10)',
       shadow: '0 12px 40px rgba(0, 0, 0, 0.5)',
-      buttonShadow: '0 12px 30px rgba(12, 243, 218, 0.25)',
+      buttonShadow: '0 12px 30px rgba(34, 197, 94, 0.25)',
       error: {
         main: '#F87171',
         light: '#FCA5A5',
         dark: '#EF4444',
-        contrastText: '#041416',
+        contrastText: '#041209',
       },
       warning: {
         main: '#FBBF24',
         light: '#FDE047',
         dark: '#F59E0B',
-        contrastText: '#041416',
+        contrastText: '#041209',
       },
       info: {
-        main: '#0CF3DA',
-        light: '#7DF7EA',
-        dark: '#24C3B2',
-        contrastText: '#041416',
+        main: '#22C55E',
+        light: '#A7F3D0',
+        dark: '#15803D',
+        contrastText: '#041209',
       },
       success: {
         main: '#4ADE80',
         light: '#86EFAC',
         dark: '#22C55E',
-        contrastText: '#041416',
+        contrastText: '#041209',
       },
     },
     light: {
       primary: resolvedPrimary,
       secondary: resolvedSecondary,
-      background: '#126A71',
+      background: '#15803D',
       paper: '#FFFFFF',
-      text: '#0d3236',
-      textSecondary: '#3d6a6f',
-      border: 'rgba(18, 106, 113, 0.16)',
-      borderSoft: 'rgba(18, 106, 113, 0.08)',
-      shadow: '0 12px 40px rgba(18, 106, 113, 0.12)',
-      buttonShadow: '0 12px 30px rgba(18, 106, 113, 0.18)',
+      text: '#052e16',
+      textSecondary: '#3f6b4e',
+      border: 'rgba(21, 128, 61, 0.16)',
+      borderSoft: 'rgba(21, 128, 61, 0.08)',
+      shadow: '0 12px 40px rgba(21, 128, 61, 0.12)',
+      buttonShadow: '0 12px 30px rgba(21, 128, 61, 0.18)',
       error: {
         main: '#DC2626',
         light: '#EF4444',
@@ -67,9 +67,9 @@ export function createAppTheme(mode: DesignSystemMode = 'dark', themeConfig?: De
         contrastText: '#FFFFFF',
       },
       info: {
-        main: '#126A71',
-        light: '#24C3B2',
-        dark: '#0e545a',
+        main: '#15803D',
+        light: '#22C55E',
+        dark: '#14532D',
         contrastText: '#FFFFFF',
       },
       success: {
@@ -95,11 +95,11 @@ export function createAppTheme(mode: DesignSystemMode = 'dark', themeConfig?: De
       mode,
       primary: {
         main: resolvedPalette.primary,
-        contrastText: isDark ? '#041416' : '#FFFFFF',
+        contrastText: isDark ? '#041209' : '#FFFFFF',
       },
       secondary: {
         main: resolvedPalette.secondary,
-        contrastText: isDark ? '#041416' : '#FFFFFF',
+        contrastText: isDark ? '#041209' : '#FFFFFF',
       },
       error: palette.error,
       warning: palette.warning,
@@ -186,7 +186,7 @@ export function createAppTheme(mode: DesignSystemMode = 'dark', themeConfig?: De
       MuiInputBase: {
         styleOverrides: {
           root: {
-            backgroundColor: isDark ? '#1E293B' : undefined,
+            backgroundColor: isDark ? '#0B2616' : undefined,
             '&.Mui-error .MuiOutlinedInput-notchedOutline': {
               borderColor: isDark ? '#F87171' : '#DC2626',
             },

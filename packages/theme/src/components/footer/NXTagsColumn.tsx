@@ -58,9 +58,9 @@ export function NXTagsColumn({
     ? data.content.tags
     : (tags || []).map((t) => ({ name: t.label, count: t.count ?? 0 }));
   const totalCount = totalCountProp ?? rawTags.length;
-  const topFive = [...rawTags]
+  const topThree = [...rawTags]
     .sort((a, b) => b.count - a.count)
-    .slice(0, 5);
+    .slice(0, 3);
 
   const displayTitle = title ?? `Tags (${totalCount})`;
 
@@ -69,9 +69,9 @@ export function NXTagsColumn({
       <h4 className="text-xs font-bold text-slate-900 dark:text-slate-200 uppercase tracking-wider">
         {displayTitle}
       </h4>
-      {topFive.length > 0 ? (
+      {topThree.length > 0 ? (
         <ul className="space-y-2 text-xs sm:text-sm">
-          {topFive.map((tag) => (
+          {topThree.map((tag) => (
             <li key={tag.name}>
               <Link
                 href={`/tag/${encodeURIComponent(tag.name)}`}

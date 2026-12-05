@@ -2,15 +2,24 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import {
   Waiting,
-  GoldlabelFavicon,
+  NxPreloader,
 } from '../../../src/components/navigation/Waiting';
 import * as uberedux from '@goldlabelapps/uberedux';
+import * as flash from '@goldlabelapps/flash';
 
 vi.mock('@goldlabelapps/uberedux', async () => {
   const actual = await vi.importActual('@goldlabelapps/uberedux');
   return {
     ...actual,
     useSlice: vi.fn(),
+  };
+});
+
+vi.mock('@goldlabelapps/flash', async () => {
+  const actual = await vi.importActual('@goldlabelapps/flash');
+  return {
+    ...actual,
+    twist: vi.fn(() => ({ kill: vi.fn() })),
   };
 });
 
@@ -23,13 +32,13 @@ describe('Waiting component', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('renders loading dialog with Goldlabel favicon when redux waiting flag is true', () => {
+  it('renders loading dialog with NX° preloader when redux waiting flag is true', () => {
     vi.mocked(uberedux.useSlice).mockReturnValue({ waiting: true });
 
     render(<Waiting />);
     const dialog = screen.getByRole('dialog', { name: 'Loading page' });
     expect(dialog).toBeTruthy();
-    expect(screen.getByTestId('goldlabel-favicon')).toBeTruthy();
+    expect(screen.getByTestId('nx-preloader')).toBeTruthy();
 
     // Verify blocking styling & highest z-index
     expect(dialog.style.zIndex).toBe('2147483647');
@@ -48,7 +57,7 @@ describe('Waiting component', () => {
     expect(screen.getByTestId('custom-spinner')).toBeTruthy();
   });
 
-  it('renders light overlay and dark foundation logo in light mode', () => {
+  it('renders light overlay and green NX° mark in light mode', () => {
     vi.mocked(uberedux.useSlice).mockReturnValue({ waiting: true });
 
     render(<Waiting isDark={false} />);
@@ -56,12 +65,12 @@ describe('Waiting component', () => {
     expect(dialog).toBeTruthy();
     expect(dialog.style.backgroundColor).toBe('rgba(255, 255, 255, 0.8)');
 
-    const favicon = screen.getByTestId('goldlabel-favicon');
-    const path = favicon.querySelector('path');
-    expect(path?.getAttribute('fill')).toBe('#0F172A');
+    const preloader = screen.getByTestId('nx-preloader');
+    const markGroup = preloader.querySelector('#nx-preloader-mark');
+    expect(markGroup?.getAttribute('fill')).toBe('#15803D');
   });
 
-  it('renders dark overlay and white foundation logo in dark mode', () => {
+  it('renders dark overlay and green NX° mark in dark mode', () => {
     vi.mocked(uberedux.useSlice).mockReturnValue({ waiting: true });
 
     render(<Waiting isDark={true} />);
@@ -69,9 +78,9 @@ describe('Waiting component', () => {
     expect(dialog).toBeTruthy();
     expect(dialog.style.backgroundColor).toBe('rgba(15, 23, 42, 0.85)');
 
-    const favicon = screen.getByTestId('goldlabel-favicon');
-    const path = favicon.querySelector('path');
-    expect(path?.getAttribute('fill')).toBe('#F8FAFC');
+    const preloader = screen.getByTestId('nx-preloader');
+    const markGroup = preloader.querySelector('#nx-preloader-mark');
+    expect(markGroup?.getAttribute('fill')).toBe('#22C55E');
   });
 
   it('renders conditionally according to mode using function children', () => {
@@ -88,39 +97,30 @@ describe('Waiting component', () => {
   });
 });
 
-describe('GoldlabelFavicon component', () => {
-  it('renders SVG precision core glyph with correct fills in light and dark mode', () => {
-    const { rerender } = render(<GoldlabelFavicon size={48} isDark={false} />);
-    const faviconLight = screen.getByTestId('goldlabel-favicon');
-    expect(faviconLight).toBeTruthy();
-    const lightPath = faviconLight.querySelector('path');
-    expect(lightPath?.getAttribute('fill')).toBe('#0F172A');
-    const lightCore = faviconLight.querySelector('polygon');
-    expect(lightCore?.getAttribute('fill')).toBe('#15868F');
+describe('NxPreloader component', () => {
+  it('renders NX° SVG mark with light and dark mode green theme fills', () => {
+    const { rerender } = render(<NxPreloader size={120} isDark={false} />);
+    const preloader = screen.getByTestId('nx-preloader');
+    expect(preloader).toBeTruthy();
+    expect(preloader.getAttribute('data-flash-effect')).toBe('twist');
 
-    rerender(<GoldlabelFavicon size={48} isDark={true} />);
-    const darkPath = faviconLight.querySelector('path');
-    expect(darkPath?.getAttribute('fill')).toBe('#F8FAFC');
-    const darkCore = faviconLight.querySelector('polygon');
-    expect(darkCore?.getAttribute('fill')).toBe('#15868F');
+    const lightGroup = preloader.querySelector('#nx-preloader-mark');
+    expect(lightGroup?.getAttribute('fill')).toBe('#15803D');
+
+    rerender(<NxPreloader size={120} isDark={true} />);
+    const darkGroup = preloader.querySelector('#nx-preloader-mark');
+    expect(darkGroup?.getAttribute('fill')).toBe('#22C55E');
   });
 
-  it('periodically spins the outer circle without moving the inner element', () => {
-    render(<GoldlabelFavicon size={76} />);
-    const favicon = screen.getByTestId('goldlabel-favicon');
-    const outerRing = favicon.querySelector('path');
-    const innerCore = favicon.querySelector('polygon');
+  it('drives animation via @goldlabelapps/flash twist ActionScript and cleans up on unmount', () => {
+    const killMock = vi.fn();
+    vi.mocked(flash.twist).mockClear();
+    vi.mocked(flash.twist).mockReturnValue({ kill: killMock } as unknown as ReturnType<typeof flash.twist>);
 
-    expect(outerRing).toBeTruthy();
-    expect(innerCore).toBeTruthy();
+    const { unmount } = render(<NxPreloader size={120} />);
+    expect(flash.twist).toHaveBeenCalledTimes(1);
 
-    // Outer circle has periodic spin animation and center transform-origin
-    expect(outerRing?.style.animation).toContain('goldlabelRingSpin');
-    expect(outerRing?.style.transformOrigin).toBe('center');
-    expect(outerRing?.style.transformBox).toBe('fill-box');
-
-    // Inner element remains stationary (no animation or transform applied)
-    expect(innerCore?.style.animation).toBeFalsy();
-    expect(innerCore?.style.transform).toBeFalsy();
+    unmount();
+    expect(killMock).toHaveBeenCalledTimes(1);
   });
 });

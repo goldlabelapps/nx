@@ -13,7 +13,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 describe('NXTagsColumn component', () => {
-  it('renders Tags heading and top 5 tags with counts', () => {
+  it('renders Tags heading and top 3 tags with counts', () => {
     const sampleTags = [
       { label: 'AI', slug: 'ai', count: 18 },
       { label: 'Next.js', slug: 'nextjs', count: 14 },
@@ -32,7 +32,7 @@ describe('NXTagsColumn component', () => {
     expect(screen.getByRole('link', { name: 'AI (18)' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Next.js (14)' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'TypeScript (12)' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'React (10)' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Node.js (8)' })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'React (10)' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Node.js (8)' })).toBeNull();
   });
 });

@@ -80,7 +80,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-white dark:bg-black text-slate-900 dark:text-slate-100 antialiased selection:bg-[#0f172a] dark:selection:bg-slate-700 selection:text-white font-sans transition-colors duration-200">
+      <body className="min-h-screen flex flex-col bg-white dark:bg-[#041209] text-slate-900 dark:text-slate-100 antialiased selection:bg-[#15803D] dark:selection:bg-[#22C55E] selection:text-white dark:selection:text-[#041209] font-sans transition-colors duration-200">
         <AppProviders>
           <Suspense fallback={null}>
             <Header iconOnly />

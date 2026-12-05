@@ -5,34 +5,34 @@
 @layer base {
   :root {
     --background: #ffffff;
-    --background-secondary: #f0fdfa;
+    --background-secondary: #f0fdf4;
     --paper: #ffffff;
-    --primary: #126A71;
-    --primary-hover: #0e545a;
-    --secondary: #24C3B2;
-    --foreground: #0d3236;
-    --foreground-muted: #3d6a6f;
+    --primary: #15803D;
+    --primary-hover: #166534;
+    --secondary: #22C55E;
+    --foreground: #052e16;
+    --foreground-muted: #3f6b4e;
     --card-bg: #ffffff;
-    --card-border: rgba(18, 106, 113, 0.1);
+    --card-border: rgba(21, 128, 61, 0.12);
     --surface-input: #ffffff;
-    --surface-input-border: #bcebe5;
+    --surface-input-border: #bbf7d0;
   }
 
   :where(.dark, .dark *),
   .dark,
   [data-theme="dark"] {
-    --background: #041416;
-    --background-secondary: #081d20;
-    --paper: #0b2529;
-    --primary: #0CF3DA;
-    --primary-hover: #24C3B2;
-    --secondary: #24C3B2;
-    --foreground: #f0fdfc;
-    --foreground-muted: #7fc3be;
-    --card-bg: #0b2529;
-    --card-border: rgba(12, 243, 218, 0.12);
-    --surface-input: #0b2529;
-    --surface-input-border: rgba(12, 243, 218, 0.22);
+    --background: #041209;
+    --background-secondary: #081c10;
+    --paper: #0b2616;
+    --primary: #22C55E;
+    --primary-hover: #4ADE80;
+    --secondary: #4ADE80;
+    --foreground: #f0fdf4;
+    --foreground-muted: #86efac;
+    --card-bg: #0b2616;
+    --card-border: rgba(34, 197, 94, 0.16);
+    --surface-input: #0b2616;
+    --surface-input-border: rgba(34, 197, 94, 0.25);
   }
 
   input[type="text"],
@@ -81,7 +81,7 @@
   .dark input[type="week"],
   .dark textarea,
   .dark select {
-    background-color: var(--surface-input, #1e293b);
+    background-color: var(--surface-input, #0b2616);
     color: var(--foreground);
   }
 
@@ -144,15 +144,15 @@
 
   :where(.dark, .dark *) code,
   .dark code {
-    background-color: #1e293b;
-    color: #f1f5f9;
+    background-color: #0b2616;
+    color: #f0fdf4;
   }
 
   :where(.dark, .dark *) pre,
   .dark pre {
-    background-color: #0f172a;
-    color: #f8fafc;
-    border-color: #334155;
+    background-color: #041209;
+    color: #f0fdf4;
+    border-color: rgba(34, 197, 94, 0.22);
   }
 
   :where(.dark, .dark *) pre code,
@@ -163,14 +163,14 @@
 
   @media (prefers-color-scheme: dark) {
     :root:not(.light) code {
-      background-color: #1e293b;
-      color: #f1f5f9;
+      background-color: #0b2616;
+      color: #f0fdf4;
     }
 
     :root:not(.light) pre {
-      background-color: #0f172a;
-      color: #f8fafc;
-      border-color: #334155;
+      background-color: #041209;
+      color: #f0fdf4;
+      border-color: rgba(34, 197, 94, 0.22);
     }
 
     :root:not(.light) pre code {
@@ -180,7 +180,7 @@
   }
 
   ::selection {
-    background-color: #126A71;
+    background-color: #15803D;
     color: #ffffff;
   }
 }
